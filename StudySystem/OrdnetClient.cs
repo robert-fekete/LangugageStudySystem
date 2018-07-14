@@ -1,0 +1,83 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using HtmlAgilityPack;
+
+namespace StudySystem
+{
+    public class OrdnetClient
+    {
+        private static readonly string URL_TEMPLATE = "https://ordnet.dk/ddo/ordbog?{0}";
+        private static readonly string QUERY_TEMPLATE = "query={0}";
+        private readonly CachingHttpClient httpClient;
+
+        private static readonly string[] excludedTypes = new[] { "symbol", "suffiks" };
+
+        public OrdnetClient()
+        {
+            httpClient = new CachingHttpClient();
+        }
+
+        public async Task<IEnumerable<WordType>> GetWordTypesAsync(string keyWord)
+        {
+            var queryToken = string.Format(QUERY_TEMPLATE, keyWord);
+            var url = string.Format(URL_TEMPLATE, queryToken);
+            var html = await httpClient.GetPageAsync(url);
+
+            var selector = "//dl[@id='search-panel']/dd[@class='portletResult']/div[@class='opslagsordBox']/div/div[@class='searchResultBox']/div";
+
+            var result = new List<WordType>();
+
+            var doc = new HtmlDocument();
+            doc.LoadHtml(html);
+            var nodes = doc.DocumentNode.SelectNodes(selector).Select(n => n.OuterHtml).ToList();
+            foreach(var innerHtml in nodes)
+            {
+                var node = HtmlNode.CreateNode(innerHtml);
+                var word = node.ChildNodes[3].InnerText.Trim();
+                var type = node.ChildNodes[4].InnerText.Trim();
+
+                if (IsWordMatching(keyWord, word))
+                {
+                    if (!excludedTypes.Contains(type))
+                    {
+                        var wordType = WordType.FromOrdnet(type);
+                        result.Add(wordType);
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        private static bool IsWordMatching(string keyWord, string word)
+        {
+            if(string.Equals(keyWord, word, StringComparison.InvariantCultureIgnoreCase))
+            {
+                return true;
+            }
+            var token = word.Split(' ')[0].Trim();
+            if (string.Equals(keyWord, token, StringComparison.InvariantCultureIgnoreCase))
+            {
+                return true;
+            }
+
+            if (token.Length < keyWord.Length || !token.StartsWith(keyWord))
+            {
+                return false;
+
+            }
+
+            var ending = token.Substring(keyWord.Length);
+            if(Int32.TryParse(ending, out var _))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+
+    }
+}
