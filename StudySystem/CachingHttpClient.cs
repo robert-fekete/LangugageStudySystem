@@ -25,41 +25,14 @@ namespace StudySystem
                 return cache[url];
             }
 
-            using (var client = new HttpClient())
+            using (var client = new HttpClient(new RetryHandler(new HttpClientHandler(), retry)))
             {
-                var result = await GetStringWithRetry(url, async (u) =>
-                {
-                    var response = await client.GetAsync(u);
+                var content = await client.GetStringAsync(url);
+                var decodedContent = HttpUtility.HtmlDecode(content);
+                cache[url] = decodedContent;
 
-                    response.EnsureSuccessStatusCode();
-
-                    var rawData = await client.GetByteArrayAsync(u);
-                    var content = Encoding.UTF8.GetString(rawData, 0, rawData.Length - 1);
-                    return content;
-                });
-
-                var decodedResult = HttpUtility.HtmlDecode(result);
-                cache[url] = decodedResult;
                 return cache[url];
             }
-        }
-
-        private Task<string> GetStringWithRetry(string url, Func<string, Task<string>> action)
-        {
-            Exception lastException = null;
-            for (int i = 0; i < retry; i++)
-            {
-                try
-                {
-                    return action(url);
-                }
-                catch(Exception ex)
-                {
-                    Console.WriteLine($"{ex.GetType().Name}: {ex.Message}");
-                    lastException = ex;
-                }
-            }
-            throw new WebException($"Downloading {url} failed", lastException);
         }
     }
 }

@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace StudySystem
 {
-    public class WordType :IEquatable<WordType>
+    public class WordType : IEquatable<WordType>
     {
         private readonly string type;
 

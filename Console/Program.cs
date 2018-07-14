@@ -14,12 +14,8 @@ namespace Console
             var words = File.ReadAllLines(csvPath).Select(l => { var parts = l.Split('\t'); return (parts[0], parts[1]); });
             var dClient = new OrdnetClient();
             var eClient = new OxfordClient();
-
-            var blackList = new string[] {"exclamation", "determiner", "phrase", "predeterminer" };
-            var few = eClient.GetWordTypesAsync("few").Result;
-
-            var whiteList = new[] { "what", "brothers", "big", "can", "children", "any", "our", "their", "and", "or", "very", "half", "at", "guy", "own", "cheap", "lovely", "as", "later", "fun", "enough" };
-            foreach (var word in words.Where(t => whiteList.Contains(t.Item2)))
+            
+            foreach (var word in words)
             {
                 (var danish, var english) = word;
                 try

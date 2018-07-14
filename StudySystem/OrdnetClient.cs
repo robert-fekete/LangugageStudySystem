@@ -31,7 +31,12 @@ namespace StudySystem
 
             var doc = new HtmlDocument();
             doc.LoadHtml(html);
-            var nodes = doc.DocumentNode.SelectNodes(selector).Select(n => n.OuterHtml).ToList();
+            var nodes = doc.DocumentNode.SelectNodes(selector).Select(n => n.OuterHtml);
+            if (nodes.Count() == 0)
+            {
+                throw new InvalidOperationException($"No result for Danish {keyWord}");
+            }
+
             foreach(var innerHtml in nodes)
             {
                 var node = HtmlNode.CreateNode(innerHtml);
@@ -57,16 +62,31 @@ namespace StudySystem
             {
                 return true;
             }
-            var token = word.Split(' ')[0].Trim();
-            if (string.Equals(keyWord, token, StringComparison.InvariantCultureIgnoreCase))
-            {
-                return true;
-            }
 
-            if (token.Length < keyWord.Length || !token.StartsWith(keyWord))
+            if (word.Length < keyWord.Length || !word.StartsWith(keyWord))
             {
                 return false;
+            }
 
+            var token = word;
+            var ellerIndex = word.IndexOf("eller");
+            if (ellerIndex > 0) // -1: not found, 0: keyWord is actually eller
+            {
+                token = word.Substring(0, ellerIndex).Trim();
+                if (string.Equals(keyWord, token, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            var nbspIndex = token.IndexOf(Convert.ToChar(160));
+            if (nbspIndex > -1)
+            {
+                token = token.Substring(0, nbspIndex).Trim();
+                if (string.Equals(keyWord, token, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    return true;
+                }
             }
 
             var ending = token.Substring(keyWord.Length);
@@ -77,7 +97,5 @@ namespace StudySystem
 
             return false;
         }
-
-
     }
 }

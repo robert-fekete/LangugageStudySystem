@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using HtmlAgilityPack;
@@ -28,12 +29,18 @@ namespace StudySystem
 
             var doc = new HtmlDocument();
             doc.LoadHtml(html);
-            var types = doc.DocumentNode.SelectNodes(selector)
-                                        .Select(n => n.InnerText)
-                                        .SelectMany(s => s.Split(new[] { ',', '&' }))
-                                        .Select(s => s.Trim())
-                                        .Where(s => !string.IsNullOrEmpty(s))
-                                        .Where(s => !excludedTypes.Contains(s));
+            var nodes = doc.DocumentNode.SelectNodes(selector);
+
+            if (nodes.Count == 0)
+            {
+                throw new InvalidOperationException($"No result for English {keyWord}");
+            }
+
+            var types = nodes.Select(n => n.InnerText)
+                            .SelectMany(s => s.Split(new[] { ',', '&' }))
+                            .Select(s => s.Trim())
+                            .Where(s => !string.IsNullOrEmpty(s))
+                            .Where(s => !excludedTypes.Contains(s));
 
             foreach (var type in types)
             {
