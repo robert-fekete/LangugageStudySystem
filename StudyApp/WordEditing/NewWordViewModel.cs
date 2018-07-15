@@ -35,6 +35,13 @@ namespace StudyApp.WordEditing
             }
         }
 
+        internal void SaveTranslation(string danishWord, string englishWord)
+        {
+            Debug.WriteLine($"{danishWord} - {englishWord}");
+            DanishWord = string.Empty;
+            EnglishWord = string.Empty;
+        }
+
         public string EnglishWord
         {
             get => englishWord;

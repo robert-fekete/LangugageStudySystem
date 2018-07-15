@@ -1,4 +1,6 @@
-﻿using System.Windows.Controls;
+﻿using System.Diagnostics;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace StudyApp.WordEditing
 {
@@ -22,6 +24,15 @@ namespace StudyApp.WordEditing
             if (e.PropertyName == nameof(viewModel.WordTypes))
             {
                 WordTypes.SelectedIndex = 0;
+            }
+        }
+
+        private void Grid_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter && (e.KeyboardDevice.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
+            {
+                viewModel.SaveTranslation(DanishWordTextBox.Text, EnglishWordTextBox.Text);
+                DanishWordTextBox.Focus();
             }
         }
     }
