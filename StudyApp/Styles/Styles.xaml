@@ -1,0 +1,12 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:StudyApp.Styles">
+
+
+    <SolidColorBrush x:Key="SelectionColor" Color="#FFAAAAAA" />
+    <SolidColorBrush x:Key="MenuColor" Color="#404040" />
+    <SolidColorBrush x:Key="BackgroundColor" Color="#252525" />
+    <SolidColorBrush x:Key="FontColor" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="HighlightColor" Color="#008080" />
+
+</ResourceDictionary>
