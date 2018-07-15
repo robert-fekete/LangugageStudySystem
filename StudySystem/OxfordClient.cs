@@ -23,38 +23,53 @@ namespace StudySystem
             var url = string.Format(URL_TEMPLATE, keyWord);
             var html = await httpClient.GetPageAsync(url);
 
-            var typeSelector = "//div[@class='entryWrapper']/section[@class='gramb']/h3[@class='ps pos']/span[@class='pos']";
-            var wordSelector = "//div[@class='entryWrapper']/div[@class='entryHead  primary_homograph']/header/h2[@class='hwg']/span[@class='hw']";
+            var sectionSelector = "//div[@class='entryWrapper']";
+            var typeSelector = "./h3[@class='ps pos']/span[@class='pos']";
+            var wordSelector = "./header/h2[@class='hwg']/span[@class='hw']";
 
             var result = new List<WordType>();
 
             var doc = new HtmlDocument();
             doc.LoadHtml(html);
 
-            var wordNodes = doc.DocumentNode.SelectNodes(wordSelector);
-            if (wordNodes == null)
+            var sectionNode = doc.DocumentNode.SelectNodes(sectionSelector);
+            if (sectionNode == null)
             {
-                throw new InvalidOperationException($"No word found on English result for {keyWord}");
+                throw new InvalidOperationException($"No English section found for {keyWord}");
             }
-            var word = wordNodes.Select(n => n.InnerText).First();
-            if (!IsWordMatching(keyWord, word))
+            var section = HtmlNode.CreateNode(sectionNode.First().OuterHtml);
+
+            bool addWord = false;
+            List<string> types = new List<string>();
+            foreach(var child in section.ChildNodes)
             {
-                throw new InvalidOperationException($"No result for English {keyWord}");
+                if (child.GetClasses().First() == "entryHead")
+                {
+                    addWord = false;
+                    var wordNode = child.SelectNodes(wordSelector)?.First();
+                    if (wordNode != null && IsWordMatching(keyWord, wordNode.InnerText))
+                    {
+                        addWord = true;
+                    }
+                }
+                if (child.GetClasses().First() == "gramb")
+                {
+                    if (addWord)
+                    {
+                        var typeNodes = child.SelectNodes(typeSelector);
+                        if (typeNodes != null)
+                        {
+                            var temp = typeNodes.Select(n => n.InnerText)
+                                                .SelectMany(s => s.Split(new[] { ',', '&' }))
+                                                .Select(s => s.Trim())
+                                                .Where(s => !string.IsNullOrEmpty(s))
+                                                .Where(s => !excludedTypes.Contains(s));
+                            types.AddRange(temp);
+                        }
+                    }
+                }
             }
-
-            var nodes = doc.DocumentNode.SelectNodes(typeSelector);
-
-            if (nodes == null)
-            {
-                throw new InvalidOperationException($"No result for English {keyWord}");
-            }
-
-            var types = nodes.Select(n => n.InnerText)
-                            .SelectMany(s => s.Split(new[] { ',', '&' }))
-                            .Select(s => s.Trim())
-                            .Where(s => !string.IsNullOrEmpty(s))
-                            .Where(s => !excludedTypes.Contains(s));
-
+            
             foreach (var type in types)
             {
                 result.Add(WordType.FromOxford(type));
@@ -76,7 +91,7 @@ namespace StudySystem
             }
 
             var ending = word.Substring(keyWord.Length);
-            if (ending == "s")
+            if (ending == "s" || Int32.TryParse(ending, out int _))
             {
                 return true;
             }

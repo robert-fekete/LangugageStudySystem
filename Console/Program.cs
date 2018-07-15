@@ -29,7 +29,6 @@ namespace Console
                     {
                         System.Console.WriteLine($"{word}: D: {string.Join(',', types1)} E: {string.Join(',', types2)}");
                     }
-
                 }
                 catch (Exception)
                 {
