@@ -27,6 +27,10 @@ namespace StudySystem
                     {
                         return response;
                     }
+                    if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                    {
+                        throw new InvalidOperationException($"{request.RequestUri} not found: 404");
+                    }
                 }
                 catch (HttpRequestException ex)
                 {
