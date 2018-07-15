@@ -16,6 +16,7 @@ namespace StudyApp.WordEditing
 
             viewModel = new NewWordViewModel();
             viewModel.PropertyChanged += ViewModel_PropertyChanged;
+            viewModel.DanishLoader.PropertyChanged += DanishLoader_PropertyChanged;
             DataContext = viewModel;
         }
 
@@ -24,6 +25,15 @@ namespace StudyApp.WordEditing
             if (e.PropertyName == nameof(viewModel.WordTypes))
             {
                 WordTypes.SelectedIndex = 0;
+            }
+        }
+
+        private void DanishLoader_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            Debug.WriteLine(e.PropertyName);
+            if (e.PropertyName == nameof(viewModel.DanishLoader.Types))
+            {
+                DanishWordTypes.SelectedIndex = 0;
             }
         }
 

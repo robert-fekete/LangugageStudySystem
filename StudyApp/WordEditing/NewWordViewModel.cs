@@ -9,17 +9,14 @@ namespace StudyApp.WordEditing
 {
     internal class NewWordViewModel : INotifyPropertyChanged
     {
-        private readonly WordTypeLoader danishLoader = new WordTypeLoader(new OrdnetClient());
-        private readonly WordTypeLoader englishLoader = new WordTypeLoader(new OxfordClient());
-
         private string danishWord;
         private string englishWord;
         
         public NewWordViewModel()
         {
             PropertyChanged += PropertyChangedHandler;
-            danishLoader.PropertyChanged += TypesLoaded;
-            englishLoader.PropertyChanged += TypesLoaded;
+            DanishLoader.PropertyChanged += DanishTypesLoaded;
+            EnglishLoader.PropertyChanged += EnglishTypesLoaded;
         }
 
         public string DanishWord
@@ -55,46 +52,61 @@ namespace StudyApp.WordEditing
             }
         }
 
-        public WordTypeLoader DanishLoader => danishLoader;
-        public WordTypeLoader EnglishLoader => englishLoader;
-
         public bool IsCommentVisible { get; private set; } = false;
-        public bool IsTypeVisible => WordTypes?.Count() > 0;
-        public bool IsTypeEnabled => WordTypes?.Count() > 1;
-        public IEnumerable<string> WordTypes { get; private set; }
+        public bool IsTypeWarningVisible => (WordTypes == null || !WordTypes.Any()) && DanishLoader.Count > 0;
+        public string[] WordTypes { get; private set; }
+        public string[] DanishTypes => DanishLoader.Types?.Select(t => t.DisplayName).ToArray();
+
+        public WordTypeLoader DanishLoader { get; } = new WordTypeLoader(new OrdnetClient());
+        public WordTypeLoader EnglishLoader { get; } = new WordTypeLoader(new OxfordClient());
 
 
-        private void TypesLoaded(object sender, PropertyChangedEventArgs e)
+        private void DanishTypesLoaded(object sender, PropertyChangedEventArgs e)
+        {
+            OnPropertyChanged(nameof(IsTypeWarningVisible));
+            if (e.PropertyName == "Types")
+            {
+                RefreshWordTypes();
+            }
+        }
+
+        private void EnglishTypesLoaded(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == "Types")
             {
-                Debug.WriteLine("Word loaded");
-                var danishTypes = danishLoader.Types;
-                var englishTypes = englishLoader.Types;
-                if (danishTypes == null || englishTypes == null)
-                {
-                    return;
-                }
+                RefreshWordTypes();
+            }
+        }
+
+        private void RefreshWordTypes()
+        {
+            Debug.WriteLine("Word loaded");
+            var danishTypes = DanishLoader.Types;
+            var englishTypes = EnglishLoader.Types;
+            if (danishTypes == null || englishTypes == null || danishTypes.Count() == 0 || englishTypes.Count() == 0)
+            {
+                WordTypes = new string[0];
+            }
+            else
+            {
                 Debug.WriteLine("Intersect found");
 
                 var intersect = danishTypes.Intersect(englishTypes);
-                WordTypes = intersect.Select(t => t.DisplayName);
-                OnPropertyChanged(nameof(WordTypes));
-                OnPropertyChanged(nameof(IsTypeVisible));
-                OnPropertyChanged(nameof(IsTypeEnabled));
+                WordTypes = intersect.Select(t => t.DisplayName).ToArray();
             }
+            OnPropertyChanged(nameof(WordTypes));
         }
 
         private async void PropertyChangedHandler(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == nameof(DanishWord))
             {
-                await danishLoader.Load(DanishWord);
+                await DanishLoader.Load(DanishWord);
             }
 
             if (e.PropertyName == nameof(EnglishWord))
             {
-                await englishLoader.Load(EnglishWord);
+                await EnglishLoader.Load(EnglishWord);
             }
         }
 
