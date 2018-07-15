@@ -4,8 +4,9 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:StudyApp.WordEditing"
+             xmlns:converters="clr-namespace:StudyApp.Converters"
              mc:Ignorable="d" 
-             d:DesignHeight="350" d:DesignWidth="500">
+             d:DesignHeight="350" d:DesignWidth="550">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -13,7 +14,13 @@
                 <ResourceDictionary Source="..\Styles\TextBoxStyles.xaml"/>
                 <ResourceDictionary Source="..\Styles\ComboBoxStyles.xaml"/>
                 <ResourceDictionary Source="..\Styles\LabelStyles.xaml"/>
+                <ResourceDictionary Source="..\Styles\SymbolStyles.xaml"/>
+
             </ResourceDictionary.MergedDictionaries>
+            
+            <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
+            <converters:IntToVisibility x:Key="SuccessConverter" VisibleValue="1" GreaterThan="True"/>
+            <converters:IntToVisibility x:Key="WarningConverter" VisibleValue="0"/>
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid Margin="0, 50, 0, 0">
@@ -26,31 +33,58 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="100"/>
             <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="30"/>
         </Grid.ColumnDefinitions>
         <Label Content="Danish" 
                Grid.Row="0" 
                Grid.Column="0"/>
-        <TextBox Grid.Row="0" 
-                 Grid.Column="1"/>
+        <TextBox x:Name="DanishWordTextBox" 
+                 Grid.Row="0" 
+                 Grid.Column="1"
+                 Text="{Binding DanishWord, Delay=500, UpdateSourceTrigger=PropertyChanged}"/>
+        <Path Grid.Row="0"
+              Grid.Column="2"
+              Style="{StaticResource SuccessSymbol}"
+              Visibility="{Binding DanishLoader.Count, Mode=OneWay, Converter={StaticResource SuccessConverter}}"/>
+        <Path Grid.Row="0"
+              Grid.Column="2"
+              Style="{StaticResource WarningSymbol}"
+              Visibility="{Binding DanishLoader.Count, Mode=OneWay, Converter={StaticResource WarningConverter}}"/>
+        
         <Label Content="English" 
                Grid.Row="1" 
                Grid.Column="0"/>
-        <TextBox Grid.Row="1" 
-                 Grid.Column="1"/>
+        <TextBox x:Name="EnglishWordTextBox" 
+                 Grid.Row="1" 
+                 Grid.Column="1"
+                 Text="{Binding EnglishWord, Delay=500, UpdateSourceTrigger=PropertyChanged}"/>
+        <Path Grid.Row="1"
+              Grid.Column="2"
+              Style="{StaticResource SuccessSymbol}"
+              Visibility="{Binding EnglishLoader.Count, Mode=OneWay, Converter={StaticResource SuccessConverter}}"/>
+        <Path Grid.Row="1"
+              Grid.Column="2"
+              Style="{StaticResource WarningSymbol}"
+              Visibility="{Binding EnglishLoader.Count, Mode=OneWay, Converter={StaticResource WarningConverter}}"/>
+        
         <Label Content="Type" 
                Grid.Row="2" 
                Grid.Column="0"/>
-        <ComboBox Grid.Row="2" 
-                 Grid.Column="1" IsEditable="True">
-            <ComboBoxItem Content="A" IsSelected="True"/>
-            <ComboBoxItem Content="B"/>
-            <ComboBoxItem Content="C"/>
-        </ComboBox>
+        <ComboBox x:Name="WordTypes"
+                  Grid.Row="2" 
+                  Grid.Column="1" 
+                  IsEditable="True"
+                  ItemsSource="{Binding WordTypes}"
+                  Visibility="{Binding IsTypeVisible, Converter={StaticResource VisibilityConverter}}"
+                  IsEnabled="{Binding IsTypeEnabled}"/>
+        
         <Label Content="Comment" 
                Grid.Row="3" 
                Grid.Column="0"
                VerticalAlignment="Top"/>
         <TextBox Grid.Row="3" 
-                 Grid.Column="1" TextWrapping="Wrap"/>
+                 Grid.Column="1" 
+                 TextWrapping="Wrap"
+                 Visibility="{Binding IsCommentVisible, Converter={StaticResource VisibilityConverter}}"/>
     </Grid>
 </UserControl>

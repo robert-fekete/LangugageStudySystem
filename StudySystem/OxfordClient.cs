@@ -6,7 +6,7 @@ using HtmlAgilityPack;
 
 namespace StudySystem
 {
-    public class OxfordClient
+    public class OxfordClient : IDictionaryClient
     {
         private static readonly string URL_TEMPLATE = "https://en.oxforddictionaries.com/definition/{0}";
         private readonly CachingHttpClient httpClient;

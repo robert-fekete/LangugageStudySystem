@@ -3,7 +3,7 @@
                     xmlns:local="clr-namespace:StudyApp.Styles">
         
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="..\Styles\Styles.xaml"/>
+        <ResourceDictionary Source="Styles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
     <Style TargetType="{x:Type TextBox}">
         <Setter Property="Foreground" Value="{StaticResource FontColor}"/>

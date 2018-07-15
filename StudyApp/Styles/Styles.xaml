@@ -7,7 +7,13 @@
     <SolidColorBrush x:Key="SecondLevelMenuBackgroundColor" Color="#505050" />
     <SolidColorBrush x:Key="FirstLevelMenuBackgroundColor" Color="#404040" />
     <SolidColorBrush x:Key="BackgroundColor" Color="#252525" />
-    <SolidColorBrush x:Key="FontColor" Color="#F0F0F0" />
     <SolidColorBrush x:Key="HighlightColor" Color="#008080" />
+    <SolidColorBrush x:Key="FontColor" Color="#F0F0F0" />
+    <SolidColorBrush x:Key="DisabledFontColor" Color="#505050" />
+
+
+    <SolidColorBrush x:Key="SymbolGreen" Color="#B0F0A0" />
+    <SolidColorBrush x:Key="SymbolRed" Color="#F0A0A0" />
+    <SolidColorBrush x:Key="SymbolYellow" Color="#FCF4A3" />
 
 </ResourceDictionary>

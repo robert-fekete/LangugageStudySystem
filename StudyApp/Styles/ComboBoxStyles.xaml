@@ -112,18 +112,14 @@
                         </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="HasItems"
-                                 Value="false">
-                            <Setter TargetName="DropDownBorder"
-                                    Property="MinHeight"
-                                    Value="95" />
+                        <Trigger Property="HasItems" Value="false">
+                            <Setter TargetName="DropDownBorder" Property="MinHeight" Value="95" />
                         </Trigger>
-                        <Trigger SourceName="Popup"
-                                 Property="AllowsTransparency"
-                                 Value="true">
-                            <Setter TargetName="DropDownBorder"
-                                    Property="Margin"
-                                    Value="0,0,0,0" />
+                        <Trigger SourceName="PART_EditableTextBox" Property="IsEnabled" Value="False">
+                            <Setter TargetName="PART_EditableTextBox" Property="Foreground" Value="{StaticResource MenuSelectionColor}"/>
+                        </Trigger>
+                        <Trigger SourceName="Popup" Property="AllowsTransparency" Value="true">
+                            <Setter TargetName="DropDownBorder" Property="Margin" Value="0,0,0,0" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

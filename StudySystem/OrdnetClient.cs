@@ -6,7 +6,7 @@ using HtmlAgilityPack;
 
 namespace StudySystem
 {
-    public class OrdnetClient
+    public class OrdnetClient : IDictionaryClient
     {
         private static readonly string URL_TEMPLATE = "https://ordnet.dk/ddo/ordbog?{0}";
         private static readonly string QUERY_TEMPLATE = "query={0}";

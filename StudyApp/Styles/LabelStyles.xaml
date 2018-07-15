@@ -3,8 +3,9 @@
                     xmlns:local="clr-namespace:StudyApp.Styles">
 
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="..\Styles\Styles.xaml"/>
+        <ResourceDictionary Source="Styles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
+    
     <Style TargetType="{x:Type Label}">
         <Setter Property="Foreground" Value="{StaticResource FontColor}"/>
         <Setter Property="Margin" Value="5, 10, 5, 5" />
