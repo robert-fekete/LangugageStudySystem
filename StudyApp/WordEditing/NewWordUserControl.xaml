@@ -23,7 +23,10 @@
             <converters:IntToVisibility x:Key="WarningConverter" VisibleValue="0"/>
         </ResourceDictionary>
     </UserControl.Resources>
-    <Grid Margin="0, 50, 0, 0">
+    <Grid Margin="0, 50, 0, 0" 
+          KeyboardNavigation.TabNavigation="Cycle"
+          KeyboardNavigation.DirectionalNavigation="Cycle"
+          KeyDown="Grid_KeyDown">
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
