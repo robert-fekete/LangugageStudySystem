@@ -3,8 +3,9 @@
                     xmlns:local="clr-namespace:StudyApp.Styles">
 
 
-    <SolidColorBrush x:Key="SelectionColor" Color="#FFAAAAAA" />
-    <SolidColorBrush x:Key="MenuColor" Color="#404040" />
+    <SolidColorBrush x:Key="MenuSelectionColor" Color="#808080" />
+    <SolidColorBrush x:Key="SecondLevelMenuBackgroundColor" Color="#505050" />
+    <SolidColorBrush x:Key="FirstLevelMenuBackgroundColor" Color="#404040" />
     <SolidColorBrush x:Key="BackgroundColor" Color="#252525" />
     <SolidColorBrush x:Key="FontColor" Color="#F0F0F0" />
     <SolidColorBrush x:Key="HighlightColor" Color="#008080" />
