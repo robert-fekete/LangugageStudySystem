@@ -55,6 +55,7 @@
         <Setter Property="Background" Value="{StaticResource FirstLevelMenuBackgroundColor}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="Margin" Value="10" />
+        <Setter Property="IsEditable" Value="False" />
         <Setter Property="BorderThickness"  Value="0" />
         <Setter Property="OverridesDefaultStyle"  Value="true" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility"  Value="Disabled" />
@@ -76,7 +77,8 @@
                                           Content="{TemplateBinding SelectionBoxItem}"
                                           ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
                                           ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
-                                          Margin="0"
+                                          Margin="6, 3, 0, 3"
+                                          Focusable="False"
                                           VerticalAlignment="Stretch"
                                           HorizontalAlignment="Left">
                         </ContentPresenter>
@@ -89,7 +91,7 @@
                                  Margin="6"
                                  Focusable="False"
                                  Background="Transparent"
-                                 IsReadOnly="{TemplateBinding IsReadOnly}" />
+                                 />
                         <Popup x:Name="Popup"
                                Placement="Bottom"
                                IsOpen="{TemplateBinding IsDropDownOpen}"
@@ -98,7 +100,8 @@
                                PopupAnimation="Slide">
                             <Grid x:Name="DropDown"
                                   MinWidth="{TemplateBinding ActualWidth}"
-                                  MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                  MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                  Focusable="False">
                                 <Border x:Name="DropDownBorder"
                                         BorderThickness="1"
                                         Background="{StaticResource FirstLevelMenuBackgroundColor}"
@@ -106,14 +109,17 @@
                                 </Border>
                                 <ScrollViewer Margin="0">
                                     <StackPanel IsItemsHost="True"
-                                                KeyboardNavigation.DirectionalNavigation="Contained" />
+                                                Focusable="False" />
                                 </ScrollViewer>
                             </Grid>
                         </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="HasItems" Value="false">
-                            <Setter TargetName="DropDownBorder" Property="MinHeight" Value="95" />
+                            <Setter TargetName="ToggleButton" Property="IsEnabled" Value="False"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter Property="Foreground" Value="{StaticResource MenuSelectionColor}"/>
                         </Trigger>
                         <Trigger SourceName="PART_EditableTextBox" Property="IsEnabled" Value="False">
                             <Setter TargetName="PART_EditableTextBox" Property="Foreground" Value="{StaticResource MenuSelectionColor}"/>

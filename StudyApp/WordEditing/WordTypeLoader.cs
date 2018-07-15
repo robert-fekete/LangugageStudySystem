@@ -79,6 +79,7 @@ namespace StudyApp.WordEditing
 
             types = null;
             OnPropertyChanged(nameof(Count));
+            OnPropertyChanged(nameof(Types));
         }
 
         private void OnPropertyChanged([CallerMemberName] string propertyName = "")

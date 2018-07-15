@@ -37,6 +37,8 @@ namespace StudyApp.WordEditing
             Debug.WriteLine($"{danishWord} - {englishWord}");
             DanishWord = string.Empty;
             EnglishWord = string.Empty;
+            WordTypes = null;
+            OnPropertyChanged(nameof(WordTypes));
         }
 
         public string EnglishWord
@@ -54,8 +56,7 @@ namespace StudyApp.WordEditing
 
         public bool IsCommentVisible { get; private set; } = false;
         public bool IsTypeWarningVisible => (WordTypes == null || !WordTypes.Any()) && DanishLoader.Count > 0;
-        public string[] WordTypes { get; private set; }
-        public string[] DanishTypes => DanishLoader.Types?.Select(t => t.DisplayName).ToArray();
+        public string[] WordTypes { get; private set; } = new string[0];
 
         public WordTypeLoader DanishLoader { get; } = new WordTypeLoader(new OrdnetClient());
         public WordTypeLoader EnglishLoader { get; } = new WordTypeLoader(new OxfordClient());
@@ -95,6 +96,7 @@ namespace StudyApp.WordEditing
                 WordTypes = intersect.Select(t => t.DisplayName).ToArray();
             }
             OnPropertyChanged(nameof(WordTypes));
+            OnPropertyChanged(nameof(IsTypeWarningVisible));
         }
 
         private async void PropertyChangedHandler(object sender, PropertyChangedEventArgs e)

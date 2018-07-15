@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:StudyApp.WordEditing"
              xmlns:converters="clr-namespace:StudyApp.Converters"
              mc:Ignorable="d" 
-             d:DesignHeight="350" d:DesignWidth="550">
+             d:DesignHeight="600" d:DesignWidth="800">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -15,24 +15,25 @@
                 <ResourceDictionary Source="..\Styles\ComboBoxStyles.xaml"/>
                 <ResourceDictionary Source="..\Styles\LabelStyles.xaml"/>
                 <ResourceDictionary Source="..\Styles\SymbolStyles.xaml"/>
+                <ResourceDictionary Source="..\Styles\ButtonStyles.xaml"/>
 
             </ResourceDictionary.MergedDictionaries>
 
             <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
-            <converters:IntToVisibility x:Key="MultipleResult" VisibleValue="1" GreaterThan="True"/>
-            <converters:IntToVisibility x:Key="AnyResult" VisibleValue="0" GreaterThan="True"/>
+            <converters:IntToBoolConverter x:Key="MultipleResult" Threshold="2" GreaterThan="True"/>
+            <converters:IntToVisibility x:Key="AnyResult" VisibleValue="1" GreaterThan="True"/>
             <converters:IntToVisibility x:Key="NoResult" VisibleValue="0"/>
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid Margin="0, 50, 0, 0" 
           KeyboardNavigation.TabNavigation="Cycle"
-          KeyboardNavigation.DirectionalNavigation="Cycle"
           KeyDown="Grid_KeyDown">
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
-            <RowDefinition Height="100"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="100"/>
@@ -45,11 +46,13 @@
         <TextBox x:Name="DanishWordTextBox" 
                  Grid.Row="0" 
                  Grid.Column="1"
-                 Text="{Binding DanishWord, Delay=500, UpdateSourceTrigger=PropertyChanged}"/>
+                 KeyboardNavigation.TabIndex="1"
+                 Text="{Binding DanishWord, Delay=500, UpdateSourceTrigger=PropertyChanged}"
+                 KeyDown="NavigateNextOnKeyDown"/>
         <Path Grid.Row="0"
               Grid.Column="2"
               Style="{StaticResource SuccessSymbol}"
-              Visibility="{Binding DanishLoader.Count, Mode=OneWay, Converter={StaticResource MultipleResult}}"/>
+              Visibility="{Binding DanishLoader.Count, Mode=OneWay, Converter={StaticResource AnyResult}}"/>
         <Path Grid.Row="0"
               Grid.Column="2"
               Style="{StaticResource WarningSymbol}"
@@ -61,11 +64,13 @@
         <TextBox x:Name="EnglishWordTextBox" 
                  Grid.Row="1" 
                  Grid.Column="1"
-                 Text="{Binding EnglishWord, Delay=500, UpdateSourceTrigger=PropertyChanged}"/>
+                 KeyboardNavigation.TabIndex="2"
+                 Text="{Binding EnglishWord, Delay=500, UpdateSourceTrigger=PropertyChanged}"
+                 KeyDown="NavigateNextOnKeyDown"/>
         <Path Grid.Row="1"
               Grid.Column="2"
               Style="{StaticResource SuccessSymbol}"
-              Visibility="{Binding EnglishLoader.Count, Mode=OneWay, Converter={StaticResource MultipleResult}}"/>
+              Visibility="{Binding EnglishLoader.Count, Mode=OneWay, Converter={StaticResource AnyResult}}"/>
         <Path Grid.Row="1"
               Grid.Column="2"
               Style="{StaticResource WarningSymbol}"
@@ -77,31 +82,45 @@
         <ComboBox x:Name="WordTypes"
                   Grid.Row="2" 
                   Grid.Column="1" 
-                  IsEditable="True"
+                  KeyboardNavigation.TabIndex="3"
                   ItemsSource="{Binding WordTypes}"
                   Visibility="{Binding WordTypes.Count, Converter={StaticResource AnyResult}}"
-                  IsEnabled="{Binding WordTypes.Count, Converter={StaticResource MultipleResult}}"/>
+                  IsEnabled="{Binding WordTypes.Count, Converter={StaticResource MultipleResult}}"
+                  KeyDown="NavigateNextOnKeyDown"/>
         
         <ComboBox x:Name="DanishWordTypes"
                   Grid.Row="2" 
                   Grid.Column="1" 
-                  IsEditable="True"
+                  KeyboardNavigation.TabIndex="4"
                   ItemsSource="{Binding DanishLoader.Types}"
                   Visibility="{Binding WordTypes.Count, Converter={StaticResource NoResult}}"
-                  IsEnabled="{Binding DanishLoader.Count, Converter={StaticResource MultipleResult}}"/>
+                  IsEnabled="{Binding DanishLoader.Count, Converter={StaticResource MultipleResult}}"
+                  KeyDown="NavigateNextOnKeyDown"/>
         
         <Path Grid.Row="2"
               Grid.Column="2"
               Style="{StaticResource WarningSymbol}"
               Visibility="{Binding IsTypeWarningVisible, Converter={StaticResource VisibilityConverter}}"/>
-        
+
         <Label Content="Comment" 
                Grid.Row="3" 
                Grid.Column="0"
-               VerticalAlignment="Top"/>
+               Visibility="{Binding IsCommentVisible, Converter={StaticResource VisibilityConverter}}"/>
         <TextBox Grid.Row="3" 
                  Grid.Column="1" 
                  TextWrapping="Wrap"
-                 Visibility="{Binding IsCommentVisible, Converter={StaticResource VisibilityConverter}}"/>
+                 Height="80"
+                 KeyboardNavigation.TabIndex="5"
+                 Visibility="{Binding IsCommentVisible, Converter={StaticResource VisibilityConverter}}"
+                 KeyDown="NavigateNextOnKeyDown"/>
+        
+        <Button Grid.Row="4"
+                Grid.Column="1"
+                Content="Save"
+                Width="75"
+                KeyboardNavigation.TabIndex="6"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                KeyDown="Button_KeyDown"/>
     </Grid>
 </UserControl>

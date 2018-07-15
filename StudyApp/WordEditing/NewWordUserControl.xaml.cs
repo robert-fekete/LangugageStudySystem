@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -43,6 +44,38 @@ namespace StudyApp.WordEditing
             {
                 viewModel.SaveTranslation(DanishWordTextBox.Text, EnglishWordTextBox.Text);
                 DanishWordTextBox.Focus();
+            }
+        }
+
+        private void Button_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                viewModel.SaveTranslation(DanishWordTextBox.Text, EnglishWordTextBox.Text);
+                DanishWordTextBox.Focus();
+            }
+        }
+
+        private void NavigateNextOnKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter && (e.KeyboardDevice.Modifiers & ModifierKeys.Control) != ModifierKeys.Control)
+            {
+                MoveToNextUIElement(e);
+            }
+        }
+
+        void MoveToNextUIElement(KeyEventArgs e)
+        {
+            FocusNavigationDirection focusDirection = FocusNavigationDirection.Next;
+            TraversalRequest request = new TraversalRequest(focusDirection);
+            UIElement elementWithFocus = Keyboard.FocusedElement as UIElement;
+            
+            if (elementWithFocus != null)
+            {
+                if (elementWithFocus.MoveFocus(request))
+                {
+                    e.Handled = true;
+                }
             }
         }
     }
