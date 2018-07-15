@@ -43,13 +43,6 @@
         </Grid>
     </ControlTemplate>
 
-    <ControlTemplate x:Key="ComboBoxTextBox" TargetType="{x:Type TextBox}">
-        
-        <Border x:Name="PART_ContentHost"
-                Focusable="False"
-                Background="{TemplateBinding Background}" />
-    </ControlTemplate>
-
     <Style x:Key="{x:Type ComboBox}" TargetType="{x:Type ComboBox}">
         <Setter Property="Foreground" Value="{StaticResource FontColor}"/>
         <Setter Property="Background" Value="{StaticResource FirstLevelMenuBackgroundColor}" />
@@ -82,16 +75,6 @@
                                           VerticalAlignment="Stretch"
                                           HorizontalAlignment="Left">
                         </ContentPresenter>
-                        <TextBox x:Name="PART_EditableTextBox"
-                                 Style="{x:Null}"
-                                 Template="{StaticResource ComboBoxTextBox}"
-                                 Foreground="{StaticResource FontColor}"
-                                 HorizontalAlignment="Left"
-                                 VerticalAlignment="Center"
-                                 Margin="6"
-                                 Focusable="False"
-                                 Background="Transparent"
-                                 />
                         <Popup x:Name="Popup"
                                Placement="Bottom"
                                IsOpen="{TemplateBinding IsDropDownOpen}"
@@ -120,9 +103,6 @@
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
                             <Setter Property="Foreground" Value="{StaticResource MenuSelectionColor}"/>
-                        </Trigger>
-                        <Trigger SourceName="PART_EditableTextBox" Property="IsEnabled" Value="False">
-                            <Setter TargetName="PART_EditableTextBox" Property="Foreground" Value="{StaticResource MenuSelectionColor}"/>
                         </Trigger>
                         <Trigger SourceName="Popup" Property="AllowsTransparency" Value="true">
                             <Setter TargetName="DropDownBorder" Property="Margin" Value="0,0,0,0" />
