@@ -12,7 +12,7 @@ namespace StudySystem
         private static readonly string QUERY_TEMPLATE = "query={0}";
         private readonly CachingHttpClient httpClient;
 
-        private static readonly string[] excludedTypes = new[] { "symbol", "suffiks" };
+        private static readonly string[] excludedTypes = new[] { "symbol", "suffiks", "fork." };
 
         public OrdnetClient()
         {
