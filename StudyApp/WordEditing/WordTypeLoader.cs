@@ -37,14 +37,14 @@ namespace StudyApp.WordEditing
 
         public async Task Load(string word)
         {
-            cancellationTokenSource.Cancel();
-            cancellationTokenSource.Dispose();
-            cancellationTokenSource = new CancellationTokenSource();
+            StopPreviousRequest();
+
+            if (string.IsNullOrEmpty(word))
+            {
+                return;
+            }
 
             var cancellationToken = cancellationTokenSource.Token;
-            types = null;
-            OnPropertyChanged(nameof(Count));
-
             try
             {
                 var newTypes = await client.GetWordTypesAsync(word);
@@ -69,6 +69,16 @@ namespace StudyApp.WordEditing
 
             OnPropertyChanged(nameof(Count));
             OnPropertyChanged(nameof(Types));
+        }
+
+        private void StopPreviousRequest()
+        {
+            cancellationTokenSource.Cancel();
+            cancellationTokenSource.Dispose();
+            cancellationTokenSource = new CancellationTokenSource();
+
+            types = null;
+            OnPropertyChanged(nameof(Count));
         }
 
         private void OnPropertyChanged([CallerMemberName] string propertyName = "")

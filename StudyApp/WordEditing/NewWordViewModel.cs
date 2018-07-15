@@ -3,8 +3,6 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using System.Threading;
-using System.Threading.Tasks;
 using StudySystem;
 
 namespace StudyApp.WordEditing
@@ -82,12 +80,12 @@ namespace StudyApp.WordEditing
 
         private async void PropertyChangedHandler(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(DanishWord) && !string.IsNullOrEmpty(DanishWord))
+            if (e.PropertyName == nameof(DanishWord))
             {
                 await danishLoader.Load(DanishWord);
             }
 
-            if (e.PropertyName == nameof(EnglishWord) && !string.IsNullOrEmpty(EnglishWord))
+            if (e.PropertyName == nameof(EnglishWord))
             {
                 await englishLoader.Load(EnglishWord);
             }
