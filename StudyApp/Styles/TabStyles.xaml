@@ -8,6 +8,7 @@
     </ResourceDictionary.MergedDictionaries>
     <Style TargetType="{x:Type TabItem}">
         <Setter Property="Foreground" Value="{StaticResource FontColor}"/>
+        <Setter Property="FontSize" Value="15" />
         <Setter Property="Width" Value="200" />
         <Setter Property="Height" Value="45" />
         <Setter Property="Margin" Value="0" />

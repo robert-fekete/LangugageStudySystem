@@ -4,13 +4,14 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:StudyApp"
+             xmlns:wordEditing="clr-namespace:StudyApp.WordEditing"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Styles\Styles.xaml"/>
-                <ResourceDictionary Source="Styles\TabStyles.xaml"/>
+                <ResourceDictionary Source="..\Styles\Styles.xaml"/>
+                <ResourceDictionary Source="..\Styles\TabStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -18,7 +19,7 @@
         <TabControl local:MenuDependencyProperties.MenuBackground="{StaticResource SecondLevelMenuBackgroundColor}" 
                     local:MenuDependencyProperties.MenuSelection="{StaticResource MenuSelectionColor}">
             <TabItem Header="Add word" DockPanel.Dock="Top" Margin="0, 50, 0, 0">
-                <Label Margin="0, 50, 0, 0" Content="Content goes here..." />
+                <wordEditing:NewWordUserControl/>
             </TabItem>
             <TabItem Header="Overview" DockPanel.Dock="Top"/>
             <TabItem Header="Edit word" DockPanel.Dock="Top"/>
