@@ -10,7 +10,7 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="..\Styles\Styles.xaml"/>
+                <ResourceDictionary Source="..\Styles\Constants.xaml"/>
                 <ResourceDictionary Source="..\Styles\TabStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 

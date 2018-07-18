@@ -3,7 +3,7 @@
                     xmlns:local="clr-namespace:StudyApp.Styles">
     
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="Styles.xaml"/>
+        <ResourceDictionary Source="Constants.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
     <SolidColorBrush x:Key="SymbolGreen" Color="{StaticResource GreenColor}" />

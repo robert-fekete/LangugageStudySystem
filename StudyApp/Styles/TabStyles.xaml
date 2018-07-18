@@ -4,7 +4,7 @@
                     xmlns:studyApp="clr-namespace:StudyApp">
 
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="Styles.xaml"/>
+        <ResourceDictionary Source="Constants.xaml"/>
     </ResourceDictionary.MergedDictionaries>
     
     <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource HighlightColor}"/>
