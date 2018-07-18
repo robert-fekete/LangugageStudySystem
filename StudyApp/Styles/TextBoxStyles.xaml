@@ -5,9 +5,13 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="Styles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
+
+    <SolidColorBrush x:Key="FontBrush" Color="{StaticResource FontColor}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource ThemeColor1}"/>
+    
     <Style TargetType="{x:Type TextBox}">
-        <Setter Property="Foreground" Value="{StaticResource FontColor}"/>
-        <Setter Property="Background" Value="{StaticResource FirstLevelMenuBackgroundColor}" />
+        <Setter Property="Foreground" Value="{StaticResource FontBrush}"/>
+        <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="Margin" Value="10" />
         <Setter Property="BorderThickness"  Value="0" />

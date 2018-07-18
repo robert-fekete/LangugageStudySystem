@@ -13,11 +13,14 @@
                 <ResourceDictionary Source="..\Styles\Styles.xaml"/>
                 <ResourceDictionary Source="..\Styles\TabStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource ThemeColor2}"/>
+            <SolidColorBrush x:Key="SelectionBrush" Color="{StaticResource ThemeColor3}"/>
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid>
-        <TabControl local:MenuDependencyProperties.MenuBackground="{StaticResource SecondLevelMenuBackgroundColor}" 
-                    local:MenuDependencyProperties.MenuSelection="{StaticResource MenuSelectionColor}">
+        <TabControl local:MenuDependencyProperties.MenuBackground="{StaticResource BackgroundBrush}" 
+                    local:MenuDependencyProperties.MenuSelection="{StaticResource SelectionBrush}">
             <TabItem Header="Add word" DockPanel.Dock="Top" Margin="0, 50, 0, 0">
                 <wordEditing:NewWordUserControl/>
             </TabItem>

@@ -9,14 +9,17 @@
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="Styles\Styles.xaml"/>
-            <ResourceDictionary Source="Styles\TabStyles.xaml"/>
+                <ResourceDictionary Source="Styles\Styles.xaml"/>
+                <ResourceDictionary Source="Styles\TabStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            
+            <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource ThemeColor1}"/>
+            <SolidColorBrush x:Key="SelectionBrush" Color="{StaticResource ThemeColor3}"/>
         </ResourceDictionary>
     </Window.Resources>
     <Grid>
-        <TabControl local:MenuDependencyProperties.MenuBackground="{StaticResource FirstLevelMenuBackgroundColor}" 
-                    local:MenuDependencyProperties.MenuSelection="{StaticResource MenuSelectionColor}">
+        <TabControl local:MenuDependencyProperties.MenuBackground="{StaticResource BackgroundBrush}" 
+                    local:MenuDependencyProperties.MenuSelection="{StaticResource SelectionBrush}">
             <TabItem Header="Word practise" DockPanel.Dock="Top" Margin="0, 50, 0, 0">
             </TabItem>
             <TabItem Header="Audio practise" DockPanel.Dock="Top"/>

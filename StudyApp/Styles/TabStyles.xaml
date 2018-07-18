@@ -6,8 +6,14 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="Styles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
+    
+    <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource HighlightColor}"/>
+    <SolidColorBrush x:Key="FontBrush" Color="{StaticResource FontColor}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="HighlightFontBrush" Color="{StaticResource HighlightFontColor}"/>
+
     <Style TargetType="{x:Type TabItem}">
-        <Setter Property="Foreground" Value="{StaticResource FontColor}"/>
+        <Setter Property="Foreground" Value="{StaticResource FontBrush}"/>
         <Setter Property="FontSize" Value="15" />
         <Setter Property="Width" Value="200" />
         <Setter Property="Height" Value="45" />
@@ -29,13 +35,13 @@
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Border" Property="Background" Value="{Binding Path=(studyApp:MenuDependencyProperties.MenuSelection), RelativeSource={RelativeSource AncestorType=TabControl}}" />
                             <Setter TargetName="Border" Property="BorderThickness" Value="3, 0, 0, 0"/>
-                            <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource HighlightColor}"/>
+                            <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource HighlightBrush}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="False">
                             <Setter TargetName="Border" Property="Background" Value="{Binding Path=(studyApp:MenuDependencyProperties.MenuBackground), RelativeSource={RelativeSource AncestorType=TabControl}}" />
                         </Trigger>
                         <Trigger SourceName="Border" Property="IsMouseOver" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource FontHighlightColor}"/>
+                            <Setter Property="Foreground" Value="{StaticResource HighlightFontBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -43,7 +49,7 @@
         </Setter>
     </Style>
     <Style TargetType="TabControl">
-        <Setter Property="Background" Value="{StaticResource BackgroundColor}"/>
+        <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Margin" Value="-2"/>
         <Setter Property="TabStripPlacement" Value="Left"/>

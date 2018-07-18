@@ -6,9 +6,15 @@
         <ResourceDictionary Source="Styles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
+    <SolidColorBrush x:Key="FontBrush" Color="{StaticResource FontColor}"/>
+    <SolidColorBrush x:Key="DisabledFontBrush" Color="{StaticResource DisabledFontColor}"/>
+    <SolidColorBrush x:Key="HighlightFontBrush" Color="{StaticResource HighlightFontColor}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource ThemeColor1}"/>
+    <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource HighlightColor}"/>
+
     <Style TargetType="{x:Type Button}">
-        <Setter Property="Foreground" Value="{StaticResource FontColor}"/>
-        <Setter Property="Background" Value="{StaticResource FirstLevelMenuBackgroundColor}"/>
+        <Setter Property="Foreground" Value="{StaticResource FontBrush}"/>
+        <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
         <Setter Property="FontSize" Value="15" />
         <Setter Property="Margin" Value="10" />
         <Setter Property="Template">
@@ -26,15 +32,15 @@
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Foreground" Value="{StaticResource FontHighlightColor}" />
+                            <Setter Property="Foreground" Value="{StaticResource HighlightFontBrush}" />
                         </Trigger>
 
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter Property="Background" Value="{StaticResource HighlightColor}" />
+                            <Setter Property="Background" Value="{StaticResource HighlightBrush}" />
                         </Trigger>
 
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Foreground" Value="{StaticResource SecondLevelMenuBackgroundColor}" />
+                            <Setter Property="Foreground" Value="{StaticResource DisabledFontBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

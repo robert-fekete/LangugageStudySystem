@@ -3,18 +3,17 @@
                     xmlns:local="clr-namespace:StudyApp.Styles">
 
     <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="..\Styles\Styles.xaml"/>
+        <ResourceDictionary Source="Styles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
-    <!--<Style TargetType="{x:Type ComboBox}">
-        <Setter Property="Foreground" Value="{StaticResource FontColor}"/>
-        <Setter Property="Background" Value="{StaticResource FirstLevelMenuBackgroundColor}" />
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-        <Setter Property="MaxWidth" Value="200" />
-        <Setter Property="Margin" Value="10" />
-        <Setter Property="BorderThickness"  Value="0" />
-        <Setter Property="Padding" Value="6" />
-    </Style>-->
+    <SolidColorBrush x:Key="FontBrush" Color="{StaticResource FontColor}"/>
+    <SolidColorBrush x:Key="ReadonlyFontBrush" Color="{StaticResource ReadOnlyFontColor}"/>
+    <SolidColorBrush x:Key="HighlightFontBrush" Color="{StaticResource HighlightFontColor}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource ThemeColor1}"/>
+    <SolidColorBrush x:Key="ArrowBrush" Color="{StaticResource ThemeColor3}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource ThemeColor3}"/>
+    <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource HighlightColor}"/>
+    <SolidColorBrush x:Key="DropdownBackgroundBrush" Color="{StaticResource ThemeColor3}"/>
 
     <ControlTemplate x:Key="ComboBoxToggleButton"
                  TargetType="{x:Type ToggleButton}">
@@ -26,7 +25,7 @@
             <Border x:Name="Border"
                     Grid.ColumnSpan="2"
                     BorderThickness="0"
-                    Background="{StaticResource FirstLevelMenuBackgroundColor}">
+                    Background="{StaticResource BackgroundBrush}">
             </Border>
             <Border Grid.Column="0"/>
 
@@ -38,14 +37,14 @@
                   StrokeThickness="2"
                   Stretch="Uniform"
                   Width="15"
-                  Stroke="{StaticResource MenuSelectionColor}">
+                  Stroke="{StaticResource ArrowBrush}">
             </Path>
         </Grid>
     </ControlTemplate>
 
     <Style x:Key="{x:Type ComboBox}" TargetType="{x:Type ComboBox}">
-        <Setter Property="Foreground" Value="{StaticResource FontColor}"/>
-        <Setter Property="Background" Value="{StaticResource FirstLevelMenuBackgroundColor}" />
+        <Setter Property="Foreground" Value="{StaticResource FontBrush}"/>
+        <Setter Property="Background" Value="{StaticResource BackgroundBrush}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="Margin" Value="10" />
         <Setter Property="IsEditable" Value="False" />
@@ -87,8 +86,8 @@
                                   Focusable="False">
                                 <Border x:Name="DropDownBorder"
                                         BorderThickness="1"
-                                        Background="{StaticResource FirstLevelMenuBackgroundColor}"
-                                        BorderBrush="{StaticResource MenuSelectionColor}">
+                                        Background="{StaticResource BackgroundBrush}"
+                                        BorderBrush="{StaticResource BorderBrush}">
                                 </Border>
                                 <ScrollViewer Margin="0">
                                     <StackPanel IsItemsHost="True"
@@ -102,7 +101,7 @@
                             <Setter TargetName="ToggleButton" Property="IsEnabled" Value="False"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
-                            <Setter Property="Foreground" Value="{StaticResource MenuSelectionColor}"/>
+                            <Setter Property="Foreground" Value="{StaticResource ReadonlyFontBrush}"/>
                         </Trigger>
                         <Trigger SourceName="Popup" Property="AllowsTransparency" Value="true">
                             <Setter TargetName="DropDownBorder" Property="Margin" Value="0,0,0,0" />
@@ -125,13 +124,13 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Border" Property="Background" Value="{StaticResource MenuSelectionColor}"/>
+                            <Setter TargetName="Border" Property="Background" Value="{StaticResource DropdownBackgroundBrush}"/>
                             <Setter TargetName="Border" Property="BorderThickness" Value="3, 0, 0, 0"/>
-                            <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource HighlightColor}"/>
+                            <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource HighlightBrush}"/>
                             <Setter TargetName="ContentPresenter" Property="Margin" Value="2, 5, 5, 5"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Border" Property="Background" Value="{StaticResource HighlightColor}"/>
+                            <Setter Property="Foreground" Value="{StaticResource HighlightFontBrush}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

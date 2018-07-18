@@ -6,6 +6,10 @@
         <ResourceDictionary Source="Styles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
+    <SolidColorBrush x:Key="SymbolGreen" Color="{StaticResource GreenColor}" />
+    <SolidColorBrush x:Key="SymbolRed" Color="{StaticResource RedColor}" />
+    <SolidColorBrush x:Key="SymbolYellow" Color="{StaticResource YellowColor}" />
+
     <Style x:Key="Symbol" TargetType="{x:Type Path}">
         <Setter Property="StrokeThickness" Value="3"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>

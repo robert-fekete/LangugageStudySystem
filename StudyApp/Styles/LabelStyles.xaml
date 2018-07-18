@@ -5,9 +5,12 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="Styles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
-    
+
+    <SolidColorBrush x:Key="FontBrush" Color="{StaticResource FontColor}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource ThemeColor1}"/>
+
     <Style TargetType="{x:Type Label}">
-        <Setter Property="Foreground" Value="{StaticResource FontColor}"/>
+        <Setter Property="Foreground" Value="{StaticResource FontBrush}"/>
         <Setter Property="FontSize" Value="15" />
         <Setter Property="Margin" Value="10" />
     </Style>
