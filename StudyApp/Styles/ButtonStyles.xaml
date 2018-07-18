@@ -11,7 +11,6 @@
         <Setter Property="Background" Value="{StaticResource FirstLevelMenuBackgroundColor}"/>
         <Setter Property="FontSize" Value="15" />
         <Setter Property="Margin" Value="10" />
-
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Button}">
@@ -32,6 +31,10 @@
 
                         <Trigger Property="IsPressed" Value="True">
                             <Setter Property="Background" Value="{StaticResource HighlightColor}" />
+                        </Trigger>
+
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource SecondLevelMenuBackgroundColor}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

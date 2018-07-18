@@ -28,17 +28,9 @@ namespace StudyApp.WordEditing
                 {
                     danishWord = value;
                     OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsReadyToSubmit));
                 }
             }
-        }
-
-        internal void SaveTranslation(string danishWord, string englishWord)
-        {
-            Debug.WriteLine($"{danishWord} - {englishWord}");
-            DanishWord = string.Empty;
-            EnglishWord = string.Empty;
-            WordTypes = null;
-            OnPropertyChanged(nameof(WordTypes));
         }
 
         public string EnglishWord
@@ -50,32 +42,50 @@ namespace StudyApp.WordEditing
                 {
                     englishWord = value;
                     OnPropertyChanged();
+                    OnPropertyChanged(nameof(IsReadyToSubmit));
                 }
             }
         }
 
+        public bool IsReadyToSubmit => !string.IsNullOrEmpty(DanishWord) && !string.IsNullOrEmpty(EnglishWord) && DanishLoader.Count > 0 && EnglishLoader.Count > 0;
         public bool IsCommentVisible { get; private set; } = false;
         public bool IsTypeWarningVisible => (WordTypes == null || !WordTypes.Any()) && DanishLoader.Count > 0;
         public string[] WordTypes { get; private set; } = new string[0];
 
         public WordTypeLoader DanishLoader { get; } = new WordTypeLoader(new OrdnetClient());
         public WordTypeLoader EnglishLoader { get; } = new WordTypeLoader(new OxfordClient());
-
+        
+        internal void SaveTranslation(string danishWord, string englishWord)
+        {
+            Debug.WriteLine($"{danishWord} - {englishWord}");
+            DanishWord = string.Empty;
+            EnglishWord = string.Empty;
+            WordTypes = null;
+            OnPropertyChanged(nameof(WordTypes));
+        }
 
         private void DanishTypesLoaded(object sender, PropertyChangedEventArgs e)
         {
             OnPropertyChanged(nameof(IsTypeWarningVisible));
-            if (e.PropertyName == "Types")
+            if (e.PropertyName == nameof(WordTypeLoader.Types))
             {
                 RefreshWordTypes();
+            }
+            if (e.PropertyName == nameof(WordTypeLoader.Count))
+            {
+                OnPropertyChanged(nameof(IsReadyToSubmit));
             }
         }
 
         private void EnglishTypesLoaded(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == "Types")
+            if (e.PropertyName == nameof(WordTypeLoader.Types))
             {
                 RefreshWordTypes();
+            }
+            if (e.PropertyName == nameof(WordTypeLoader.Count))
+            {
+                OnPropertyChanged(nameof(IsReadyToSubmit));
             }
         }
 

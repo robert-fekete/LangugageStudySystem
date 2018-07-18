@@ -121,6 +121,7 @@
                 KeyboardNavigation.TabIndex="6"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"
-                KeyDown="Button_KeyDown"/>
+                PreviewKeyDown="Button_KeyDown"
+                IsEnabled="{Binding IsReadyToSubmit}"/>
     </Grid>
 </UserControl>

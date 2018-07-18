@@ -42,8 +42,11 @@ namespace StudyApp.WordEditing
         {
             if (e.Key == Key.Enter && (e.KeyboardDevice.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
             {
-                viewModel.SaveTranslation(DanishWordTextBox.Text, EnglishWordTextBox.Text);
-                DanishWordTextBox.Focus();
+                if (viewModel.IsReadyToSubmit)
+                {
+                    viewModel.SaveTranslation(DanishWordTextBox.Text, EnglishWordTextBox.Text);
+                    DanishWordTextBox.Focus();
+                }
             }
         }
 
@@ -51,8 +54,11 @@ namespace StudyApp.WordEditing
         {
             if (e.Key == Key.Enter)
             {
-                viewModel.SaveTranslation(DanishWordTextBox.Text, EnglishWordTextBox.Text);
-                DanishWordTextBox.Focus();
+                if (viewModel.IsReadyToSubmit)
+                {
+                    viewModel.SaveTranslation(DanishWordTextBox.Text, EnglishWordTextBox.Text);
+                    DanishWordTextBox.Focus();
+                }
             }
         }
 
