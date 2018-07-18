@@ -35,7 +35,7 @@
                             <Setter TargetName="Border" Property="Background" Value="{Binding Path=(studyApp:MenuDependencyProperties.MenuBackground), RelativeSource={RelativeSource AncestorType=TabControl}}" />
                         </Trigger>
                         <Trigger SourceName="Border" Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Border" Property="Background" Value="{StaticResource HighlightColor}"/>
+                            <Setter Property="Foreground" Value="{StaticResource FontHighlightColor}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
