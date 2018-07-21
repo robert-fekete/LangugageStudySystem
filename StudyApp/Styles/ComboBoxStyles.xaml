@@ -100,6 +100,9 @@
                         <Trigger Property="HasItems" Value="false">
                             <Setter TargetName="ToggleButton" Property="IsEnabled" Value="False"/>
                         </Trigger>
+                        <Trigger Property="SelectedValue" Value="{x:Null}">
+                            <Setter Property="SelectedIndex" Value="0"/>
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
                             <Setter Property="Foreground" Value="{StaticResource ReadonlyFontBrush}"/>
                         </Trigger>

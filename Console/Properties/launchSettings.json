@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ConsoleApp": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "C:\\Users\\Roberto\\source\\repos\\DanishStudySystem\\Teszt project-a28f870a35a9.json"
+      }
+    }
+  }
+}

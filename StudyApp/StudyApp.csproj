@@ -64,11 +64,19 @@
     <Compile Include="Menus\WordEditingMenu.xaml.cs">
       <DependentUpon>WordEditingMenu.xaml</DependentUpon>
     </Compile>
+    <Compile Include="WordEditing\AyncAutoResetEvent.cs" />
+    <Compile Include="WordEditing\Controls\ResultIndicatingTextBox.xaml.cs">
+      <DependentUpon>ResultIndicatingTextBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="WordEditing\Controls\TypeSelector.xaml.cs">
+      <DependentUpon>TypeSelector.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="WordEditing\EntryBuilder.cs" />
+    <Compile Include="WordEditing\TypeLoader.cs" />
     <Compile Include="WordEditing\NewWordUserControl.xaml.cs">
       <DependentUpon>NewWordUserControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="WordEditing\NewWordViewModel.cs" />
-    <Compile Include="WordEditing\WordTypeLoader.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -113,6 +121,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="WordEditing\Controls\ResultIndicatingTextBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="WordEditing\Controls\TypeSelector.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="WordEditing\NewWordUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -151,5 +167,6 @@
       <Name>StudySystem</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

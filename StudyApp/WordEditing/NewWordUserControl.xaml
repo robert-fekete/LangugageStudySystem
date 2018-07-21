@@ -3,8 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:StudyApp.WordEditing"
              xmlns:converters="clr-namespace:StudyApp.Converters"
+             xmlns:controls="clr-namespace:StudyApp.WordEditing.Controls"
+             xmlns:local="clr-namespace:StudyApp.WordEditing"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="800">
     <UserControl.Resources>
@@ -20,6 +21,7 @@
             </ResourceDictionary.MergedDictionaries>
 
             <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
+            <converters:BoolToVisibilityConverter x:Key="InvertedVisibilityConverter" TrueVisibility="Hidden" FalseVisibility="Visible"/>
             <converters:IntToBoolConverter x:Key="MultipleResult" Threshold="2" GreaterThan="True"/>
             <converters:IntToVisibility x:Key="AnyResult" VisibleValue="1" GreaterThan="True"/>
             <converters:IntToVisibility x:Key="NoResult" VisibleValue="0"/>
@@ -37,70 +39,41 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="100"/>
-            <ColumnDefinition Width="400"/>
-            <ColumnDefinition Width="30"/>
+            <ColumnDefinition Width="430"/>
         </Grid.ColumnDefinitions>
         <Label Content="Danish" 
                Grid.Row="0" 
                Grid.Column="0"/>
-        <TextBox x:Name="DanishWordTextBox" 
-                 Grid.Row="0" 
-                 Grid.Column="1"
-                 KeyboardNavigation.TabIndex="1"
-                 Text="{Binding DanishWord, Delay=500, UpdateSourceTrigger=PropertyChanged}"
-                 KeyDown="NavigateNextOnKeyDown"/>
-        <Path Grid.Row="0"
-              Grid.Column="2"
-              Style="{StaticResource SuccessSymbol}"
-              Visibility="{Binding DanishLoader.Count, Mode=OneWay, Converter={StaticResource AnyResult}}"/>
-        <Path Grid.Row="0"
-              Grid.Column="2"
-              Style="{StaticResource WarningSymbol}"
-              Visibility="{Binding DanishLoader.Count, Mode=OneWay, Converter={StaticResource NoResult}}"/>
-        
+        <controls:ResultIndicatingTextBox x:Name="DanishTermTextBox" 
+                                          Grid.Row="0"
+                                          Grid.Column="1"
+                                          KeyboardNavigation.TabIndex="1"
+                                          Text="{Binding DanishTerm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          ResultIndicator="{Binding DanishIndicator, Mode=OneWay}"
+                                          KeyDown="NavigateNextOnKeyDown" />
+
         <Label Content="English" 
                Grid.Row="1" 
                Grid.Column="0"/>
-        <TextBox x:Name="EnglishWordTextBox" 
-                 Grid.Row="1" 
-                 Grid.Column="1"
-                 KeyboardNavigation.TabIndex="2"
-                 Text="{Binding EnglishWord, Delay=500, UpdateSourceTrigger=PropertyChanged}"
-                 KeyDown="NavigateNextOnKeyDown"/>
-        <Path Grid.Row="1"
-              Grid.Column="2"
-              Style="{StaticResource SuccessSymbol}"
-              Visibility="{Binding EnglishLoader.Count, Mode=OneWay, Converter={StaticResource AnyResult}}"/>
-        <Path Grid.Row="1"
-              Grid.Column="2"
-              Style="{StaticResource WarningSymbol}"
-              Visibility="{Binding EnglishLoader.Count, Mode=OneWay, Converter={StaticResource NoResult}}"/>
-        
+
+        <controls:ResultIndicatingTextBox x:Name="EnglishTermTextBox" 
+                                          Grid.Row="1"
+                                          Grid.Column="1"
+                                          KeyboardNavigation.TabIndex="2"
+                                          Text="{Binding EnglishTerm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          ResultIndicator="{Binding EnglishIndicator, Mode=OneWay}"
+                                          KeyDown="NavigateNextOnKeyDown" />
+                
         <Label Content="Type" 
                Grid.Row="2" 
                Grid.Column="0"/>
-        <ComboBox x:Name="WordTypes"
-                  Grid.Row="2" 
-                  Grid.Column="1" 
-                  KeyboardNavigation.TabIndex="3"
-                  ItemsSource="{Binding WordTypes}"
-                  Visibility="{Binding WordTypes.Count, Converter={StaticResource AnyResult}}"
-                  IsEnabled="{Binding WordTypes.Count, Converter={StaticResource MultipleResult}}"
-                  KeyDown="NavigateNextOnKeyDown"/>
-        
-        <ComboBox x:Name="DanishWordTypes"
-                  Grid.Row="2" 
-                  Grid.Column="1" 
-                  KeyboardNavigation.TabIndex="4"
-                  ItemsSource="{Binding DanishLoader.Types}"
-                  Visibility="{Binding WordTypes.Count, Converter={StaticResource NoResult}}"
-                  IsEnabled="{Binding DanishLoader.Count, Converter={StaticResource MultipleResult}}"
-                  KeyDown="NavigateNextOnKeyDown"/>
-        
-        <Path Grid.Row="2"
-              Grid.Column="2"
-              Style="{StaticResource WarningSymbol}"
-              Visibility="{Binding IsTypeWarningVisible, Converter={StaticResource VisibilityConverter}}"/>
+        <controls:TypeSelector Grid.Row="2"
+                               Grid.Column="1"
+                               KeyboardNavigation.TabIndex="3"
+                               SelectedItem="{Binding Type, Mode=TwoWay}"
+                               MainSelectorItems="{Binding TypesIntersect}"
+                               BackupSelectorItems="{Binding DanishTypes}"
+                               KeyDown="NavigateNextOnKeyDown"/>
 
         <Label Content="Comment" 
                Grid.Row="3" 

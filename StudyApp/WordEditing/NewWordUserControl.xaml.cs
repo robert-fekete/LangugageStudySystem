@@ -16,26 +16,7 @@ namespace StudyApp.WordEditing
             InitializeComponent();
 
             viewModel = new NewWordViewModel();
-            viewModel.PropertyChanged += ViewModel_PropertyChanged;
-            viewModel.DanishLoader.PropertyChanged += DanishLoader_PropertyChanged;
             DataContext = viewModel;
-        }
-
-        private void ViewModel_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
-        {
-            if (e.PropertyName == nameof(viewModel.WordTypes))
-            {
-                WordTypes.SelectedIndex = 0;
-            }
-        }
-
-        private void DanishLoader_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
-        {
-            Debug.WriteLine(e.PropertyName);
-            if (e.PropertyName == nameof(viewModel.DanishLoader.Types))
-            {
-                DanishWordTypes.SelectedIndex = 0;
-            }
         }
 
         private void Grid_KeyDown(object sender, KeyEventArgs e)
@@ -44,8 +25,8 @@ namespace StudyApp.WordEditing
             {
                 if (viewModel.IsReadyToSubmit)
                 {
-                    viewModel.SaveTranslation(DanishWordTextBox.Text, EnglishWordTextBox.Text);
-                    DanishWordTextBox.Focus();
+                    viewModel.SaveTranslation(DanishTermTextBox.Text, EnglishTermTextBox.Text);
+                    DanishTermTextBox.Focus();
                 }
             }
         }
@@ -56,8 +37,8 @@ namespace StudyApp.WordEditing
             {
                 if (viewModel.IsReadyToSubmit)
                 {
-                    viewModel.SaveTranslation(DanishWordTextBox.Text, EnglishWordTextBox.Text);
-                    DanishWordTextBox.Focus();
+                    viewModel.SaveTranslation(DanishTermTextBox.Text, EnglishTermTextBox.Text);
+                    DanishTermTextBox.Focus();
                 }
             }
         }
@@ -72,11 +53,10 @@ namespace StudyApp.WordEditing
 
         void MoveToNextUIElement(KeyEventArgs e)
         {
-            FocusNavigationDirection focusDirection = FocusNavigationDirection.Next;
-            TraversalRequest request = new TraversalRequest(focusDirection);
-            UIElement elementWithFocus = Keyboard.FocusedElement as UIElement;
-            
-            if (elementWithFocus != null)
+            var focusDirection = FocusNavigationDirection.Next;
+            var request = new TraversalRequest(focusDirection);
+
+            if (Keyboard.FocusedElement is UIElement elementWithFocus)
             {
                 if (elementWithFocus.MoveFocus(request))
                 {

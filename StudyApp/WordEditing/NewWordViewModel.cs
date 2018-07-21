@@ -1,132 +1,168 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using StudyApp.WordEditing.Controls;
 using StudySystem;
 
 namespace StudyApp.WordEditing
 {
     internal class NewWordViewModel : INotifyPropertyChanged
     {
-        private string danishWord;
-        private string englishWord;
-        
+        private readonly EntryBuilder builder = new EntryBuilder();
+        private readonly TypeLoader danishLoader;
+        private readonly TypeLoader englishLoader;
+
+        private ResultIndicator danishIndicator = ResultIndicator.None;
+        private ResultIndicator englishIndicator = ResultIndicator.None;
+
+        private string[] danishTypes = new string[0];
+        private string[] englishTypes = new string[0];
+        private string[] typesIntersect;
+
         public NewWordViewModel()
         {
-            PropertyChanged += PropertyChangedHandler;
-            DanishLoader.PropertyChanged += DanishTypesLoaded;
-            EnglishLoader.PropertyChanged += EnglishTypesLoaded;
+            danishLoader = new TypeLoader(new OrdnetClient(),
+                                     indicator => DanishIndicator = indicator,
+                                     result =>
+                                     {
+                                         DanishTypes = result;
+                                     });
+            englishLoader = new TypeLoader(new OxfordClient(),
+                                      indicator => EnglishIndicator = indicator,
+                                      result =>
+                                      {
+                                          EnglishTypes = result;
+                                      });
         }
 
-        public string DanishWord
+        public string DanishTerm
         {
-            get => danishWord;
+            get => builder.Danish;
             set
             {
-                if (value != danishWord)
+                if (builder.Danish != value)
                 {
-                    danishWord = value;
-                    OnPropertyChanged();
-                    OnPropertyChanged(nameof(IsReadyToSubmit));
+                    builder.Danish = value;
+                    RefreshDanish();
                 }
             }
         }
 
-        public string EnglishWord
+        public string EnglishTerm
         {
-            get => englishWord;
+            get => builder.English;
             set
             {
-                if (value != englishWord)
+                if (builder.English != value)
                 {
-                    englishWord = value;
-                    OnPropertyChanged();
-                    OnPropertyChanged(nameof(IsReadyToSubmit));
+                    builder.English = value;
+                    RefreshEnglish();
                 }
             }
         }
+        public string Type
+        {
+            get => builder.Type;
+            set
+            {
+                Debug.WriteLine($"New Type {value}");
+                builder.Type = value;
+            }
+        }
 
-        public bool IsReadyToSubmit => !string.IsNullOrEmpty(DanishWord) && !string.IsNullOrEmpty(EnglishWord) && DanishLoader.Count > 0 && EnglishLoader.Count > 0;
+        public string[] DanishTypes
+        {
+            get => danishTypes;
+            set
+            {
+                danishTypes = value;
+                RefreshIntersect();
+                OnPropertyChanged();
+            }
+        }
+
+        public string[] EnglishTypes
+        {
+            get => englishTypes;
+            set
+            {
+                englishTypes = value;
+                RefreshIntersect();
+            }
+        }
+
+        public string[] TypesIntersect
+        {
+            get => typesIntersect;
+            set
+            {
+                typesIntersect = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public bool IsReadyToSubmit {
+            get
+            {
+                Debug.WriteLine($"{builder.IsValid},{!danishLoader.IsLoading}, { !englishLoader.IsLoading}");
+                return builder.IsValid && !danishLoader.IsLoading && !englishLoader.IsLoading;
+            }
+        }
+
         public bool IsCommentVisible { get; private set; } = false;
-        public bool IsTypeWarningVisible => (WordTypes == null || !WordTypes.Any()) && DanishLoader.Count > 0;
-        public string[] WordTypes { get; private set; } = new string[0];
-
-        public WordTypeLoader DanishLoader { get; } = new WordTypeLoader(new OrdnetClient());
-        public WordTypeLoader EnglishLoader { get; } = new WordTypeLoader(new OxfordClient());
         
-        internal void SaveTranslation(string danishWord, string englishWord)
+        public ResultIndicator DanishIndicator
         {
-            Debug.WriteLine($"{danishWord} - {englishWord}");
-            DanishWord = string.Empty;
-            EnglishWord = string.Empty;
-            WordTypes = null;
-            OnPropertyChanged(nameof(WordTypes));
-        }
-
-        private void DanishTypesLoaded(object sender, PropertyChangedEventArgs e)
-        {
-            OnPropertyChanged(nameof(IsTypeWarningVisible));
-            if (e.PropertyName == nameof(WordTypeLoader.Types))
+            get => danishIndicator;
+            set
             {
-                RefreshWordTypes();
-            }
-            if (e.PropertyName == nameof(WordTypeLoader.Count))
-            {
-                OnPropertyChanged(nameof(IsReadyToSubmit));
+                danishIndicator = value;
+                OnPropertyChanged();
             }
         }
 
-        private void EnglishTypesLoaded(object sender, PropertyChangedEventArgs e)
+        public ResultIndicator EnglishIndicator
         {
-            if (e.PropertyName == nameof(WordTypeLoader.Types))
+            get => englishIndicator;
+            set
             {
-                RefreshWordTypes();
-            }
-            if (e.PropertyName == nameof(WordTypeLoader.Count))
-            {
-                OnPropertyChanged(nameof(IsReadyToSubmit));
+                englishIndicator = value;
+                OnPropertyChanged();
             }
         }
 
-        private void RefreshWordTypes()
+        private async void RefreshDanish()
         {
-            Debug.WriteLine("Word loaded");
-            var danishTypes = DanishLoader.Types;
-            var englishTypes = EnglishLoader.Types;
-            if (danishTypes == null || englishTypes == null || danishTypes.Count() == 0 || englishTypes.Count() == 0)
-            {
-                WordTypes = new string[0];
-            }
-            else
-            {
-                Debug.WriteLine("Intersect found");
-
-                var intersect = danishTypes.Intersect(englishTypes);
-                WordTypes = intersect.Select(t => t.DisplayName).ToArray();
-            }
-            OnPropertyChanged(nameof(WordTypes));
-            OnPropertyChanged(nameof(IsTypeWarningVisible));
+            await danishLoader.RefreshAsync(builder.Danish);
+            OnPropertyChanged(nameof(IsReadyToSubmit));
         }
 
-        private async void PropertyChangedHandler(object sender, PropertyChangedEventArgs e)
+        private async void RefreshEnglish()
         {
-            if (e.PropertyName == nameof(DanishWord))
-            {
-                await DanishLoader.Load(DanishWord);
-            }
-
-            if (e.PropertyName == nameof(EnglishWord))
-            {
-                await EnglishLoader.Load(EnglishWord);
-            }
+            await englishLoader.RefreshAsync(builder.English);
+            OnPropertyChanged(nameof(IsReadyToSubmit));
         }
 
-        private void OnPropertyChanged([CallerMemberName] string propertyName="")
+        private void RefreshIntersect()
+        {
+            TypesIntersect = danishTypes.Intersect(englishTypes).ToArray();
+        }
+
+        private void OnPropertyChanged([CallerMemberName] string propertyName = "")
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
+        
+        internal void SaveTranslation(string danishWord, string englishWord)
+        {
+            //Debug.WriteLine($"{danishWord} - {englishWord}");
+            //DanishWord = string.Empty;
+            //EnglishWord = string.Empty;
+            //WordTypes = null;
+            //OnPropertyChanged(nameof(WordTypes));
+        }
     }
 }
