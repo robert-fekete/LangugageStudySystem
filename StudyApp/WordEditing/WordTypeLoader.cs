@@ -47,7 +47,7 @@ namespace StudyApp.WordEditing
             var cancellationToken = cancellationTokenSource.Token;
             try
             {
-                var newTypes = await client.GetWordTypesAsync(word);
+                var newTypes = await client.GetWordTypesAsync(word, cancellationToken);
 
                 if (cancellationToken.IsCancellationRequested)
                 {
@@ -55,6 +55,11 @@ namespace StudyApp.WordEditing
                     return;
                 }
                 types = newTypes;
+            }
+            catch (TaskCanceledException)
+            {
+                types = new WordType[0];
+                Debug.WriteLine("Type fetching task was cancelled");
             }
             catch (InvalidOperationException ex)
             {

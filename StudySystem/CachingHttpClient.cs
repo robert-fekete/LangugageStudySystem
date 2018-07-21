@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
 
@@ -18,7 +19,7 @@ namespace StudySystem
             this.retry = retry;
         }
 
-        internal async Task<string> GetPageAsync(string url)
+        internal async Task<string> GetPageAsync(string url, CancellationToken token)
         {
             if (cache.ContainsKey(url))
             {
@@ -27,7 +28,10 @@ namespace StudySystem
 
             using (var client = new HttpClient(new RetryHandler(new HttpClientHandler(), retry)))
             {
-                var content = await client.GetStringAsync(url);
+                var response = await client.GetAsync(url, token);
+
+                var content = await response.Content.ReadAsStringAsync();
+
                 var decodedContent = HttpUtility.HtmlDecode(content);
                 cache[url] = decodedContent;
 

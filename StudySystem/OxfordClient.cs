@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using HtmlAgilityPack;
 
@@ -18,10 +19,10 @@ namespace StudySystem
             httpClient = new CachingHttpClient();
         }
 
-        public async Task<IEnumerable<WordType>> GetWordTypesAsync(string keyWord)
+        public async Task<IEnumerable<WordType>> GetWordTypesAsync(string keyWord, CancellationToken token)
         {
             var url = string.Format(URL_TEMPLATE, keyWord);
-            var html = await httpClient.GetPageAsync(url);
+            var html = await httpClient.GetPageAsync(url, token);
 
             var sectionSelector = "//div[@class='entryWrapper']";
             var typeSelector = "./h3[@class='ps pos']/span[@class='pos']";
