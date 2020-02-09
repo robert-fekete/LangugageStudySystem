@@ -3,10 +3,10 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using StudySystem.WordEditing.Controls;
+using StudySystem.Words.Controls;
 using StudySystem.Dictionaries;
 
-namespace StudySystem.WordEditing
+namespace StudySystem.Words
 {
     internal class TypeLoader
     {

@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace StudySystem.WordEditing
+namespace StudySystem.Words
 {
     /// <summary>
     /// Interaction logic for NewWordUserControl.xaml

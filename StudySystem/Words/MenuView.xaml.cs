@@ -1,9 +1,9 @@
 ﻿using System.Windows.Controls;
 
-namespace StudySystem.WordEditing
+namespace StudySystem.Words
 {
     /// <summary>
-    /// Interaction logic for WordEditingMenu.xaml
+    /// Interaction logic for WordsMenu.xaml
     /// </summary>
     public partial class MenuView : UserControl
     {

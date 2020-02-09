@@ -20,16 +20,16 @@
       <SubType>Code</SubType>
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Update="WordEditing\WordEditingMenu.xaml.cs">
+    <Compile Update="Words\WordEditingMenu.xaml.cs">
       <DependentUpon>WordEditingMenu.xaml</DependentUpon>
     </Compile>
-    <Compile Update="WordEditing\Controls\ResultIndicatingTextBox.xaml.cs">
+    <Compile Update="Words\Controls\ResultIndicatingTextBox.xaml.cs">
       <DependentUpon>ResultIndicatingTextBox.xaml</DependentUpon>
     </Compile>
-    <Compile Update="WordEditing\Controls\TypeSelector.xaml.cs">
+    <Compile Update="Words\Controls\TypeSelector.xaml.cs">
       <DependentUpon>TypeSelector.xaml</DependentUpon>
     </Compile>
-    <Compile Update="WordEditing\NewWordUserControl.xaml.cs">
+    <Compile Update="Words\NewWordUserControl.xaml.cs">
       <DependentUpon>NewWordUserControl.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
@@ -38,16 +38,16 @@
     <Page Update="MainWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="WordEditing\MenuView.xaml">
+    <Page Update="Words\MenuView.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="WordEditing\Controls\ResultIndicatingTextBox.xaml">
+    <Page Update="Words\Controls\ResultIndicatingTextBox.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="WordEditing\Controls\TypeSelector.xaml">
+    <Page Update="Words\Controls\TypeSelector.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="WordEditing\NewWordUserControl.xaml">
+    <Page Update="Words\NewWordUserControl.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>

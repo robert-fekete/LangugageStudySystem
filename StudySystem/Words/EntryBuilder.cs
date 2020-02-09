@@ -1,4 +1,4 @@
-﻿namespace StudySystem.WordEditing
+﻿namespace StudySystem.Words
 {
     internal class EntryBuilder
     {

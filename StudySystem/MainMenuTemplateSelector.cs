@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
-using StudySystem.WordEditing;
+using StudySystem.Words;
 
 namespace StudySystem
 {

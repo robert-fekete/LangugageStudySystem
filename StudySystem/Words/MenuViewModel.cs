@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Common.UserInterface.Menus;
 
-namespace StudySystem.WordEditing
+namespace StudySystem.Words
 {
     internal class MenuViewModel
     {

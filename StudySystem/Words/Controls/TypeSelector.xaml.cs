@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace StudySystem.WordEditing.Controls
+namespace StudySystem.Words.Controls
 {
     /// <summary>
     /// Interaction logic for TypeSelector.xaml

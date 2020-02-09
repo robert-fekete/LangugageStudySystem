@@ -5,12 +5,12 @@ namespace StudySystem
 {
     internal class MainWindowViewModel
     {
-        private WordEditing.MenuViewModel wordEditingMenuViewModel = new WordEditing.MenuViewModel();
+        private Words.MenuViewModel wordsMenuViewModel = new Words.MenuViewModel();
         public MainWindowViewModel()
         {
             MenuItems = new List<MenuItem>()
             {
-                new MenuItem("Words", wordEditingMenuViewModel, true)
+                new MenuItem("Words", wordsMenuViewModel, true)
             };
         }
         public List<MenuItem> MenuItems { get; }

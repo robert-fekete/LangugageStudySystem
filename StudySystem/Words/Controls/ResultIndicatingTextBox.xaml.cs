@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace StudySystem.WordEditing.Controls
+namespace StudySystem.Words.Controls
 {
     /// <summary>
     /// Interaction logic for ResultIndicatingTextBox.xaml

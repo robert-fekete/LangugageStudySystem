@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace StudySystem.WordEditing
+namespace StudySystem.Words
 {
     internal class AsyncAutoResetEvent
     {

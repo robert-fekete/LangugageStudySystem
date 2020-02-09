@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:StudySystem"
-        xmlns:wordEditing="clr-namespace:StudySystem.WordEditing"
+        xmlns:words="clr-namespace:StudySystem.Words"
         xmlns:menus="clr-namespace:Common.UserInterface.Menus;assembly=Common.UserInterface"
         mc:Ignorable="d"
         Title="MainWindow" Height="900" Width="1000">
@@ -18,7 +18,7 @@
             </DataTemplate>
 
             <DataTemplate x:Key="WordsMenuTemplate">
-                <wordEditing:MenuView/>
+                <words:MenuView/>
             </DataTemplate>
 
             <local:MainMenuTemplateSelector x:Key="MainMenuTemplateSelector"
