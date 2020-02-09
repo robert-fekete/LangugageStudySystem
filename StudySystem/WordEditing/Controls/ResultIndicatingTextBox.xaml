@@ -27,6 +27,7 @@
         
         <TextBox x:Name="InputField" 
                  Grid.Column="0"
+                 Style="{StaticResource DefaultTextBoxStyle}"
                  KeyboardNavigation.TabIndex="{TemplateBinding KeyboardNavigation.TabIndex}"
                  Text="{Binding Text, Delay=200, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         

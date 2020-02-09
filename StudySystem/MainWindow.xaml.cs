@@ -10,6 +10,7 @@ namespace StudySystem
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new MainWindowViewModel();
         }
     }
 }

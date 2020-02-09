@@ -20,7 +20,7 @@
       <SubType>Code</SubType>
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Update="Menus\WordEditingMenu.xaml.cs">
+    <Compile Update="WordEditing\WordEditingMenu.xaml.cs">
       <DependentUpon>WordEditingMenu.xaml</DependentUpon>
     </Compile>
     <Compile Update="WordEditing\Controls\ResultIndicatingTextBox.xaml.cs">
@@ -38,28 +38,7 @@
     <Page Update="MainWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Menus\WordEditingMenu.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Styles\ButtonStyles.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Styles\ComboBoxStyles.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Styles\Constants.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Styles\LabelStyles.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Styles\SymbolStyles.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Styles\TabStyles.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Styles\TextBoxStyles.xaml">
+    <Page Update="WordEditing\MenuView.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="WordEditing\Controls\ResultIndicatingTextBox.xaml">

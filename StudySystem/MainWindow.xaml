@@ -4,29 +4,31 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:StudySystem"
+        xmlns:wordEditing="clr-namespace:StudySystem.WordEditing"
+        xmlns:menus="clr-namespace:Common.UserInterface.Menus;assembly=Common.UserInterface"
         mc:Ignorable="d"
         Title="MainWindow" Height="900" Width="1000">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Styles\Constants.xaml"/>
-                <ResourceDictionary Source="Styles\TabStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Menus/MenuStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             
-            <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource ThemeColor1}"/>
-            <SolidColorBrush x:Key="SelectionBrush" Color="{StaticResource ThemeColor3}"/>
+            <DataTemplate x:Key="EmptyMenuTemplate">
+            </DataTemplate>
+
+            <DataTemplate x:Key="WordsMenuTemplate">
+                <wordEditing:MenuView/>
+            </DataTemplate>
+
+            <local:MainMenuTemplateSelector x:Key="MainMenuTemplateSelector"
+                                            WordRepositoryTemplate="{StaticResource WordsMenuTemplate}"/>
         </ResourceDictionary>
     </Window.Resources>
     <Grid>
-        <TabControl local:MenuDependencyProperties.MenuBackground="{StaticResource BackgroundBrush}" 
-                    local:MenuDependencyProperties.MenuSelection="{StaticResource SelectionBrush}">
-            <TabItem Header="Word practise" DockPanel.Dock="Top" Margin="0, 50, 0, 0">
-            </TabItem>
-            <TabItem Header="Audio practise" DockPanel.Dock="Top"/>
-            <TabItem Header="User" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" />
-            <TabItem Header="Word editing" DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
-                <local:WordEditingMenu/>
-            </TabItem>
-        </TabControl>
+        <ListView ItemsSource="{Binding MenuItems}"
+                  Style="{StaticResource DefaultMainMenuStyle}"
+                  HorizontalAlignment="Stretch"
+                  menus:MenuDependencyProperties.ContentTemplateSelector="{StaticResource MainMenuTemplateSelector}"/>
     </Grid>
 </Window>

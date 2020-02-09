@@ -11,24 +11,19 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="..\Styles\Constants.xaml"/>
-                <ResourceDictionary Source="..\Styles\TextBoxStyles.xaml"/>
-                <ResourceDictionary Source="..\Styles\ComboBoxStyles.xaml"/>
-                <ResourceDictionary Source="..\Styles\LabelStyles.xaml"/>
-                <ResourceDictionary Source="..\Styles\SymbolStyles.xaml"/>
-                <ResourceDictionary Source="..\Styles\ButtonStyles.xaml"/>
-
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TextBoxStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
+            <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Collapsed"/>
             <converters:BoolToVisibilityConverter x:Key="InvertedVisibilityConverter" TrueVisibility="Hidden" FalseVisibility="Visible"/>
             <converters:IntToBoolConverter x:Key="MultipleResult" Threshold="2" GreaterThan="True"/>
             <converters:IntToVisibility x:Key="AnyResult" VisibleValue="1" GreaterThan="True"/>
             <converters:IntToVisibility x:Key="NoResult" VisibleValue="0"/>
         </ResourceDictionary>
     </UserControl.Resources>
-    <Grid Margin="0, 50, 0, 0" 
-          KeyboardNavigation.TabNavigation="Cycle"
+    <Grid KeyboardNavigation.TabNavigation="Cycle"
           KeyDown="Grid_KeyDown">
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
@@ -39,36 +34,44 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="100"/>
-            <ColumnDefinition Width="430"/>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="30"/>
         </Grid.ColumnDefinitions>
+        
         <Label Content="Danish" 
+               Style="{StaticResource DefaultLabelStyle}"
                Grid.Row="0" 
                Grid.Column="0"/>
         <controls:ResultIndicatingTextBox x:Name="DanishTermTextBox" 
                                           Grid.Row="0"
                                           Grid.Column="1"
+                                          Grid.ColumnSpan="2"
                                           KeyboardNavigation.TabIndex="1"
                                           Text="{Binding DanishTerm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                           ResultIndicator="{Binding DanishIndicator, Mode=OneWay}"
                                           KeyDown="NavigateNextOnKeyDown" />
 
         <Label Content="English" 
+               Style="{StaticResource DefaultLabelStyle}"
                Grid.Row="1" 
                Grid.Column="0"/>
 
         <controls:ResultIndicatingTextBox x:Name="EnglishTermTextBox" 
                                           Grid.Row="1"
                                           Grid.Column="1"
+                                          Grid.ColumnSpan="2"
                                           KeyboardNavigation.TabIndex="2"
                                           Text="{Binding EnglishTerm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                           ResultIndicator="{Binding EnglishIndicator, Mode=OneWay}"
                                           KeyDown="NavigateNextOnKeyDown" />
-                
+
         <Label Content="Type" 
+               Style="{StaticResource DefaultLabelStyle}"
                Grid.Row="2" 
                Grid.Column="0"/>
         <controls:TypeSelector Grid.Row="2"
                                Grid.Column="1"
+                               Grid.ColumnSpan="2"
                                KeyboardNavigation.TabIndex="3"
                                SelectedItem="{Binding Type, Mode=TwoWay}"
                                MainSelectorItems="{Binding TypesIntersect}"
@@ -76,11 +79,13 @@
                                KeyDown="NavigateNextOnKeyDown"/>
 
         <Label Content="Comment" 
+               Style="{StaticResource DefaultLabelStyle}"
                Grid.Row="3" 
                Grid.Column="0"
                Visibility="{Binding IsCommentVisible, Converter={StaticResource VisibilityConverter}}"/>
         <TextBox Grid.Row="3" 
                  Grid.Column="1" 
+                 Style="{StaticResource DefaultTextBoxStyle}"
                  TextWrapping="Wrap"
                  Height="80"
                  KeyboardNavigation.TabIndex="5"
@@ -89,8 +94,8 @@
         
         <Button Grid.Row="4"
                 Grid.Column="1"
+                Style="{StaticResource DefaultButtonStyle}"
                 Content="Save"
-                Width="75"
                 KeyboardNavigation.TabIndex="6"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"

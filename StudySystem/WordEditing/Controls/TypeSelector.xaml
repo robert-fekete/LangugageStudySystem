@@ -11,9 +11,8 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="..\..\Styles\Constants.xaml"/>
-                <ResourceDictionary Source="..\..\Styles\ComboBoxStyles.xaml"/>
-                <ResourceDictionary Source="..\..\Styles\SymbolStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ComboBoxStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/SymbolStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
@@ -27,6 +26,7 @@
         </Grid.ColumnDefinitions>
         <ComboBox x:Name="MainSelector"
                   Grid.Column="0" 
+                  Style="{StaticResource DefaultComboBoxStyle}"
                   SelectedItem="{Binding MainSelectorSelectedItem, Mode=TwoWay}"
                   KeyboardNavigation.TabIndex="{TemplateBinding KeyboardNavigation.TabIndex}"
                   ItemsSource="{Binding MainSelectorItems}"
@@ -35,6 +35,7 @@
 
         <ComboBox x:Name="BackupSelector"
                   Grid.Column="0" 
+                  Style="{StaticResource DefaultComboBoxStyle}"
                   SelectedItem="{Binding BackupSelectorSelectedItem, Mode=TwoWay}"
                   KeyboardNavigation.TabIndex="{TemplateBinding KeyboardNavigation.TabIndex}"
                   ItemsSource="{Binding BackupSelectorItems}"
