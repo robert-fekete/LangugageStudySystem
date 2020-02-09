@@ -1,0 +1,103 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using HtmlAgilityPack;
+
+namespace StudySystem.Dictionaries
+{
+    public class OxfordClient : IDictionaryClient
+    {
+        private static readonly string URL_TEMPLATE = "https://en.oxforddictionaries.com/definition/{0}";
+        private readonly CachingHttpClient httpClient;
+
+        private static readonly string[] excludedTypes = new[] { "abbreviation", "phrase", "predeterminer" };
+
+        public OxfordClient()
+        {
+            httpClient = new CachingHttpClient();
+        }
+
+        public async Task<IEnumerable<WordType>> GetWordTypesAsync(string keyWord, CancellationToken token)
+        {
+            var url = string.Format(URL_TEMPLATE, keyWord);
+            var html = await httpClient.GetPageAsync(url, token);
+
+            var sectionSelector = "//div[@class='entryWrapper']";
+            var typeSelector = "./h3[@class='ps pos']/span[@class='pos']";
+            var wordSelector = "./header/h2[@class='hwg']/span[@class='hw']";
+
+            var result = new List<WordType>();
+
+            var doc = new HtmlDocument();
+            doc.LoadHtml(html);
+
+            var sectionNode = doc.DocumentNode.SelectNodes(sectionSelector);
+            if (sectionNode == null)
+            {
+                throw new InvalidOperationException($"No English section found for {keyWord}");
+            }
+            var section = HtmlNode.CreateNode(sectionNode.First().OuterHtml);
+
+            bool addWord = false;
+            List<string> types = new List<string>();
+            foreach(var child in section.ChildNodes)
+            {
+                if (child.GetClasses().First() == "entryHead")
+                {
+                    addWord = false;
+                    var wordNode = child.SelectNodes(wordSelector)?.First();
+                    if (wordNode != null && IsWordMatching(keyWord, wordNode.InnerText))
+                    {
+                        addWord = true;
+                    }
+                }
+                if (child.GetClasses().First() == "gramb")
+                {
+                    if (addWord)
+                    {
+                        var typeNodes = child.SelectNodes(typeSelector);
+                        if (typeNodes != null)
+                        {
+                            var temp = typeNodes.Select(n => n.InnerText)
+                                                .SelectMany(s => s.Split(new[] { ',', '&' }))
+                                                .Select(s => s.Trim())
+                                                .Where(s => !string.IsNullOrEmpty(s))
+                                                .Where(s => !excludedTypes.Contains(s));
+                            types.AddRange(temp);
+                        }
+                    }
+                }
+            }
+            
+            foreach (var type in types)
+            {
+                result.Add(WordType.FromOxford(type));
+            }
+
+            return result;
+        }
+
+        private static bool IsWordMatching(string keyWord, string word)
+        {
+            if (string.Equals(keyWord, word, StringComparison.InvariantCultureIgnoreCase))
+            {
+                return true;
+            }
+
+            if (word.Length < keyWord.Length || !word.StartsWith(keyWord))
+            {
+                return false;
+            }
+
+            var ending = word.Substring(keyWord.Length);
+            if (ending == "s" || Int32.TryParse(ending, out int _))
+            {
+                return true;
+            }
+
+            return false;
+        }
+    }
+}

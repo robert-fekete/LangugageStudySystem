@@ -1,0 +1,102 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using HtmlAgilityPack;
+
+namespace StudySystem.Dictionaries
+{
+    public class OrdnetClient : IDictionaryClient
+    {
+        private static readonly string URL_TEMPLATE = "https://ordnet.dk/ddo/ordbog?{0}";
+        private static readonly string QUERY_TEMPLATE = "query={0}";
+        private readonly CachingHttpClient httpClient;
+
+        private static readonly string[] excludedTypes = new[] { "symbol", "suffiks", "fork." };
+
+        public OrdnetClient()
+        {
+            httpClient = new CachingHttpClient();
+        }
+
+        public async Task<IEnumerable<WordType>> GetWordTypesAsync(string keyWord, CancellationToken token)
+        {
+            var queryToken = string.Format(QUERY_TEMPLATE, keyWord);
+            var url = string.Format(URL_TEMPLATE, queryToken);
+            var html = await httpClient.GetPageAsync(url, token);
+
+            var selector = "//dl[@id='search-panel']/dd[@class='portletResult']/div[@class='opslagsordBox']/div/div[@class='searchResultBox']/div";
+
+            var result = new List<WordType>();
+
+            var doc = new HtmlDocument();
+            doc.LoadHtml(html);
+            var nodes = doc.DocumentNode.SelectNodes(selector).Select(n => n.OuterHtml);
+            if (nodes.Count() == 0)
+            {
+                throw new InvalidOperationException($"No result for Danish {keyWord}");
+            }
+
+            foreach(var innerHtml in nodes)
+            {
+                var node = HtmlNode.CreateNode(innerHtml);
+                var word = node.ChildNodes[3].InnerText.Trim();
+                var type = node.ChildNodes[4].InnerText.Trim();
+
+                if (IsWordMatching(keyWord, word))
+                {
+                    if (!excludedTypes.Contains(type))
+                    {
+                        var wordType = WordType.FromOrdnet(type);
+                        result.Add(wordType);
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        private static bool IsWordMatching(string keyWord, string word)
+        {
+            if(string.Equals(keyWord, word, StringComparison.InvariantCultureIgnoreCase))
+            {
+                return true;
+            }
+
+            if (word.Length < keyWord.Length || !word.StartsWith(keyWord))
+            {
+                return false;
+            }
+
+            var token = word;
+            var ellerIndex = word.IndexOf("eller");
+            if (ellerIndex > 0) // -1: not found, 0: keyWord is actually eller
+            {
+                token = word.Substring(0, ellerIndex).Trim();
+                if (string.Equals(keyWord, token, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            var nbspIndex = token.IndexOf(Convert.ToChar(160));
+            if (nbspIndex > -1)
+            {
+                token = token.Substring(0, nbspIndex).Trim();
+                if (string.Equals(keyWord, token, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            var ending = token.Substring(keyWord.Length);
+            if(Int32.TryParse(ending, out var _))
+            {
+                return true;
+            }
+
+            return false;
+        }
+    }
+}
