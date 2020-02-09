@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using StudySystem.Words.Controls;
 using StudySystem.Dictionaries;
 
-namespace StudySystem.Words
+namespace StudySystem.Words.Add
 {
     internal class NewWordViewModel : INotifyPropertyChanged
     {

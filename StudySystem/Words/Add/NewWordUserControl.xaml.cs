@@ -1,9 +1,8 @@
-﻿using System.Diagnostics;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace StudySystem.Words
+namespace StudySystem.Words.Add
 {
     /// <summary>
     /// Interaction logic for NewWordUserControl.xaml
