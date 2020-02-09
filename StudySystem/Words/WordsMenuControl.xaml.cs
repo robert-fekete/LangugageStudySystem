@@ -3,11 +3,11 @@
 namespace StudySystem.Words
 {
     /// <summary>
-    /// Interaction logic for WordsMenu.xaml
+    /// Interaction logic for WordsMenuControl.xaml
     /// </summary>
-    public partial class MenuView : UserControl
+    public partial class WordsMenuControl : UserControl
     {
-        public MenuView()
+        public WordsMenuControl()
         {
             InitializeComponent();
         }

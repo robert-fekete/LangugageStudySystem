@@ -38,7 +38,7 @@
     <Page Update="MainWindow.xaml">
       <SubType>Designer</SubType>
     </Page>
-    <Page Update="Words\MenuView.xaml">
+    <Page Update="Words\WordsMenuControl.xaml">
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Words\Controls\ResultIndicatingTextBox.xaml">

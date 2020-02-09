@@ -6,7 +6,7 @@ using System.Windows.Controls;
 
 namespace StudySystem.Words
 {
-    internal class SubMenuTemplateSelector : DataTemplateSelector
+    internal class WordsMenuTemplateSelector : DataTemplateSelector
     {
         public DataTemplate? AddWordTemplate { get; set; }
         //public DataTemplate WordPractiseTempalte { get; set; }
