@@ -20,11 +20,13 @@ namespace StudyApp.WordEditing
             {
                 if (isSignaled)
                 {
+                    // It is signaled, no reason to wait
                     isSignaled = false;
                     return COMPLETED;
                 }
                 else
                 {
+                    // It is not signaled, start waiting async mode
                     var tcs = new TaskCompletionSource<bool>();
                     waitingQueue.Enqueue(tcs);
                     return tcs.Task;
@@ -39,12 +41,18 @@ namespace StudyApp.WordEditing
             lock (waitingQueue)
             {
                 if (waitingQueue.Count > 0)
+                    // Don't set it to signaled, empty the queue first
                     toRelease = waitingQueue.Dequeue();
                 else if (!isSignaled)
+                    // Nobody is currently waiting and it is not signaled
                     isSignaled = true;
+                else
+                {
+                    // It is already signaled
+                }
             }
 
-            toRelease?.SetResult(true);
+            toRelease?.SetResult(true); // This should move into the first if block
         }
     }
 }
