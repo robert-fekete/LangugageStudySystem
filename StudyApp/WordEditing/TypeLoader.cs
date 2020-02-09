@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using StudyApp.WordEditing.Controls;
-using StudySystem;
+using StudySytem;
 
 namespace StudyApp.WordEditing
 {

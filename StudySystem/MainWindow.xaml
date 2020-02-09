@@ -1,0 +1,32 @@
+﻿<Window x:Class="StudySystem.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StudySystem"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="900" Width="1000">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles\Constants.xaml"/>
+                <ResourceDictionary Source="Styles\TabStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            
+            <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource ThemeColor1}"/>
+            <SolidColorBrush x:Key="SelectionBrush" Color="{StaticResource ThemeColor3}"/>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <TabControl local:MenuDependencyProperties.MenuBackground="{StaticResource BackgroundBrush}" 
+                    local:MenuDependencyProperties.MenuSelection="{StaticResource SelectionBrush}">
+            <TabItem Header="Word practise" DockPanel.Dock="Top" Margin="0, 50, 0, 0">
+            </TabItem>
+            <TabItem Header="Audio practise" DockPanel.Dock="Top"/>
+            <TabItem Header="User" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" />
+            <TabItem Header="Word editing" DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+                <local:WordEditingMenu/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

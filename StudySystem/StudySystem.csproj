@@ -1,11 +1,76 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <UseWPF>true</UseWPF>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="HtmlAgilityPack" Version="1.8.5" />
+    <ProjectReference Include="..\StudySystem.Dictionaries\StudySystem.Dictionaries.csproj" />
+    <ProjectReference Include="..\Submodules\common.userinterface\Common.UserInterface\Common.UserInterface.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="App.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="MainWindow.xaml.cs">
+      <SubType>Code</SubType>
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="Menus\WordEditingMenu.xaml.cs">
+      <DependentUpon>WordEditingMenu.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="WordEditing\Controls\ResultIndicatingTextBox.xaml.cs">
+      <DependentUpon>ResultIndicatingTextBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="WordEditing\Controls\TypeSelector.xaml.cs">
+      <DependentUpon>TypeSelector.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="WordEditing\NewWordUserControl.xaml.cs">
+      <DependentUpon>NewWordUserControl.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="MainWindow.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Menus\WordEditingMenu.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\ButtonStyles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\ComboBoxStyles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\Constants.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\LabelStyles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\SymbolStyles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\TabStyles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Styles\TextBoxStyles.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="WordEditing\Controls\ResultIndicatingTextBox.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="WordEditing\Controls\TypeSelector.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="WordEditing\NewWordUserControl.xaml">
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
 
 </Project>

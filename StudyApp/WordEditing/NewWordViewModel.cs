@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using StudyApp.WordEditing.Controls;
-using StudySystem;
+using StudySytem;
 
 namespace StudyApp.WordEditing
 {

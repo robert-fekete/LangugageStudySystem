@@ -162,9 +162,9 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\StudySystem\StudySystem.csproj">
+    <ProjectReference Include="..\StudySystem1\StudySystem1.csproj">
       <Project>{ff9bfce3-2a0b-48c8-b250-a9aed6830b3d}</Project>
-      <Name>StudySystem</Name>
+      <Name>StudySystem1</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />

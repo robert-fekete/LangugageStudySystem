@@ -1,0 +1,35 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:StudySystem.Styles">
+    
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Constants.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <SolidColorBrush x:Key="SymbolGreen" Color="{StaticResource GreenColor}" />
+    <SolidColorBrush x:Key="SymbolRed" Color="{StaticResource RedColor}" />
+    <SolidColorBrush x:Key="SymbolYellow" Color="{StaticResource YellowColor}" />
+
+    <Style x:Key="Symbol" TargetType="{x:Type Path}">
+        <Setter Property="StrokeThickness" Value="3"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="Width" Value="20"/>
+    </Style>
+
+    <Style x:Key="SuccessSymbol" BasedOn="{StaticResource Symbol}" TargetType="{x:Type Path}">
+        <Setter Property="Data" Value="M 0 0 L 0.707 0.707 L 2.117 -0.707"/>
+        <Setter Property="Stroke" Value="{StaticResource SymbolGreen}" />
+    </Style>
+
+    <Style x:Key="WarningSymbol" BasedOn="{StaticResource Symbol}" TargetType="{x:Type Path}">
+        <Setter Property="Data" Value="M 0 0 L 0.5 -0.866 L 1 0 Z"/>
+        <Setter Property="Fill" Value="{StaticResource SymbolYellow}" />
+    </Style>
+
+    <Style x:Key="ErrorSymbol" BasedOn="{StaticResource Symbol}" TargetType="{x:Type Path}">
+        <Setter Property="Data" Value="M 0 0 L 1 1 M 1 0 L 0 1"/>
+        <Setter Property="Stroke" Value="{StaticResource SymbolRed}" />
+    </Style>
+</ResourceDictionary>
