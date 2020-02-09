@@ -12,17 +12,16 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Menus/MenuStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Log/LogViewDataTemplate.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             
-            <DataTemplate x:Key="EmptyMenuTemplate">
-            </DataTemplate>
-
             <DataTemplate x:Key="WordsMenuTemplate">
                 <words:WordsMenuControl/>
             </DataTemplate>
 
             <local:MainMenuTemplateSelector x:Key="MainMenuTemplateSelector"
-                                            WordRepositoryTemplate="{StaticResource WordsMenuTemplate}"/>
+                                            WordRepositoryTemplate="{StaticResource WordsMenuTemplate}"
+                                            LogMessageTemplate="{StaticResource LogViewDataTemplate}"/>
         </ResourceDictionary>
     </Window.Resources>
     <Grid>

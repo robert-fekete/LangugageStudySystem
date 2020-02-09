@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -9,34 +10,32 @@ namespace StudySystem.Words.Add
     /// </summary>
     public partial class NewWordUserControl : UserControl
     {
-        private readonly NewWordViewModel viewModel;
         public NewWordUserControl()
         {
             InitializeComponent();
-
-            viewModel = new NewWordViewModel();
-            DataContext = viewModel;
         }
 
-        private void Grid_KeyDown(object sender, KeyEventArgs e)
+        private NewWordViewModel ViewModel => DataContext as NewWordViewModel;
+
+        private async void Grid_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter && (e.KeyboardDevice.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
             {
-                if (viewModel.IsReadyToSubmit)
+                if (ViewModel.IsReadyToSubmit)
                 {
-                    viewModel.SaveTranslation(DanishTermTextBox.Text, EnglishTermTextBox.Text);
+                    await ViewModel.SaveTranslationAsync(DanishTermTextBox.Text, EnglishTermTextBox.Text);
                     DanishTermTextBox.Focus();
                 }
             }
         }
 
-        private void Button_KeyDown(object sender, KeyEventArgs e)
+        private async void Button_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter)
             {
-                if (viewModel.IsReadyToSubmit)
+                if (ViewModel.IsReadyToSubmit)
                 {
-                    viewModel.SaveTranslation(DanishTermTextBox.Text, EnglishTermTextBox.Text);
+                    await ViewModel.SaveTranslationAsync(DanishTermTextBox.Text, EnglishTermTextBox.Text);
                     DanishTermTextBox.Focus();
                 }
             }

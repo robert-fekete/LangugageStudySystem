@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using Common.UserInterface.Log;
 using StudySystem.Words;
 
 namespace StudySystem
@@ -7,6 +8,7 @@ namespace StudySystem
     internal class MainMenuTemplateSelector : DataTemplateSelector
     {
         public DataTemplate WordRepositoryTemplate { get; set; }
+        public DataTemplate? LogMessageTemplate { get; set; }
         //public DataTemplate WordPractiseTempalte { get; set; }
         //public DataTemplate AudioPractiseTemplate { get; set; }
 
@@ -15,6 +17,10 @@ namespace StudySystem
             if (item is WordsMenuViewModel)
             {
                 return WordRepositoryTemplate;
+            }
+            else if (item is Logger)
+            {
+                return LogMessageTemplate;
             }
 
             return null;

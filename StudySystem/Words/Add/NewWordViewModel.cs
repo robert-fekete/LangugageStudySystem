@@ -4,6 +4,9 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using StudySystem.Words.Controls;
 using StudySystem.Dictionaries;
+using Common.UserInterface.Log;
+using System;
+using System.Threading.Tasks;
 
 namespace StudySystem.Words.Add
 {
@@ -12,7 +15,7 @@ namespace StudySystem.Words.Add
         private readonly EntryBuilder builder = new EntryBuilder();
         private readonly TypeLoader danishLoader;
         private readonly TypeLoader englishLoader;
-
+        private readonly ILogger logger;
         private ResultIndicator danishIndicator = ResultIndicator.None;
         private ResultIndicator englishIndicator = ResultIndicator.None;
 
@@ -20,20 +23,23 @@ namespace StudySystem.Words.Add
         private string[] englishTypes = new string[0];
         private string[] typesIntersect;
 
-        public NewWordViewModel()
+        public NewWordViewModel(ILogger logger)
         {
             danishLoader = new TypeLoader(new OrdnetClient(),
                                      indicator => DanishIndicator = indicator,
                                      result =>
                                      {
                                          DanishTypes = result;
-                                     });
+                                     },
+                                     logger);
             englishLoader = new TypeLoader(new OxfordClient(),
                                       indicator => EnglishIndicator = indicator,
                                       result =>
                                       {
                                           EnglishTypes = result;
-                                      });
+                                      },
+                                      logger);
+            this.logger = logger;
         }
 
         public string DanishTerm
@@ -66,7 +72,7 @@ namespace StudySystem.Words.Add
             get => builder.Type;
             set
             {
-                Debug.WriteLine($"New Type {value}");
+                logger.LogDebugAsync($"New type selected '{value}'");
                 builder.Type = value;
             }
         }
@@ -105,7 +111,7 @@ namespace StudySystem.Words.Add
         public bool IsReadyToSubmit {
             get
             {
-                Debug.WriteLine($"{builder.IsValid},{!danishLoader.IsLoading}, { !englishLoader.IsLoading}");
+                logger.LogDebugAsync($"IsReadyToSubmit: IsValid: {builder.IsValid}, Danish not loading: {!danishLoader.IsLoading}, English not loading: { !englishLoader.IsLoading}");
                 return builder.IsValid && !danishLoader.IsLoading && !englishLoader.IsLoading;
             }
         }
@@ -134,14 +140,28 @@ namespace StudySystem.Words.Add
 
         private async void RefreshDanish()
         {
-            await danishLoader.RefreshAsync(builder.Danish);
-            OnPropertyChanged(nameof(IsReadyToSubmit));
+            try
+            {
+                await danishLoader.RefreshAsync(builder.Danish);
+                OnPropertyChanged(nameof(IsReadyToSubmit));
+            }
+            catch(Exception ex)
+            {
+                await logger.LogWarningAsync("Error while loading danish type", ex);
+            }
         }
 
         private async void RefreshEnglish()
         {
-            await englishLoader.RefreshAsync(builder.English);
-            OnPropertyChanged(nameof(IsReadyToSubmit));
+            try
+            {
+                await englishLoader.RefreshAsync(builder.English);
+                OnPropertyChanged(nameof(IsReadyToSubmit));
+            }
+            catch(Exception ex)
+            {
+                await logger.LogWarningAsync("Error while loading english type", ex);
+            }
         }
 
         private void RefreshIntersect()
@@ -156,13 +176,20 @@ namespace StudySystem.Words.Add
 
         public event PropertyChangedEventHandler PropertyChanged;
         
-        internal void SaveTranslation(string danishWord, string englishWord)
+        internal async Task SaveTranslationAsync(string danishWord, string englishWord)
         {
-            //Debug.WriteLine($"{danishWord} - {englishWord}");
-            //DanishWord = string.Empty;
-            //EnglishWord = string.Empty;
-            //WordTypes = null;
-            //OnPropertyChanged(nameof(WordTypes));
+            try
+            {
+                await logger.LogInfoAsync($"New translation is added [{danishWord} - {englishWord}]");
+                //DanishWord = string.Empty;
+                //EnglishWord = string.Empty;
+                //WordTypes = null;
+                //OnPropertyChanged(nameof(WordTypes));
+            }
+            catch(Exception ex)
+            {
+                await logger.LogErrorAsync("Error while saving translation.", ex);
+            }
         }
     }
 }

@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using StudySystem.Words.Controls;
 using StudySystem.Dictionaries;
+using Common.UserInterface.Log;
 
 namespace StudySystem.Words
 {
@@ -14,15 +15,17 @@ namespace StudySystem.Words
         private readonly IDictionaryClient client;
         private readonly Action<ResultIndicator> errorHandler;
         private readonly Action<string[]> resultHandler;
+        private readonly ILogger logger;
         private readonly AsyncAutoResetEvent isIdle = new AsyncAutoResetEvent(true);
 
         private CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
 
-        public TypeLoader(IDictionaryClient client, Action<ResultIndicator> errorHandler, Action<string[]> resultHandler)
+        public TypeLoader(IDictionaryClient client, Action<ResultIndicator> errorHandler, Action<string[]> resultHandler, ILogger logger)
         {
             this.client = client;
             this.errorHandler = errorHandler;
             this.resultHandler = resultHandler;
+            this.logger = logger;
         }
 
         public bool IsLoading { get; internal set; }
@@ -61,7 +64,7 @@ namespace StudySystem.Words
 
                 if (newTypes == null)
                 {
-                    Debug.WriteLine($"{word} Returned types is null");
+                    await logger.LogDebugAsync($"Getting type for: {word}. Returned types is null");
                     errorHandler(ResultIndicator.Warning);
                     resultHandler(new string[0]);
                     return;
@@ -81,18 +84,18 @@ namespace StudySystem.Words
             }
             catch (TaskCanceledException)
             {
-                Debug.WriteLine("Type fetching task was cancelled");
+                await logger.LogDebugAsync("Type fetching task was cancelled");
             }
             catch (InvalidOperationException ex)
             {
                 // e.g. If the CSS selector is not correct
                 errorHandler(ResultIndicator.Warning);
-                Debug.WriteLine($"Error while loading {word}: {ex.Message}");
+                await logger.LogDebugAsync($"Error while loading {word}: {ex.Message}");
             }
             catch (Exception ex)
             {
                 errorHandler(ResultIndicator.Error);
-                Debug.WriteLine($"Unexpected error: {ex.Message}.");
+                await logger.LogDebugAsync($"Unexpected error: {ex.Message}.");
                 throw;
             }
             finally
