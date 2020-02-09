@@ -1,12 +1,12 @@
-﻿using System.ComponentModel;
-using System.Diagnostics;
+﻿using System;
+using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using StudySystem.Words.Controls;
-using StudySystem.Dictionaries;
-using Common.UserInterface.Log;
-using System;
 using System.Threading.Tasks;
+using Common.UserInterface.Log;
+using StudySystem.Dictionaries;
+using StudySystem.Words.Controls;
+using StudySystem.Words.Model;
 
 namespace StudySystem.Words.Add
 {
@@ -15,6 +15,7 @@ namespace StudySystem.Words.Add
         private readonly EntryBuilder builder = new EntryBuilder();
         private readonly TypeLoader danishLoader;
         private readonly TypeLoader englishLoader;
+        private readonly WordsCollection wordCollection;
         private readonly ILogger logger;
         private ResultIndicator danishIndicator = ResultIndicator.None;
         private ResultIndicator englishIndicator = ResultIndicator.None;
@@ -23,7 +24,7 @@ namespace StudySystem.Words.Add
         private string[] englishTypes = new string[0];
         private string[] typesIntersect;
 
-        public NewWordViewModel(ILogger logger)
+        public NewWordViewModel(WordsCollection wordCollection, ILogger logger)
         {
             danishLoader = new TypeLoader(new OrdnetClient(),
                                      indicator => DanishIndicator = indicator,
@@ -39,6 +40,7 @@ namespace StudySystem.Words.Add
                                           EnglishTypes = result;
                                       },
                                       logger);
+            this.wordCollection = wordCollection;
             this.logger = logger;
         }
 
@@ -180,11 +182,14 @@ namespace StudySystem.Words.Add
         {
             try
             {
-                await logger.LogInfoAsync($"New translation is added [{danishWord} - {englishWord}]");
-                //DanishWord = string.Empty;
-                //EnglishWord = string.Empty;
-                //WordTypes = null;
-                //OnPropertyChanged(nameof(WordTypes));
+                await wordCollection.AddWordAsync(builder.Danish, builder.English, builder.Type);
+                await logger.LogInfoAsync($"New translation is added [{builder.Danish} - {builder.English} ({builder.Type})]");
+                DanishTerm = string.Empty;
+                EnglishTerm = string.Empty;
+                Type = null;
+                OnPropertyChanged(nameof(Type));
+                OnPropertyChanged(nameof(DanishTerm));
+                OnPropertyChanged(nameof(EnglishTerm));
             }
             catch(Exception ex)
             {
