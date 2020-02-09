@@ -5,7 +5,7 @@ namespace StudySystem
 {
     internal class MainWindowViewModel
     {
-        private Words.MenuViewModel wordsMenuViewModel = new Words.MenuViewModel();
+        private Words.WordsMenuViewModel wordsMenuViewModel = new Words.WordsMenuViewModel();
         public MainWindowViewModel()
         {
             MenuItems = new List<MenuItem>()

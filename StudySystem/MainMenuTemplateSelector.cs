@@ -12,7 +12,7 @@ namespace StudySystem
 
         public override DataTemplate? SelectTemplate(object item, DependencyObject container)
         {
-            if (item is MenuViewModel)
+            if (item is WordsMenuViewModel)
             {
                 return WordRepositoryTemplate;
             }

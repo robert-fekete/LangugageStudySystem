@@ -4,10 +4,10 @@ using StudySystem.Words.Add;
 
 namespace StudySystem.Words
 {
-    internal class MenuViewModel
+    internal class WordsMenuViewModel
     {
         private NewWordViewModel newWordViewModel = new NewWordViewModel();
-        public MenuViewModel()
+        public WordsMenuViewModel()
         {
             MenuItems = new List<MenuItem>()
             {
