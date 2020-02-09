@@ -178,7 +178,7 @@ namespace StudySystem.Words.Add
 
         public event PropertyChangedEventHandler PropertyChanged;
         
-        internal async Task SaveTranslationAsync(string danishWord, string englishWord)
+        internal async Task SaveTranslationAsync()
         {
             try
             {

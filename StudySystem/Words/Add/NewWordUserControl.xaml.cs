@@ -23,7 +23,7 @@ namespace StudySystem.Words.Add
             {
                 if (ViewModel.IsReadyToSubmit)
                 {
-                    await ViewModel.SaveTranslationAsync(DanishTermTextBox.Text, EnglishTermTextBox.Text);
+                    await ViewModel.SaveTranslationAsync();
                     DanishTermTextBox.Focus();
                 }
             }
@@ -35,7 +35,7 @@ namespace StudySystem.Words.Add
             {
                 if (ViewModel.IsReadyToSubmit)
                 {
-                    await ViewModel.SaveTranslationAsync(DanishTermTextBox.Text, EnglishTermTextBox.Text);
+                    await ViewModel.SaveTranslationAsync();
                     DanishTermTextBox.Focus();
                 }
             }
