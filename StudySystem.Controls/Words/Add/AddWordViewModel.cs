@@ -1,195 +1,87 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using System.Windows.Input;
 using Common.UserInterface.Log;
+using Common.UserInterface.Utils;
 using StudySystem.Controls.Model;
-using StudySystem.Controls.Words.Controls;
-using StudySystem.Dictionaries;
 
 namespace StudySystem.Controls.Words.Add
 {
     internal class AddWordViewModel : INotifyPropertyChanged
     {
-        private readonly EntryBuilder builder = new EntryBuilder();
-        private readonly TypeLoader danishLoader;
-        private readonly TypeLoader englishLoader;
+        public event PropertyChangedEventHandler? PropertyChanged;
+
         private readonly IWordsCollection wordCollection;
         private readonly ILogger logger;
-        private ResultIndicator danishIndicator = ResultIndicator.None;
-        private ResultIndicator englishIndicator = ResultIndicator.None;
 
-        private string[] danishTypes = new string[0];
-        private string[] englishTypes = new string[0];
-        private string[]? typesIntersect;
+        private string selectedType = string.Empty;
+        private IReadOnlyCollection<string> typesIntersect = new string[0];
 
-        public AddWordViewModel(IWordsCollection wordCollection, ILogger logger)
+        public AddWordViewModel(IWordsCollection wordCollection, WordViewModel danishWord, WordViewModel englishWord, ILogger logger)
         {
-            danishLoader = new TypeLoader(new OrdnetClient(),
-                                     indicator => DanishIndicator = indicator,
-                                     result =>
-                                     {
-                                         DanishTypes = result;
-                                     },
-                                     logger);
-            englishLoader = new TypeLoader(new OxfordClient(),
-                                      indicator => EnglishIndicator = indicator,
-                                      result =>
-                                      {
-                                          EnglishTypes = result;
-                                      },
-                                      logger);
             this.wordCollection = wordCollection;
+            DanishWord = danishWord;
+            EnglishWord = englishWord;
             this.logger = logger;
+
+            SaveCommand = new CustomCommand(SaveWordsAsync, CanSaveWords, logger);
+
+            DanishWord.PropertyChanged += RefreshTypeIntersect;
+            EnglishWord.PropertyChanged += RefreshTypeIntersect;
         }
 
-        public string DanishTerm
+        public ICommand SaveCommand { get; }
+        public WordViewModel DanishWord { get; }
+        public WordViewModel EnglishWord { get; }
+
+        public string SelectedType
         {
-            get => builder.Danish;
+            get => selectedType;
             set
             {
-                if (builder.Danish != value)
-                {
-                    builder.Danish = value;
-                    RefreshDanish();
-                }
+                selectedType = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedType)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SaveCommand)));
             }
         }
 
-        public string EnglishTerm
-        {
-            get => builder.English;
-            set
-            {
-                if (builder.English != value)
-                {
-                    builder.English = value;
-                    RefreshEnglish();
-                }
-            }
-        }
-        public string? Type
-        {
-            get => builder.Type;
-            set
-            {
-                logger.LogDebugAsync($"New type selected '{value}'");
-                builder.Type = value;
-            }
-        }
-
-        public string[] DanishTypes
-        {
-            get => danishTypes;
-            set
-            {
-                danishTypes = value;
-                RefreshIntersect();
-                OnPropertyChanged();
-            }
-        }
-
-        public string[] EnglishTypes
-        {
-            get => englishTypes;
-            set
-            {
-                englishTypes = value;
-                RefreshIntersect();
-            }
-        }
-
-        public string[]? TypesIntersect
+        public IReadOnlyCollection<string> TypesIntersect
         {
             get => typesIntersect;
             set
             {
                 typesIntersect = value;
-                OnPropertyChanged();
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(TypesIntersect)));
             }
         }
 
-        public bool IsReadyToSubmit {
-            get
-            {
-                logger.LogDebugAsync($"IsReadyToSubmit: IsValid: {builder.IsValid}, Danish not loading: {!danishLoader.IsLoading}, English not loading: { !englishLoader.IsLoading}");
-                return builder.IsValid && !danishLoader.IsLoading && !englishLoader.IsLoading;
-            }
-        }
-
-        public bool IsCommentVisible { get; private set; } = false;
-        
-        public ResultIndicator DanishIndicator
+        private void RefreshTypeIntersect(object sender, PropertyChangedEventArgs e)
         {
-            get => danishIndicator;
-            set
+            if (e.PropertyName == nameof(WordViewModel.Types))
             {
-                danishIndicator = value;
-                OnPropertyChanged();
+                TypesIntersect = DanishWord.Types.Intersect(EnglishWord.Types).ToArray();
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SaveCommand)));
             }
         }
-
-        public ResultIndicator EnglishIndicator
+                
+        private bool CanSaveWords(object obj)
         {
-            get => englishIndicator;
-            set
-            {
-                englishIndicator = value;
-                OnPropertyChanged();
-            }
+            //logger.LogDebugAsync($"IsReadyToSubmit: IsValid: {builder.IsValid}, Danish not loading: {!danishLoader.IsLoading}, English not loading: { !englishLoader.IsLoading}");
+            return DanishWord.IsValid && EnglishWord.IsValid && SelectedType != string.Empty;
         }
 
-        private async void RefreshDanish()
+        private async Task SaveWordsAsync(object? _ = null)
         {
             try
             {
-                await danishLoader.RefreshAsync(builder.Danish);
-                OnPropertyChanged(nameof(IsReadyToSubmit));
-            }
-            catch(Exception ex)
-            {
-                await logger.LogWarningAsync("Error while loading danish type", ex);
-            }
-        }
+                await wordCollection.AddWordAsync(DanishWord.Expression, EnglishWord.Expression, SelectedType);
+                await logger.LogInfoAsync($"New translation is added [{DanishWord.Expression} - {EnglishWord.Expression} ({SelectedType})]");
 
-        private async void RefreshEnglish()
-        {
-            try
-            {
-                await englishLoader.RefreshAsync(builder.English);
-                OnPropertyChanged(nameof(IsReadyToSubmit));
-            }
-            catch(Exception ex)
-            {
-                await logger.LogWarningAsync("Error while loading english type", ex);
-            }
-        }
-
-        private void RefreshIntersect()
-        {
-            TypesIntersect = danishTypes.Intersect(englishTypes).ToArray();
-        }
-
-        private void OnPropertyChanged([CallerMemberName] string propertyName = "")
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        public event PropertyChangedEventHandler? PropertyChanged;
-        
-        internal async Task SaveTranslationAsync()
-        {
-            try
-            {
-                await wordCollection.AddWordAsync(builder.Danish, builder.English, builder.Type);
-                await logger.LogInfoAsync($"New translation is added [{builder.Danish} - {builder.English} ({builder.Type})]");
-                DanishTerm = string.Empty;
-                EnglishTerm = string.Empty;
-                Type = null;
-                OnPropertyChanged(nameof(Type));
-                OnPropertyChanged(nameof(DanishTerm));
-                OnPropertyChanged(nameof(EnglishTerm));
+                DanishWord.Reset();
+                EnglishWord.Reset();
             }
             catch(Exception ex)
             {

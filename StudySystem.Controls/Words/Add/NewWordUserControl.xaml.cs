@@ -10,35 +10,10 @@ namespace StudySystem.Controls.Words.Add
     /// </summary>
     public partial class NewWordUserControl : UserControl
     {
+        // TODO Fix focus... :/ 
         public NewWordUserControl()
         {
             InitializeComponent();
-        }
-
-        private AddWordViewModel? ViewModel => DataContext as AddWordViewModel;
-
-        private async void Grid_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.Enter && (e.KeyboardDevice.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
-            {
-                if (ViewModel?.IsReadyToSubmit ?? false)
-                {
-                    await ViewModel.SaveTranslationAsync();
-                    DanishTermTextBox.Focus();
-                }
-            }
-        }
-
-        private async void Button_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.Enter)
-            {
-                if (ViewModel?.IsReadyToSubmit ?? false)
-                {
-                    await ViewModel.SaveTranslationAsync();
-                    DanishTermTextBox.Focus();
-                }
-            }
         }
 
         private void NavigateNextOnKeyDown(object sender, KeyEventArgs e)

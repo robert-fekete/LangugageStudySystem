@@ -20,15 +20,14 @@ namespace StudySystem.Dictionaries
             httpClient = new CachingHttpClient();
         }
 
-        public async Task<IEnumerable<WordType>> GetWordTypesAsync(string keyWord, CancellationToken token)
+        public async Task<IReadOnlyCollection<string>> LoadWordTypesAsync(string keyWord, CancellationToken cancellationToken = default)
         {
             var queryToken = string.Format(QUERY_TEMPLATE, keyWord);
             var url = string.Format(URL_TEMPLATE, queryToken);
-            var html = await httpClient.GetPageAsync(url, token);
+            var html = await httpClient.GetPageAsync(url, cancellationToken);
 
             var selector = "//dl[@id='search-panel']/dd[@class='portletResult']/div[@class='opslagsordBox']/div/div[@class='searchResultBox']/div";
 
-            var result = new List<WordType>();
 
             var doc = new HtmlDocument();
             doc.LoadHtml(html);
@@ -38,6 +37,7 @@ namespace StudySystem.Dictionaries
                 throw new InvalidOperationException($"No result for Danish {keyWord}");
             }
 
+            var result = new List<string>();
             foreach(var innerHtml in nodes)
             {
                 var node = HtmlNode.CreateNode(innerHtml);
@@ -49,7 +49,7 @@ namespace StudySystem.Dictionaries
                     if (!excludedTypes.Contains(type))
                     {
                         var wordType = WordType.FromOrdnet(type);
-                        result.Add(wordType);
+                        result.Add(wordType.DisplayName);
                     }
                 }
             }

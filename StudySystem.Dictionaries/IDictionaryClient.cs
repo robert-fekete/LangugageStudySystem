@@ -6,6 +6,6 @@ namespace StudySystem.Dictionaries
 {
     public interface IDictionaryClient
     {
-        Task<IEnumerable<WordType>> GetWordTypesAsync(string keyWord, CancellationToken token);
+        Task<IReadOnlyCollection<string>> LoadWordTypesAsync(string keyWord, CancellationToken token = default);
     }
 }

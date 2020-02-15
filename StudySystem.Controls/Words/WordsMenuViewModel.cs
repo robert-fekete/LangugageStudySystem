@@ -5,6 +5,7 @@ using StudySystem.Controls.Words.Add;
 using StudySystem.Controls.Words.Import;
 using StudySystem.Controls.Words.List;
 using StudySystem.Controls.Model;
+using StudySystem.Dictionaries;
 
 namespace StudySystem.Controls.Words
 {
@@ -17,7 +18,10 @@ namespace StudySystem.Controls.Words
         public WordsMenuViewModel(IWordsCollection wordsCollection, IEnumerable<IWordParser> parsers, ILogger logger)
         {
             this.wordsCollection = wordsCollection;
-            newWordViewModel = new AddWordViewModel(this.wordsCollection, logger);
+            newWordViewModel = new AddWordViewModel(this.wordsCollection,
+                                                    new WordViewModel(new OrdnetClient(), logger),
+                                                    new WordViewModel(new OxfordClient(), logger),
+                                                    logger);
             importWordsViewModel = new ImportWordsViewModel(parsers, this.wordsCollection, logger);
 
             MenuItems = new List<MenuItem>()

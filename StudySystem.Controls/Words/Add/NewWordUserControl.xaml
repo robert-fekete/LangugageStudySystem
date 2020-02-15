@@ -7,6 +7,7 @@
              xmlns:controls="clr-namespace:StudySystem.Controls.Words.Controls"
              xmlns:local="clr-namespace:StudySystem.Controls.Words"
              mc:Ignorable="d" 
+             Focusable="False"
              d:DesignHeight="600" d:DesignWidth="800">
     <UserControl.Resources>
         <ResourceDictionary>
@@ -24,7 +25,12 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid KeyboardNavigation.TabNavigation="Cycle"
-          KeyDown="Grid_KeyDown">
+          Focusable="False">
+        <Grid.InputBindings>
+            <KeyBinding Key="Return"
+                        Modifiers="Ctrl"
+                        Command="{Binding SaveCommand}"/>
+        </Grid.InputBindings>
         <Grid.RowDefinitions>
             <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
@@ -47,8 +53,8 @@
                                           Grid.Column="1"
                                           Grid.ColumnSpan="2"
                                           KeyboardNavigation.TabIndex="1"
-                                          Text="{Binding DanishTerm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                          ResultIndicator="{Binding DanishIndicator, Mode=OneWay}"
+                                          Text="{Binding DanishWord.Expression, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          ResultIndicator="{Binding DanishWord.Indicator, Mode=OneWay}"
                                           KeyDown="NavigateNextOnKeyDown" />
 
         <Label Content="English" 
@@ -61,8 +67,8 @@
                                           Grid.Column="1"
                                           Grid.ColumnSpan="2"
                                           KeyboardNavigation.TabIndex="2"
-                                          Text="{Binding EnglishTerm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                          ResultIndicator="{Binding EnglishIndicator, Mode=OneWay}"
+                                          Text="{Binding EnglishWord.Expression, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          ResultIndicator="{Binding EnglishWord.Indicator, Mode=OneWay}"
                                           KeyDown="NavigateNextOnKeyDown" />
 
         <Label Content="Type" 
@@ -73,33 +79,18 @@
                                Grid.Column="1"
                                Grid.ColumnSpan="2"
                                KeyboardNavigation.TabIndex="3"
-                               SelectedItem="{Binding Type, Mode=TwoWay}"
+                               SelectedItem="{Binding SelectedType, Mode=TwoWay}"
                                MainSelectorItems="{Binding TypesIntersect}"
-                               BackupSelectorItems="{Binding DanishTypes}"
+                               BackupSelectorItems="{Binding DanishWord.Types}"
                                KeyDown="NavigateNextOnKeyDown"/>
-
-        <Label Content="Comment" 
-               Style="{StaticResource DefaultLabelStyle}"
-               Grid.Row="3" 
-               Grid.Column="0"
-               Visibility="{Binding IsCommentVisible, Converter={StaticResource VisibilityConverter}}"/>
-        <TextBox Grid.Row="3" 
-                 Grid.Column="1" 
-                 Style="{StaticResource DefaultTextBoxStyle}"
-                 TextWrapping="Wrap"
-                 Height="80"
-                 KeyboardNavigation.TabIndex="5"
-                 Visibility="{Binding IsCommentVisible, Converter={StaticResource VisibilityConverter}}"
-                 KeyDown="NavigateNextOnKeyDown"/>
         
         <Button Grid.Row="4"
                 Grid.Column="1"
                 Style="{StaticResource DefaultButtonStyle}"
                 Content="Save"
-                KeyboardNavigation.TabIndex="6"
+                KeyboardNavigation.TabIndex="5"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"
-                PreviewKeyDown="Button_KeyDown"
-                IsEnabled="{Binding IsReadyToSubmit}"/>
+                Command="{Binding SaveCommand}"/>
     </Grid>
 </UserControl>

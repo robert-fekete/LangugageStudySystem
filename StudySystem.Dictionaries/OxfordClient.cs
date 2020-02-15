@@ -19,16 +19,15 @@ namespace StudySystem.Dictionaries
             httpClient = new CachingHttpClient();
         }
 
-        public async Task<IEnumerable<WordType>> GetWordTypesAsync(string keyWord, CancellationToken token)
+        public async Task<IReadOnlyCollection<string>> LoadWordTypesAsync(string keyWord, CancellationToken cancellationToken = default)
         {
             var url = string.Format(URL_TEMPLATE, keyWord);
-            var html = await httpClient.GetPageAsync(url, token);
+            var html = await httpClient.GetPageAsync(url, cancellationToken);
 
             var sectionSelector = "//div[@class='entryWrapper']";
             var typeSelector = "./h3[@class='ps pos']/span[@class='pos']";
             var wordSelector = "./header/h2[@class='hwg']/span[@class='hw']";
 
-            var result = new List<WordType>();
 
             var doc = new HtmlDocument();
             doc.LoadHtml(html);
@@ -71,9 +70,10 @@ namespace StudySystem.Dictionaries
                 }
             }
             
+            var result = new List<string>();
             foreach (var type in types)
             {
-                result.Add(WordType.FromOxford(type));
+                result.Add(WordType.FromOxford(type).DisplayName);
             }
 
             return result;
@@ -92,7 +92,7 @@ namespace StudySystem.Dictionaries
             }
 
             var ending = word.Substring(keyWord.Length);
-            if (ending == "s" || Int32.TryParse(ending, out int _))
+            if (ending == "s" || int.TryParse(ending, out int _))
             {
                 return true;
             }
