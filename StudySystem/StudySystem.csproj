@@ -13,45 +13,4 @@
     <ProjectReference Include="..\StudySystem.Model\StudySystem.Model.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Compile Update="App.xaml.cs">
-      <SubType>Code</SubType>
-      <DependentUpon>App.xaml</DependentUpon>
-    </Compile>
-    <Compile Update="MainWindow.xaml.cs">
-      <SubType>Code</SubType>
-      <DependentUpon>MainWindow.xaml</DependentUpon>
-    </Compile>
-    <Compile Update="Words\WordEditingMenu.xaml.cs">
-      <DependentUpon>WordEditingMenu.xaml</DependentUpon>
-    </Compile>
-    <Compile Update="Words\Controls\ResultIndicatingTextBox.xaml.cs">
-      <DependentUpon>ResultIndicatingTextBox.xaml</DependentUpon>
-    </Compile>
-    <Compile Update="Words\Controls\TypeSelector.xaml.cs">
-      <DependentUpon>TypeSelector.xaml</DependentUpon>
-    </Compile>
-    <Compile Update="Words\Add\NewWordUserControl.xaml.cs">
-      <DependentUpon>NewWordUserControl.xaml</DependentUpon>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup>
-    <Page Update="MainWindow.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Words\WordsMenuControl.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Words\Controls\ResultIndicatingTextBox.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Words\Controls\TypeSelector.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Update="Words\Add\NewWordUserControl.xaml">
-      <SubType>Designer</SubType>
-    </Page>
-  </ItemGroup>
-
 </Project>
