@@ -2,6 +2,7 @@
 using Common.UserInterface.Log;
 using Common.UserInterface.Menus;
 using StudySystem.Words.Add;
+using StudySystem.Words.Import;
 using StudySystem.Words.List;
 using StudySystem.Words.Model;
 
@@ -11,12 +12,17 @@ namespace StudySystem.Words
     {
         private WordsCollection words = new WordsCollection();
         private AddWordViewModel newWordViewModel;
-        public WordsMenuViewModel(ILogger logger)
+        private ImportWordsViewModel importWordsViewModel;
+
+        public WordsMenuViewModel(IEnumerable<IWordParser> parsers, ILogger logger)
         {
             newWordViewModel = new AddWordViewModel(words, logger);
+            importWordsViewModel = new ImportWordsViewModel(parsers);
+
             MenuItems = new List<MenuItem>()
             {
                 new MenuItem("Add", newWordViewModel),
+                new MenuItem("Import", importWordsViewModel),
                 new MenuItem("List", new WordListViewModel(words)),
                 new MenuItem("Edit", null),
             };

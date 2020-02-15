@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:add="clr-namespace:StudySystem.Words.Add"
+             xmlns:import="clr-namespace:StudySystem.Words.Import"
              xmlns:local="clr-namespace:StudySystem.Words"
              xmlns:menus="clr-namespace:Common.UserInterface.Menus;assembly=Common.UserInterface"
              mc:Ignorable="d" 
@@ -13,6 +14,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Menus/MenuStyles.xaml"/>
                 <ResourceDictionary Source="List\WordListDataTemplate.xaml"/>
+                <ResourceDictionary Source="Import\ImportWordsDataTemplate.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <DataTemplate x:Key="AddWordTemplate">
@@ -21,7 +23,8 @@
 
             <local:WordsMenuTemplateSelector x:Key="MenuTemplateSelector"
                                            AddWordTemplate="{StaticResource AddWordTemplate}"
-                                           WordListTempalte="{StaticResource WordListDataTemplate}"/>
+                                           ImportTemplate="{StaticResource ImportWordsDataTemplate}"
+                                           WordListTemplate="{StaticResource WordListDataTemplate}"/>
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid>

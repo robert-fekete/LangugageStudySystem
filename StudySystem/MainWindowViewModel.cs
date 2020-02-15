@@ -1,18 +1,20 @@
 ﻿using System.Collections.Generic;
 using Common.UserInterface.Log;
 using Common.UserInterface.Menus;
+using StudySystem.Words.Import;
 
 namespace StudySystem
 {
     internal class MainWindowViewModel
     {
         private readonly Words.WordsMenuViewModel wordsMenuViewModel;
+        private readonly IEnumerable<IWordParser> importParsers = new IWordParser[] { };
 
         private readonly Logger logger = new Logger(@".\Application.log");
 
         public MainWindowViewModel()
         {
-            wordsMenuViewModel = new Words.WordsMenuViewModel(logger);
+            wordsMenuViewModel = new Words.WordsMenuViewModel(importParsers, logger);
             MenuItems = new List<MenuItem>()
             {
                 new MenuItem("Words", wordsMenuViewModel, true),
