@@ -15,7 +15,7 @@ namespace StudySystem.Dictionaries
 
         public string DisplayName => type;
 
-        public bool Equals(WordType other)
+        public bool Equals(WordType? other)
         {
             if (other == null)
             {
@@ -25,7 +25,7 @@ namespace StudySystem.Dictionaries
             return string.Equals(type, other.type, StringComparison.InvariantCultureIgnoreCase);
         }
 
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
             var other = obj as WordType;
 

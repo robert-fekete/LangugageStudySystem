@@ -15,13 +15,13 @@ namespace StudySystem.Words.Add
             InitializeComponent();
         }
 
-        private NewWordViewModel ViewModel => DataContext as NewWordViewModel;
+        private NewWordViewModel? ViewModel => DataContext as NewWordViewModel;
 
         private async void Grid_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter && (e.KeyboardDevice.Modifiers & ModifierKeys.Control) == ModifierKeys.Control)
             {
-                if (ViewModel.IsReadyToSubmit)
+                if (ViewModel?.IsReadyToSubmit ?? false)
                 {
                     await ViewModel.SaveTranslationAsync();
                     DanishTermTextBox.Focus();
@@ -33,7 +33,7 @@ namespace StudySystem.Words.Add
         {
             if (e.Key == Key.Enter)
             {
-                if (ViewModel.IsReadyToSubmit)
+                if (ViewModel?.IsReadyToSubmit ?? false)
                 {
                     await ViewModel.SaveTranslationAsync();
                     DanishTermTextBox.Focus();

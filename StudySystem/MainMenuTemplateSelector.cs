@@ -7,7 +7,7 @@ namespace StudySystem
 {
     internal class MainMenuTemplateSelector : DataTemplateSelector
     {
-        public DataTemplate WordRepositoryTemplate { get; set; }
+        public DataTemplate? WordRepositoryTemplate { get; set; }
         public DataTemplate? LogMessageTemplate { get; set; }
         //public DataTemplate WordPractiseTempalte { get; set; }
         //public DataTemplate AudioPractiseTemplate { get; set; }

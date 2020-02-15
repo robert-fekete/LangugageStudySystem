@@ -13,8 +13,8 @@ namespace StudySystem.Words.Controls
     /// </summary>
     internal partial class TypeSelector : UserControl, INotifyPropertyChanged
     {
-        private string mainSelectorItem;
-        private string backupSelectorItem;
+        private string? mainSelectorItem;
+        private string? backupSelectorItem;
 
         public TypeSelector()
         {
@@ -45,9 +45,9 @@ namespace StudySystem.Words.Controls
             DependencyProperty.Register(nameof(BackupSelectorItems), typeof(string[]),
               typeof(TypeSelector), new PropertyMetadata(null, new PropertyChangedCallback(BackupSelectorItemsChanged)));
 
-        public string SelectedItem
+        public string? SelectedItem
         {
-            get { return (string)GetValue(SelectedItemProperty); }
+            get { return (string?)GetValue(SelectedItemProperty); }
             set { SetValue(SelectedItemProperty, value); }
         }
 
@@ -57,7 +57,7 @@ namespace StudySystem.Words.Controls
 
         #endregion
 
-        public string MainSelectorSelectedItem
+        public string? MainSelectorSelectedItem
         {
             get => mainSelectorItem;
             set
@@ -71,7 +71,7 @@ namespace StudySystem.Words.Controls
             }
         }
 
-        public string BackupSelectorSelectedItem
+        public string? BackupSelectorSelectedItem
         {
             get => backupSelectorItem;
             set
@@ -143,6 +143,6 @@ namespace StudySystem.Words.Controls
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
     }
 }

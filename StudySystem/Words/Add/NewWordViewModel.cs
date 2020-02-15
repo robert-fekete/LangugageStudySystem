@@ -22,7 +22,7 @@ namespace StudySystem.Words.Add
 
         private string[] danishTypes = new string[0];
         private string[] englishTypes = new string[0];
-        private string[] typesIntersect;
+        private string[]? typesIntersect;
 
         public NewWordViewModel(WordsCollection wordCollection, ILogger logger)
         {
@@ -69,7 +69,7 @@ namespace StudySystem.Words.Add
                 }
             }
         }
-        public string Type
+        public string? Type
         {
             get => builder.Type;
             set
@@ -100,7 +100,7 @@ namespace StudySystem.Words.Add
             }
         }
 
-        public string[] TypesIntersect
+        public string[]? TypesIntersect
         {
             get => typesIntersect;
             set
@@ -176,7 +176,7 @@ namespace StudySystem.Words.Add
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
         
         internal async Task SaveTranslationAsync()
         {

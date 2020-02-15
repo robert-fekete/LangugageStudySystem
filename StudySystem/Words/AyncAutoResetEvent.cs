@@ -36,7 +36,7 @@ namespace StudySystem.Words
 
         public void Set()
         {
-            TaskCompletionSource<bool> toRelease = null;
+            TaskCompletionSource<bool>? toRelease = null;
 
             lock (waitingQueue)
             {
