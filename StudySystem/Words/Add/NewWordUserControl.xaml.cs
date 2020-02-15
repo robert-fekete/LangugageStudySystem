@@ -15,7 +15,7 @@ namespace StudySystem.Words.Add
             InitializeComponent();
         }
 
-        private NewWordViewModel? ViewModel => DataContext as NewWordViewModel;
+        private AddWordViewModel? ViewModel => DataContext as AddWordViewModel;
 
         private async void Grid_KeyDown(object sender, KeyEventArgs e)
         {

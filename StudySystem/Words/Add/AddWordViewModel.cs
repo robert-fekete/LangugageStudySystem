@@ -10,7 +10,7 @@ using StudySystem.Words.Model;
 
 namespace StudySystem.Words.Add
 {
-    internal class NewWordViewModel : INotifyPropertyChanged
+    internal class AddWordViewModel : INotifyPropertyChanged
     {
         private readonly EntryBuilder builder = new EntryBuilder();
         private readonly TypeLoader danishLoader;
@@ -24,7 +24,7 @@ namespace StudySystem.Words.Add
         private string[] englishTypes = new string[0];
         private string[]? typesIntersect;
 
-        public NewWordViewModel(WordsCollection wordCollection, ILogger logger)
+        public AddWordViewModel(WordsCollection wordCollection, ILogger logger)
         {
             danishLoader = new TypeLoader(new OrdnetClient(),
                                      indicator => DanishIndicator = indicator,

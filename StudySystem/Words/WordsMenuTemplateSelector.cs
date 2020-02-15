@@ -13,7 +13,7 @@ namespace StudySystem.Words
 
         public override DataTemplate? SelectTemplate(object item, DependencyObject container)
         {
-            if (item is NewWordViewModel)
+            if (item is AddWordViewModel)
             {
                 return AddWordTemplate;
             }
