@@ -1,0 +1,33 @@
+﻿using System.Collections.Generic;
+using Common.UserInterface.Log;
+using Common.UserInterface.Menus;
+using StudySystem.Controls.Words.Add;
+using StudySystem.Controls.Words.Import;
+using StudySystem.Controls.Words.List;
+using StudySystem.Controls.Model;
+
+namespace StudySystem.Controls.Words
+{
+    internal class WordsMenuViewModel
+    {
+        private IWordsCollection wordsCollection;
+        private AddWordViewModel newWordViewModel;
+        private ImportWordsViewModel importWordsViewModel;
+
+        public WordsMenuViewModel(IWordsCollection wordsCollection, IEnumerable<IWordParser> parsers, ILogger logger)
+        {
+            this.wordsCollection = wordsCollection;
+            newWordViewModel = new AddWordViewModel(this.wordsCollection, logger);
+            importWordsViewModel = new ImportWordsViewModel(parsers, this.wordsCollection, logger);
+
+            MenuItems = new List<MenuItem>()
+            {
+                new MenuItem("Add", newWordViewModel),
+                new MenuItem("Import", importWordsViewModel),
+                new MenuItem("List", new WordListViewModel(this.wordsCollection)),
+                new MenuItem("Edit", null),
+            };
+        }
+        public List<MenuItem> MenuItems { get; }
+    }
+}

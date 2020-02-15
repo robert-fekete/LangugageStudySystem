@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
+using StudySystem.Controls;
+using StudySystem.Model;
 
 namespace StudySystem
 {
@@ -17,5 +13,11 @@ namespace StudySystem
         // TODO Refactor NewWord control to use data templates
         // TODO Refactor NewWord control to not rely on ViewModel so weirdly
         // TODO Adding word UI is sluggish. Is something happening on the UI thread?
+        private void Application_Startup(object sender, StartupEventArgs e)
+        {
+            var wordsCollection = new WordsCollection();
+            var window = new MainWindow(wordsCollection);
+            window.Show();
+        }
     }
 }

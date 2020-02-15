@@ -1,0 +1,84 @@
+﻿using System.Collections.Generic;
+using System.ComponentModel;
+using System.Threading.Tasks;
+using System.Windows.Input;
+using Common.UserInterface.Log;
+using Common.UserInterface.Utils;
+using Microsoft.Win32;
+using StudySystem.Controls.Model;
+
+namespace StudySystem.Controls.Words.Import
+{
+    internal class ImportWordsViewModel : INotifyPropertyChanged
+    {
+        public event PropertyChangedEventHandler? PropertyChanged;
+        
+        private string? filePath;
+        private IWordParser? selectedParser;
+        private readonly IWordsCollection wordsCollection;
+
+        public ImportWordsViewModel(IEnumerable<IWordParser> parsers, IWordsCollection wordsCollection, ILogger logger)
+        {
+            Parsers = parsers;
+            this.wordsCollection = wordsCollection;
+
+            OpenFileCommand = new CustomCommand(openFile, logger);
+            ImportWordsCommand = new CustomCommand(importWords, canImportWords, logger);
+        }
+
+        public ICommand OpenFileCommand { get; }
+        public ICommand ImportWordsCommand { get; }
+        public IEnumerable<IWordParser> Parsers { get; }
+
+        public string? FilePath 
+        { 
+            get => filePath;
+            set
+            {
+                if (filePath != value)
+                {
+                    filePath = value;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(FilePath)));
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ImportWordsCommand)));
+                }
+            }
+        }
+
+        public IWordParser? SelectedParser
+        {
+            get => selectedParser;
+            set
+            {
+                if (selectedParser != value)
+                {
+                    selectedParser = value;
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedParser)));
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ImportWordsCommand)));
+                }
+            }
+        }
+
+        private bool canImportWords(object obj)
+        {
+            return SelectedParser != null
+                && FilePath != null;
+        }
+
+        private Task openFile(object arg)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog();
+            openFileDialog.Filter = "Text files (*.txt;*.csv)|*.txt;*.csv|All files (*.*)|*.*";
+            if (openFileDialog.ShowDialog() == true)
+            {
+                FilePath = openFileDialog.FileName;
+            }
+
+            return Task.CompletedTask;
+        }
+
+        private Task importWords(object arg)
+        {
+            return Task.CompletedTask;
+        }
+    }
+}

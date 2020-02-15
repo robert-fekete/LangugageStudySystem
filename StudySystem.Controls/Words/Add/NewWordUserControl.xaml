@@ -1,0 +1,105 @@
+﻿<UserControl x:Class="StudySystem.Controls.Words.Add.NewWordUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:converters="clr-namespace:StudySystem.Controls.Converters"
+             xmlns:controls="clr-namespace:StudySystem.Controls.Words.Controls"
+             xmlns:local="clr-namespace:StudySystem.Controls.Words"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="800">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TextBoxStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Collapsed"/>
+            <converters:BoolToVisibilityConverter x:Key="InvertedVisibilityConverter" TrueVisibility="Hidden" FalseVisibility="Visible"/>
+            <converters:IntToBoolConverter x:Key="MultipleResult" Threshold="2" GreaterThan="True"/>
+            <converters:IntToVisibility x:Key="AnyResult" VisibleValue="1" GreaterThan="True"/>
+            <converters:IntToVisibility x:Key="NoResult" VisibleValue="0"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid KeyboardNavigation.TabNavigation="Cycle"
+          KeyDown="Grid_KeyDown">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"/>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="30"/>
+        </Grid.ColumnDefinitions>
+        
+        <Label Content="Danish" 
+               Style="{StaticResource DefaultLabelStyle}"
+               Grid.Row="0" 
+               Grid.Column="0"/>
+        <controls:ResultIndicatingTextBox x:Name="DanishTermTextBox" 
+                                          Grid.Row="0"
+                                          Grid.Column="1"
+                                          Grid.ColumnSpan="2"
+                                          KeyboardNavigation.TabIndex="1"
+                                          Text="{Binding DanishTerm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          ResultIndicator="{Binding DanishIndicator, Mode=OneWay}"
+                                          KeyDown="NavigateNextOnKeyDown" />
+
+        <Label Content="English" 
+               Style="{StaticResource DefaultLabelStyle}"
+               Grid.Row="1" 
+               Grid.Column="0"/>
+
+        <controls:ResultIndicatingTextBox x:Name="EnglishTermTextBox" 
+                                          Grid.Row="1"
+                                          Grid.Column="1"
+                                          Grid.ColumnSpan="2"
+                                          KeyboardNavigation.TabIndex="2"
+                                          Text="{Binding EnglishTerm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          ResultIndicator="{Binding EnglishIndicator, Mode=OneWay}"
+                                          KeyDown="NavigateNextOnKeyDown" />
+
+        <Label Content="Type" 
+               Style="{StaticResource DefaultLabelStyle}"
+               Grid.Row="2" 
+               Grid.Column="0"/>
+        <controls:TypeSelector Grid.Row="2"
+                               Grid.Column="1"
+                               Grid.ColumnSpan="2"
+                               KeyboardNavigation.TabIndex="3"
+                               SelectedItem="{Binding Type, Mode=TwoWay}"
+                               MainSelectorItems="{Binding TypesIntersect}"
+                               BackupSelectorItems="{Binding DanishTypes}"
+                               KeyDown="NavigateNextOnKeyDown"/>
+
+        <Label Content="Comment" 
+               Style="{StaticResource DefaultLabelStyle}"
+               Grid.Row="3" 
+               Grid.Column="0"
+               Visibility="{Binding IsCommentVisible, Converter={StaticResource VisibilityConverter}}"/>
+        <TextBox Grid.Row="3" 
+                 Grid.Column="1" 
+                 Style="{StaticResource DefaultTextBoxStyle}"
+                 TextWrapping="Wrap"
+                 Height="80"
+                 KeyboardNavigation.TabIndex="5"
+                 Visibility="{Binding IsCommentVisible, Converter={StaticResource VisibilityConverter}}"
+                 KeyDown="NavigateNextOnKeyDown"/>
+        
+        <Button Grid.Row="4"
+                Grid.Column="1"
+                Style="{StaticResource DefaultButtonStyle}"
+                Content="Save"
+                KeyboardNavigation.TabIndex="6"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                PreviewKeyDown="Button_KeyDown"
+                IsEnabled="{Binding IsReadyToSubmit}"/>
+    </Grid>
+</UserControl>

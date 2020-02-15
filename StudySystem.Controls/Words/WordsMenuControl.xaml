@@ -1,0 +1,36 @@
+﻿<UserControl x:Class="StudySystem.Controls.Words.WordsMenuControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:add="clr-namespace:StudySystem.Controls.Words.Add"
+             xmlns:import="clr-namespace:StudySystem.Controls.Words.Import"
+             xmlns:local="clr-namespace:StudySystem.Controls.Words"
+             xmlns:menus="clr-namespace:Common.UserInterface.Menus;assembly=Common.UserInterface"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Menus/MenuStyles.xaml"/>
+                <ResourceDictionary Source="List\WordListDataTemplate.xaml"/>
+                <ResourceDictionary Source="Import\ImportWordsDataTemplate.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <DataTemplate x:Key="AddWordTemplate">
+                <add:NewWordUserControl/>
+            </DataTemplate>
+
+            <local:WordsMenuTemplateSelector x:Key="MenuTemplateSelector"
+                                           AddWordTemplate="{StaticResource AddWordTemplate}"
+                                           ImportTemplate="{StaticResource ImportWordsDataTemplate}"
+                                           WordListTemplate="{StaticResource WordListDataTemplate}"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <ListView ItemsSource="{Binding MenuItems}"
+                  Style="{StaticResource DefaultSubMenuStyle}"
+                  HorizontalAlignment="Stretch"
+                  menus:MenuDependencyProperties.ContentTemplateSelector="{StaticResource MenuTemplateSelector}"/>
+    </Grid>
+</UserControl>

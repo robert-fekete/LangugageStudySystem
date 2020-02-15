@@ -1,9 +1,11 @@
 ﻿using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using StudySystem.Controls.Model;
+using StudySystem.Primitives;
 
 namespace StudySystem.Model
 {
-    public class WordsCollection
+    public class WordsCollection : IWordsCollection
     {
         public Task AddWordAsync(string danishWord, string englishWord, string type)
         {
@@ -13,7 +15,7 @@ namespace StudySystem.Model
         }
 
         // TODO Move the Observable part to the View?
-        public ObservableCollection<Word> Words = new ObservableCollection<Word>()
+        public ObservableCollection<Word> Words { get; } = new ObservableCollection<Word>()
         {
             new Word ("jeg", "I", "JAJ"),
         };
