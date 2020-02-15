@@ -88,14 +88,16 @@ namespace StudySystem.Controls.Words.Import
                 throw new InvalidOperationException("Button shouldn't be enabled, if any input field is still null");
             }
 
-            var cts = new CancellationTokenSource(importTimeout);
-            var lines = await File.ReadAllLinesAsync(FilePath, cts.Token);
-
-            var words = SelectedParser.ParseLines(lines);
-            await logger.LogInfoAsync($"Imported {words.Count} words.");
-            foreach(var word in words)
+            using (var cts = new CancellationTokenSource(importTimeout))
             {
-                await wordsCollection.AddWordAsync(word.Danish, word.English, "", cts.Token);
+                var lines = await File.ReadAllLinesAsync(FilePath, cts.Token);
+
+                var words = SelectedParser.ParseLines(lines);
+                await logger.LogInfoAsync($"Imported {words.Count} words.");
+                foreach (var word in words)
+                {
+                    await wordsCollection.AddWordAsync(word.Danish, word.English, "", cts.Token);
+                }
             }
         }
     }
