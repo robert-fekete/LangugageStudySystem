@@ -60,8 +60,8 @@ namespace StudySystem.Controls.Words.Import
 
         private bool canImportWords(object obj)
         {
-            return SelectedParser != null
-                && FilePath != null;
+            return !(SelectedParser is null
+                || FilePath is null);
         }
 
         private Task openFile(object arg)
