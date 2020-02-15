@@ -18,6 +18,7 @@ namespace StudySystem.Controls.Words.Import
 
         private static readonly TimeSpan importTimeout = TimeSpan.FromMinutes(2);
         private readonly IWordsCollection wordsCollection;
+        private readonly ILogger logger;
         private string? filePath;
         private IWordParser? selectedParser;
 
@@ -25,7 +26,7 @@ namespace StudySystem.Controls.Words.Import
         {
             Parsers = parsers;
             this.wordsCollection = wordsCollection;
-
+            this.logger = logger;
             OpenFileCommand = new CustomCommand(openFile, logger);
             ImportWordsCommand = new CustomCommand(importWords, canImportWords, logger);
         }
@@ -91,6 +92,7 @@ namespace StudySystem.Controls.Words.Import
             var lines = await File.ReadAllLinesAsync(FilePath, cts.Token);
 
             var words = SelectedParser.ParseLines(lines);
+            await logger.LogInfoAsync($"Imported {words.Count} words.");
             foreach(var word in words)
             {
                 await wordsCollection.AddWordAsync(word.Danish, word.English, "", cts.Token);
