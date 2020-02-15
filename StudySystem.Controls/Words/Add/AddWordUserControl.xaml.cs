@@ -8,10 +8,10 @@ namespace StudySystem.Controls.Words.Add
     /// <summary>
     /// Interaction logic for NewWordUserControl.xaml
     /// </summary>
-    public partial class NewWordUserControl : UserControl
+    public partial class AddWordUserControl : UserControl
     {
         // TODO Fix focus... :/ 
-        public NewWordUserControl()
+        public AddWordUserControl()
         {
             InitializeComponent();
         }
