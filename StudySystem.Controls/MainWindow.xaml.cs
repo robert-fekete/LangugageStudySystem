@@ -10,10 +10,10 @@ namespace StudySystem.Controls
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow(IWordsCollection wordsCollection, IEnumerable<IWordParser> importParsers)
+        internal MainWindow(MainWindowViewModel viewModel)
         {
             InitializeComponent();
-            DataContext = new MainWindowViewModel(wordsCollection, importParsers);
+            DataContext = viewModel;
         }
     }
 }
