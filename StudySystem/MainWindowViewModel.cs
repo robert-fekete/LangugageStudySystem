@@ -6,8 +6,10 @@ namespace StudySystem
 {
     internal class MainWindowViewModel
     {
-        private Words.WordsMenuViewModel wordsMenuViewModel;
-        private Logger logger = new Logger(@".\Application.log");
+        private readonly Words.WordsMenuViewModel wordsMenuViewModel;
+
+        private readonly Logger logger = new Logger(@".\Application.log");
+
         public MainWindowViewModel()
         {
             wordsMenuViewModel = new Words.WordsMenuViewModel(logger);
