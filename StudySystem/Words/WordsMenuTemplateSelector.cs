@@ -8,7 +8,7 @@ namespace StudySystem.Words
     internal class WordsMenuTemplateSelector : DataTemplateSelector
     {
         public DataTemplate? AddWordTemplate { get; set; }
-        public DataTemplate? WordListTempalte { get; set; }
+        public DataTemplate? WordListTemplate { get; set; }
         //public DataTemplate AudioPractiseTemplate { get; set; }
 
         public override DataTemplate? SelectTemplate(object item, DependencyObject container)
@@ -19,7 +19,7 @@ namespace StudySystem.Words
             }
             else if (item is WordListViewModel)
             {
-                return WordListTempalte;
+                return WordListTemplate;
             }
 
             return null;
