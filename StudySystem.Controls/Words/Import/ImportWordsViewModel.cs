@@ -27,8 +27,8 @@ namespace StudySystem.Controls.Words.Import
             Parsers = parsers;
             this.wordsCollection = wordsCollection;
             this.logger = logger;
-            OpenFileCommand = new CustomCommand(openFile, logger);
-            ImportWordsCommand = new CustomCommand(importWords, canImportWords, logger);
+            OpenFileCommand = new CustomCommand(OpenFile, logger);
+            ImportWordsCommand = new CustomCommand(ImportWords, CanImportWords, logger);
         }
 
         public ICommand OpenFileCommand { get; }
@@ -63,13 +63,13 @@ namespace StudySystem.Controls.Words.Import
             }
         }
 
-        private bool canImportWords(object obj)
+        private bool CanImportWords(object obj)
         {
             return !(SelectedParser is null
                 || FilePath is null);
         }
 
-        private Task openFile(object arg)
+        private Task OpenFile(object arg)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
             openFileDialog.Filter = "Text files (*.txt;*.csv)|*.txt;*.csv|All files (*.*)|*.*";
@@ -81,7 +81,7 @@ namespace StudySystem.Controls.Words.Import
             return Task.CompletedTask;
         }
 
-        private async Task importWords(object arg)
+        private async Task ImportWords(object arg)
         {
             if (FilePath is null || SelectedParser is null)
             {
