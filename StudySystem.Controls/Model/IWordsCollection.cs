@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System.Threading;
+using System.Threading.Tasks;
 using StudySystem.Primitives;
 
 namespace StudySystem.Controls.Model
@@ -7,6 +8,6 @@ namespace StudySystem.Controls.Model
     {
         System.Collections.ObjectModel.ObservableCollection<Word> Words { get; }
 
-        Task AddWordAsync(string danish, string english, string type);
+        Task AddWordAsync(string danishWord, string englishWord, string type, CancellationToken cancellationToken = default);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System.Collections.ObjectModel;
+using System.Threading;
 using System.Threading.Tasks;
 using StudySystem.Controls.Model;
 using StudySystem.Primitives;
@@ -7,7 +8,7 @@ namespace StudySystem.Model
 {
     public class WordsCollection : IWordsCollection
     {
-        public Task AddWordAsync(string danishWord, string englishWord, string type)
+        public Task AddWordAsync(string danishWord, string englishWord, string type, CancellationToken cancellationToken = default)
         {
             Words.Add(new Word(danishWord, englishWord, ""));
 
