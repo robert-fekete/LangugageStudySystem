@@ -13,9 +13,9 @@ namespace StudySystem.Controls.Words.Import
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         
+        private readonly IWordsCollection wordsCollection;
         private string? filePath;
         private IWordParser? selectedParser;
-        private readonly IWordsCollection wordsCollection;
 
         public ImportWordsViewModel(IEnumerable<IWordParser> parsers, IWordsCollection wordsCollection, ILogger logger)
         {

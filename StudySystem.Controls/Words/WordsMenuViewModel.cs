@@ -10,9 +10,9 @@ namespace StudySystem.Controls.Words
 {
     internal class WordsMenuViewModel
     {
-        private IWordsCollection wordsCollection;
-        private AddWordViewModel newWordViewModel;
-        private ImportWordsViewModel importWordsViewModel;
+        private readonly IWordsCollection wordsCollection;
+        private readonly AddWordViewModel newWordViewModel;
+        private readonly ImportWordsViewModel importWordsViewModel;
 
         public WordsMenuViewModel(IWordsCollection wordsCollection, IEnumerable<IWordParser> parsers, ILogger logger)
         {
