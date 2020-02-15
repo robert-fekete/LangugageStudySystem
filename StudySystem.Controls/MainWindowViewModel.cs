@@ -9,11 +9,10 @@ namespace StudySystem.Controls
     internal class MainWindowViewModel
     {
         private readonly Words.WordsMenuViewModel wordsMenuViewModel;
-        private readonly IEnumerable<IWordParser> importParsers = new IWordParser[] { };
 
         private readonly Logger logger = new Logger(@".\Application.log");
 
-        public MainWindowViewModel(IWordsCollection wordsCollection)
+        public MainWindowViewModel(IWordsCollection wordsCollection, IEnumerable<IWordParser> importParsers)
         {
             wordsMenuViewModel = new Words.WordsMenuViewModel(wordsCollection, importParsers, logger);
             MenuItems = new List<MenuItem>()

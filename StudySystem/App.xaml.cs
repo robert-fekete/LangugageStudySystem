@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using StudySystem.Controls;
 using StudySystem.Model;
+using StudySystem.WordParsers;
 
 namespace StudySystem
 {
@@ -16,7 +17,11 @@ namespace StudySystem
         private void Application_Startup(object sender, StartupEventArgs e)
         {
             var wordsCollection = new WordsCollection();
-            var window = new MainWindow(wordsCollection);
+            var importParser = new[]
+            {
+                new AnkiWordParser(),
+            };
+            var window = new MainWindow(wordsCollection, importParser);
             window.Show();
         }
     }

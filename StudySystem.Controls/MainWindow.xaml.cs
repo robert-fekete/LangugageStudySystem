@@ -1,5 +1,7 @@
-﻿using System.Windows;
+﻿using System.Collections.Generic;
+using System.Windows;
 using StudySystem.Controls.Model;
+using StudySystem.Controls.Words.Import;
 
 namespace StudySystem.Controls
 {
@@ -8,10 +10,10 @@ namespace StudySystem.Controls
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow(IWordsCollection wordsCollection)
+        public MainWindow(IWordsCollection wordsCollection, IEnumerable<IWordParser> importParsers)
         {
             InitializeComponent();
-            DataContext = new MainWindowViewModel(wordsCollection);
+            DataContext = new MainWindowViewModel(wordsCollection, importParsers);
         }
     }
 }
