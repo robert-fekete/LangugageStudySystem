@@ -1,5 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Common.UserInterface.Log;
@@ -12,7 +15,8 @@ namespace StudySystem.Controls.Words.Import
     internal class ImportWordsViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
-        
+
+        private static readonly TimeSpan importTimeout = TimeSpan.FromMinutes(2);
         private readonly IWordsCollection wordsCollection;
         private string? filePath;
         private IWordParser? selectedParser;
@@ -76,9 +80,21 @@ namespace StudySystem.Controls.Words.Import
             return Task.CompletedTask;
         }
 
-        private Task importWords(object arg)
+        private async Task importWords(object arg)
         {
-            return Task.CompletedTask;
+            if (FilePath is null || SelectedParser is null)
+            {
+                throw new InvalidOperationException("Button shouldn't be enabled, if any input field is still null");
+            }
+
+            var cts = new CancellationTokenSource(importTimeout);
+            var lines = await File.ReadAllLinesAsync(FilePath, cts.Token);
+
+            var words = SelectedParser.ParseLines(lines);
+            foreach(var word in words)
+            {
+                await wordsCollection.AddWordAsync(word.Danish, word.English, "", cts.Token);
+            }
         }
     }
 }
