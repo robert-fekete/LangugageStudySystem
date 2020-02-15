@@ -1,5 +1,5 @@
 ﻿using System.Collections.ObjectModel;
-using StudySystem.Words.Model;
+using StudySystem.Model;
 
 namespace StudySystem.Words.List
 {

@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\StudySystem.Dictionaries\StudySystem.Dictionaries.csproj" />
+    <ProjectReference Include="..\StudySystem.Model\StudySystem.Model.csproj" />
     <ProjectReference Include="..\Submodules\common.userinterface\Common.UserInterface\Common.UserInterface.csproj" />
   </ItemGroup>
 

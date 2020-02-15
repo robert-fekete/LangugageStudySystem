@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Common.UserInterface.Log;
 using StudySystem.Dictionaries;
 using StudySystem.Words.Controls;
-using StudySystem.Words.Model;
+using StudySystem.Model;
 
 namespace StudySystem.Words.Add
 {

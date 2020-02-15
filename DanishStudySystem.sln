@@ -11,6 +11,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "StudySystem.Dictionaries", 
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Common.UserInterface", "Submodules\common.userinterface\Common.UserInterface\Common.UserInterface.csproj", "{4A9FC094-F3F4-4118-8244-9970493B1254}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StudySystem.Model", "StudySystem.Model\StudySystem.Model.csproj", "{C4FED426-D539-4C0E-8B8C-2B5F7AF61DFB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{4A9FC094-F3F4-4118-8244-9970493B1254}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4A9FC094-F3F4-4118-8244-9970493B1254}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4A9FC094-F3F4-4118-8244-9970493B1254}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C4FED426-D539-4C0E-8B8C-2B5F7AF61DFB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C4FED426-D539-4C0E-8B8C-2B5F7AF61DFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C4FED426-D539-4C0E-8B8C-2B5F7AF61DFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C4FED426-D539-4C0E-8B8C-2B5F7AF61DFB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

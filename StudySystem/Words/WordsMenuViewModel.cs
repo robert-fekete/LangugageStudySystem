@@ -4,7 +4,7 @@ using Common.UserInterface.Menus;
 using StudySystem.Words.Add;
 using StudySystem.Words.Import;
 using StudySystem.Words.List;
-using StudySystem.Words.Model;
+using StudySystem.Model;
 
 namespace StudySystem.Words
 {
@@ -17,7 +17,7 @@ namespace StudySystem.Words
         public WordsMenuViewModel(IEnumerable<IWordParser> parsers, ILogger logger)
         {
             newWordViewModel = new AddWordViewModel(words, logger);
-            importWordsViewModel = new ImportWordsViewModel(parsers);
+            importWordsViewModel = new ImportWordsViewModel(parsers, words, logger);
 
             MenuItems = new List<MenuItem>()
             {
