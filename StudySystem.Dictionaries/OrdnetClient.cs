@@ -3,17 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows.Input;
 using HtmlAgilityPack;
 using StudySystem.Controls.Words;
+using StudySystem.Primitives;
 
 namespace StudySystem.Dictionaries
 {
     public class OrdnetClient : IDanishTypeProvider, IPhoneticsProvider
     {
-        private static readonly string URL_TEMPLATE = "https://ordnet.dk/ddo/ordbog?{0}";
-        private static readonly string QUERY_TEMPLATE = "query={0}";
+        private static readonly string URL_TEMPLATE = "https://ordnet.dk/ddo/ordbog?query={0}";
         private static readonly string WORD_TYPE_SELECTOR = "//dl[@id='search-panel']/dd[@class='portletResult']/div[@class='opslagsordBox']/div/div[@class='searchResultBox']/div";
-        
+        private static readonly string PHONETIC_SELECTOR = "//div[@id='id-udt']/span[@class='tekstmedium allow-glossing']/span";
+        private static readonly string WORD_HEADER_SELECTOR = "//div[@class='artikel']/div[@class='definitionBoxTop']/span[@class='match']";
+        private string VARIANT_WORD_SELECTOR = "//div[@id='id-boj']/span[@class='tekstmedium allow-glossing']";
+        public string PLURAL_TOKEN = "pluralis";
+
         private readonly CachingHttpClient httpClient;
 
         private static readonly string[] excludedTypes = new[] { "symbol", "suffiks", "fork." };
@@ -25,8 +30,14 @@ namespace StudySystem.Dictionaries
 
         public async Task<IReadOnlyCollection<string>> LoadWordTypesAsync(string keyWord, CancellationToken cancellationToken = default)
         {
+            var html = await DownloadHtmlDocumentAsync(keyWord, cancellationToken);
+
             // This will have the search result list on the right side (e.g. tale1 sb.; tale2 vb.)
-            var nodes = await QueryNodes(keyWord, WORD_TYPE_SELECTOR, cancellationToken);
+            var nodes = html.DocumentNode.SelectNodes(WORD_TYPE_SELECTOR).Select(n => n.OuterHtml);
+            if (nodes.Count() == 0)
+            {
+                throw new InvalidOperationException($"No result for Danish {keyWord}");
+            }
 
             var result = new List<string>();
             foreach (var innerHtml in nodes)
@@ -48,45 +59,88 @@ namespace StudySystem.Dictionaries
             return result;
         }
 
-        public Task<string> LoadPhoneticsAsync(string keyWord, CancellationToken token = default)
+        public async Task<string> LoadPhoneticsAsync(string keyWord, CancellationToken cancellationToken = default)
         {
-            return Task.FromResult($"[{keyWord}]");
+            try
+            {
+                var html = await DownloadHtmlDocumentAsync(keyWord, cancellationToken);
+
+                var mainWord = html.DocumentNode.SelectNodes(WORD_HEADER_SELECTOR).SingleOrDefault()?.InnerText;
+                if (IsWordMatching(keyWord, mainWord))
+                {
+                    return GetMainPhonetics(html);
+                }
+
+                var variants = html.DocumentNode.SelectNodes(VARIANT_WORD_SELECTOR).SingleOrDefault()?.InnerText;
+                if (variants?.Contains(keyWord) ?? false)
+                {
+                    return GetVariantPhonetics(html);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"Error while fetching main phonetics for {keyWord}", ex);
+            }
+
+            throw new InvalidOperationException($"Couldn't get phonetics for {keyWord}");
         }
 
-        private async Task<IEnumerable<string>> QueryNodes(string keyWord, string selector, CancellationToken cancellationToken)
+        private string GetMainPhonetics(HtmlDocument html)
         {
-            var queryToken = string.Format(QUERY_TEMPLATE, keyWord);
-            var url = string.Format(URL_TEMPLATE, queryToken);
+            var phonetics = html.DocumentNode.SelectNodes(PHONETIC_SELECTOR).First();
+
+            return phonetics.ChildNodes.ElementAt(1).InnerText;
+        }
+
+        private string GetVariantPhonetics(HtmlDocument html)
+        {
+            var phonetics = html.DocumentNode.SelectNodes(PHONETIC_SELECTOR);
+            var index = 0;
+            for (;index < phonetics.Count; index++)
+            {
+                if (phonetics.ElementAt(index).InnerText == PLURAL_TOKEN)
+                {
+                    break;
+                }
+            }
+
+            var pluralPhoneticsNode = phonetics.ElementAt(index + 1);
+            var pluralPhonetics = pluralPhoneticsNode.ChildNodes.ElementAt(1).InnerText;
+            return pluralPhonetics;
+        }
+
+        private async Task<HtmlDocument> DownloadHtmlDocumentAsync(string keyWord, CancellationToken cancellationToken)
+        {
+            var url = string.Format(URL_TEMPLATE, keyWord);
             var html = await httpClient.GetPageAsync(url, cancellationToken);
 
             var doc = new HtmlDocument();
             doc.LoadHtml(html);
-            var nodes = doc.DocumentNode.SelectNodes(selector).Select(n => n.OuterHtml);
-            if (nodes.Count() == 0)
-            {
-                throw new InvalidOperationException($"No result for Danish {keyWord}");
-            }
-
-            return nodes;
+            return doc;
         }
 
-        private static bool IsWordMatching(string keyWord, string word)
+        private static bool IsWordMatching(string keyWord, string? matchWord)
         {
-            if(string.Equals(keyWord, word, StringComparison.InvariantCultureIgnoreCase))
-            {
-                return true;
-            }
-
-            if (word.Length < keyWord.Length || !word.StartsWith(keyWord))
+            if (string.IsNullOrEmpty(matchWord))
             {
                 return false;
             }
 
-            var token = word;
-            var ellerIndex = word.IndexOf("eller");
+            if (string.Equals(keyWord, matchWord, StringComparison.InvariantCultureIgnoreCase))
+            {
+                return true;
+            }
+
+            if (matchWord.Length < keyWord.Length || !matchWord.StartsWith(keyWord))
+            {
+                return false;
+            }
+
+            var token = matchWord;
+            var ellerIndex = matchWord.IndexOf("eller");
             if (ellerIndex > 0) // -1: not found, 0: keyWord is actually eller
             {
-                token = word.Substring(0, ellerIndex).Trim();
+                token = matchWord.Substring(0, ellerIndex).Trim();
                 if (string.Equals(keyWord, token, StringComparison.InvariantCultureIgnoreCase))
                 {
                     return true;
@@ -104,7 +158,7 @@ namespace StudySystem.Dictionaries
             }
 
             var ending = token.Substring(keyWord.Length);
-            if(Int32.TryParse(ending, out var _))
+            if (Int32.TryParse(ending, out var _))
             {
                 return true;
             }
