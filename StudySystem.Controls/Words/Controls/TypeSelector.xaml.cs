@@ -1,10 +1,9 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
 
 namespace StudySystem.Controls.Words.Controls
 {
@@ -25,24 +24,24 @@ namespace StudySystem.Controls.Words.Controls
 
         #region Dependency Properties
 
-        public string[] MainSelectorItems
+        public IReadOnlyCollection<string> MainSelectorItems
         {
-            get { return (string[])GetValue(MainSelectorItemsProperty); }
+            get { return (IReadOnlyCollection<string>)GetValue(MainSelectorItemsProperty); }
             set { SetValue(MainSelectorItemsProperty, value); }
         }
 
         public static DependencyProperty MainSelectorItemsProperty =
-            DependencyProperty.Register(nameof(MainSelectorItems), typeof(string[]),
+            DependencyProperty.Register(nameof(MainSelectorItems), typeof(IReadOnlyCollection<string>),
                 typeof(TypeSelector), new PropertyMetadata(null, new PropertyChangedCallback(MainSelectorItemsChanged)));
 
-        public string[] BackupSelectorItems
+        public IReadOnlyCollection<string> BackupSelectorItems
         {
-            get { return (string[])GetValue(BackupSelectorItemsProperty); }
+            get { return (IReadOnlyCollection<string>)GetValue(BackupSelectorItemsProperty); }
             set { SetValue(BackupSelectorItemsProperty, value); }
         }
 
         public static DependencyProperty BackupSelectorItemsProperty =
-            DependencyProperty.Register(nameof(BackupSelectorItems), typeof(string[]),
+            DependencyProperty.Register(nameof(BackupSelectorItems), typeof(IReadOnlyCollection<string>),
               typeof(TypeSelector), new PropertyMetadata(null, new PropertyChangedCallback(BackupSelectorItemsChanged)));
 
         public string? SelectedItem
@@ -128,10 +127,10 @@ namespace StudySystem.Controls.Words.Controls
             obj.UpdateSelectedItem();
         }
 
-        public bool MainVisible => MainSelectorItems?.Length > 0 || BackupSelectorItems == null || BackupSelectorItems.Length == 0;
-        public bool IsEditable => Items?.Length > 1;
+        public bool MainVisible => MainSelectorItems?.Count > 0 || (BackupSelectorItems?.Count ?? 0) == 0;
+        public bool IsEditable => Items?.Count > 1;
 
-        private string[] Items => MainVisible ? MainSelectorItems : BackupSelectorItems;
+        private IReadOnlyCollection<string> Items => MainVisible ? MainSelectorItems : BackupSelectorItems;
 
         private void UpdateSelectedItem()
         {
