@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\StudySystem.Controls\StudySystem.Controls.csproj" />
+    <ProjectReference Include="..\StudySystem.Dictionaries\StudySystem.Dictionaries.csproj" />
     <ProjectReference Include="..\StudySystem.Model\StudySystem.Model.csproj" />
     <ProjectReference Include="..\StudySystem.WordParsers\StudySystem.WordParsers.csproj" />
   </ItemGroup>

@@ -7,7 +7,6 @@ using System.Windows.Input;
 using Common.UserInterface.Log;
 using Common.UserInterface.Utils;
 using StudySystem.Controls.Model;
-using StudySystem.Dictionaries;
 
 namespace StudySystem.Controls.Words.Add
 {
@@ -21,7 +20,7 @@ namespace StudySystem.Controls.Words.Add
         private string selectedType = string.Empty;
         private IReadOnlyCollection<string> typesIntersect = new string[0];
 
-        public AddWordViewModel(IWordsCollection wordCollection, OrdnetClient danishProvider, OxfordClient englishProvider, ILogger logger)
+        public AddWordViewModel(IWordsCollection wordCollection, IDanishTypeProvider danishProvider, IEnglishTypeProvider englishProvider, ILogger logger)
         {
             this.wordCollection = wordCollection;
             DanishWord = new WordViewModel(danishProvider, logger);

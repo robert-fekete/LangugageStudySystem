@@ -5,7 +5,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Common.UserInterface.Log;
 using StudySystem.Controls.Words.Controls;
-using StudySystem.Dictionaries;
 
 namespace StudySystem.Controls.Words.Add
 {
@@ -15,7 +14,7 @@ namespace StudySystem.Controls.Words.Add
 
         private static readonly string phraseText = "Phrase";
         private readonly ILogger logger;
-        private readonly IDictionaryClient typeProvider;
+        private readonly ITypeProvider typeProvider;
         private CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
 
         private string expression = string.Empty;
@@ -23,7 +22,7 @@ namespace StudySystem.Controls.Words.Add
         private ResultIndicator resultIndicator = ResultIndicator.None;
         private Task<IReadOnlyCollection<string>> typeLoading = Task.FromResult<IReadOnlyCollection<string>>(new string[0]);
 
-        public WordViewModel(IDictionaryClient typeProvider, ILogger logger)
+        public WordViewModel(ITypeProvider typeProvider, ILogger logger)
         {
             this.typeProvider = typeProvider;
             this.logger = logger;

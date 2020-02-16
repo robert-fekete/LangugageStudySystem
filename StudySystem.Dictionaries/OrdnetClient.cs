@@ -4,10 +4,11 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using HtmlAgilityPack;
+using StudySystem.Controls.Words;
 
 namespace StudySystem.Dictionaries
 {
-    public class OrdnetClient : IDictionaryClient
+    public class OrdnetClient : IDanishTypeProvider
     {
         private static readonly string URL_TEMPLATE = "https://ordnet.dk/ddo/ordbog?{0}";
         private static readonly string QUERY_TEMPLATE = "query={0}";

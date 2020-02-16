@@ -4,10 +4,11 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using HtmlAgilityPack;
+using StudySystem.Controls.Words;
 
 namespace StudySystem.Dictionaries
 {
-    public class OxfordClient : IDictionaryClient
+    public class OxfordClient : IEnglishTypeProvider
     {
         private static readonly string URL_TEMPLATE = "https://en.oxforddictionaries.com/definition/{0}";
         private readonly CachingHttpClient httpClient;

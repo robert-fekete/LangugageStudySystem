@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StudySystem.Controls;
 using StudySystem.Controls.Model;
+using StudySystem.Controls.Words;
 using StudySystem.Controls.Words.Import;
 using StudySystem.Dictionaries;
 using StudySystem.Model;
@@ -51,8 +52,8 @@ namespace StudySystem
 
             services.AddSingleton<IWordParser, AnkiWordParser>();
 
-            services.AddSingleton<OrdnetClient>();
-            services.AddSingleton<OxfordClient>();
+            services.AddSingleton<IDanishTypeProvider, OrdnetClient>();
+            services.AddSingleton<IEnglishTypeProvider, OxfordClient>();
 
             services.RegisterServices();
         }
