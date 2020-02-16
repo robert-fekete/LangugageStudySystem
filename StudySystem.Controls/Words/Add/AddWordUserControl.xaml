@@ -84,7 +84,7 @@
                                BackupSelectorItems="{Binding DanishWord.Types}"
                                KeyDown="NavigateNextOnKeyDown"/>
 
-        <Label Content="Danish phonetics" 
+        <Label Content="Phonetics" 
                Style="{StaticResource DefaultLabelStyle}"
                Grid.Row="3" 
                Grid.Column="0"/>
