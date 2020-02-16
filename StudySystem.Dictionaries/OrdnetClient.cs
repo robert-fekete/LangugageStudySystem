@@ -28,6 +28,7 @@ namespace StudySystem.Dictionaries
             httpClient = new CachingHttpClient();
         }
 
+        // TODO this returns 4 results for "børn"
         public async Task<IReadOnlyCollection<string>> LoadWordTypesAsync(string keyWord, CancellationToken cancellationToken = default)
         {
             var html = await DownloadHtmlDocumentAsync(keyWord, cancellationToken);
