@@ -10,7 +10,14 @@ namespace StudySystem.Model
     {
         public Task AddWordAsync(string danishWord, string phonetics, string englishWord, string type, CancellationToken cancellationToken = default)
         {
-            Words.Add(new Word(danishWord, englishWord, ""));
+            Words.Add(new Word(danishWord, englishWord, "", ""));
+
+            return Task.CompletedTask;
+        }
+
+        public Task AddWordAsync(Word word, CancellationToken cancellationToken = default)
+        {
+            Words.Add(word);
 
             return Task.CompletedTask;
         }
@@ -18,7 +25,7 @@ namespace StudySystem.Model
         // TODO Move the Observable part to the View?
         public ObservableCollection<Word> Words { get; } = new ObservableCollection<Word>()
         {
-            new Word ("jeg", "I", "JAJ"),
+            new Word ("jeg", "I", "JAJ", "noun"),
         };
     }
 }

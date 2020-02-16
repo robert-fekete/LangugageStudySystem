@@ -14,7 +14,7 @@ namespace StudySystem.WordParsers
             foreach(var line in lines)
             {
                 var parts = line.Split('\t');
-                results.Add(new Word(parts[0], parts[1], ""));
+                results.Add(new Word(parts[0], parts[1], "", ""));
             }
 
             return results;
