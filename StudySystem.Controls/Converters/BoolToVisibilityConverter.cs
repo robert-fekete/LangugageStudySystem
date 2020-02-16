@@ -5,6 +5,7 @@ using System.Windows.Data;
 
 namespace StudySystem.Controls.Converters
 {
+    // TODO Move converters to Common.UserInterface
     internal class BoolToVisibilityConverter : IValueConverter
     {
         public Visibility TrueVisibility { get; set; }
