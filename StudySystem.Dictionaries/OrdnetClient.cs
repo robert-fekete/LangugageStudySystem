@@ -12,6 +12,8 @@ namespace StudySystem.Dictionaries
     {
         private static readonly string URL_TEMPLATE = "https://ordnet.dk/ddo/ordbog?{0}";
         private static readonly string QUERY_TEMPLATE = "query={0}";
+        private static readonly string WORD_TYPE_SELECTOR = "//dl[@id='search-panel']/dd[@class='portletResult']/div[@class='opslagsordBox']/div/div[@class='searchResultBox']/div";
+        
         private readonly CachingHttpClient httpClient;
 
         private static readonly string[] excludedTypes = new[] { "symbol", "suffiks", "fork." };
@@ -22,6 +24,31 @@ namespace StudySystem.Dictionaries
         }
 
         public async Task<IReadOnlyCollection<string>> LoadWordTypesAsync(string keyWord, CancellationToken cancellationToken = default)
+        {
+            // This will have the search result list on the right side (e.g. tale1 sb.; tale2 vb.)
+            var nodes = await QueryNodes(keyWord, WORD_TYPE_SELECTOR, cancellationToken);
+
+            var result = new List<string>();
+            foreach (var innerHtml in nodes)
+            {
+                var node = HtmlNode.CreateNode(innerHtml);
+                var word = node.ChildNodes[3].InnerText.Trim(); // e.g. word = "tale1"
+                var type = node.ChildNodes[4].InnerText.Trim(); // e.g. type = "sb."
+
+                if (IsWordMatching(keyWord, word))
+                {
+                    if (!excludedTypes.Contains(type))
+                    {
+                        var wordType = WordType.FromOrdnet(type);
+                        result.Add(wordType.DisplayName);
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        private async Task<IEnumerable<string>> QueryNodes(string keyWord, string selector, CancellationToken cancellationToken)
         {
             var queryToken = string.Format(QUERY_TEMPLATE, keyWord);
             var url = string.Format(URL_TEMPLATE, queryToken);
@@ -38,24 +65,7 @@ namespace StudySystem.Dictionaries
                 throw new InvalidOperationException($"No result for Danish {keyWord}");
             }
 
-            var result = new List<string>();
-            foreach(var innerHtml in nodes)
-            {
-                var node = HtmlNode.CreateNode(innerHtml);
-                var word = node.ChildNodes[3].InnerText.Trim();
-                var type = node.ChildNodes[4].InnerText.Trim();
-
-                if (IsWordMatching(keyWord, word))
-                {
-                    if (!excludedTypes.Contains(type))
-                    {
-                        var wordType = WordType.FromOrdnet(type);
-                        result.Add(wordType.DisplayName);
-                    }
-                }
-            }
-
-            return result;
+            return nodes;
         }
 
         private static bool IsWordMatching(string keyWord, string word)
@@ -81,7 +91,7 @@ namespace StudySystem.Dictionaries
                 }
             }
 
-            var nbspIndex = token.IndexOf(Convert.ToChar(160));
+            var nbspIndex = token.IndexOf(Convert.ToChar(160)); // Non-breaking space
             if (nbspIndex > -1)
             {
                 token = token.Substring(0, nbspIndex).Trim();
