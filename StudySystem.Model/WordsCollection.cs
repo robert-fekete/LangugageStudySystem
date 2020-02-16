@@ -8,7 +8,7 @@ namespace StudySystem.Model
 {
     public class WordsCollection : IWordsCollection
     {
-        public Task AddWordAsync(string danishWord, string englishWord, string type, CancellationToken cancellationToken = default)
+        public Task AddWordAsync(string danishWord, string phonetics, string englishWord, string type, CancellationToken cancellationToken = default)
         {
             Words.Add(new Word(danishWord, englishWord, ""));
 

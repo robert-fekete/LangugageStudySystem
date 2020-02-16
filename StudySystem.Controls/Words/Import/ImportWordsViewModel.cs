@@ -96,7 +96,7 @@ namespace StudySystem.Controls.Words.Import
                 await logger.LogInfoAsync($"Imported {words.Count} words.");
                 foreach (var word in words)
                 {
-                    await wordsCollection.AddWordAsync(word.Danish, word.English, "", cts.Token);
+                    await wordsCollection.AddWordAsync(word.Danish, "", word.English, "", cts.Token);
                 }
             }
         }
