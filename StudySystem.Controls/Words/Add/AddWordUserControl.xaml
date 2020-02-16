@@ -14,6 +14,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TextBoxStyles.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ComboBoxStyles.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
@@ -53,8 +54,8 @@
                                           Grid.Column="1"
                                           Grid.ColumnSpan="2"
                                           KeyboardNavigation.TabIndex="1"
-                                          Text="{Binding DanishWord.Expression, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                          ResultIndicator="{Binding DanishWord.Indicator, Mode=OneWay}"
+                                          Text="{Binding DictionaryEntryViewModel.DanishWord.Expression, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          ResultIndicator="{Binding DictionaryEntryViewModel.DanishWord.Indicator, Mode=OneWay}"
                                           KeyDown="NavigateNextOnKeyDown" />
 
         <Label Content="English" 
@@ -67,22 +68,21 @@
                                           Grid.Column="1"
                                           Grid.ColumnSpan="2"
                                           KeyboardNavigation.TabIndex="2"
-                                          Text="{Binding EnglishWord.Expression, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                          ResultIndicator="{Binding EnglishWord.Indicator, Mode=OneWay}"
+                                          Text="{Binding DictionaryEntryViewModel.EnglishWord.Expression, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          ResultIndicator="{Binding DictionaryEntryViewModel.EnglishWord.Indicator, Mode=OneWay}"
                                           KeyDown="NavigateNextOnKeyDown" />
 
         <Label Content="Type" 
                Style="{StaticResource DefaultLabelStyle}"
                Grid.Row="2" 
                Grid.Column="0"/>
-        <controls:TypeSelector Grid.Row="2"
-                               Grid.Column="1"
-                               Grid.ColumnSpan="2"
-                               KeyboardNavigation.TabIndex="3"
-                               SelectedItem="{Binding SelectedType, Mode=TwoWay}"
-                               MainSelectorItems="{Binding TypesIntersect}"
-                               BackupSelectorItems="{Binding DanishWord.Types}"
-                               KeyDown="NavigateNextOnKeyDown"/>
+        <ComboBox Grid.Row="2"
+                  Grid.Column="1"
+                  KeyboardNavigation.TabIndex="3"
+                  SelectedItem="{Binding DictionaryEntryViewModel.SelectedType}"
+                  ItemsSource="{Binding DictionaryEntryViewModel.TypesIntersect}"
+                  Style="{StaticResource DefaultComboBoxStyle}"
+                  KeyDown="NavigateNextOnKeyDown"/>
 
         <Label Content="Phonetics" 
                Style="{StaticResource DefaultLabelStyle}"
@@ -92,8 +92,8 @@
         <controls:ResultIndicatingTextBox Grid.Row="3"
                                           Grid.Column="1"
                                           Grid.ColumnSpan="2"
-                                          Text="{Binding DanishPhonetics.Phonetics}"
-                                          ResultIndicator="{Binding DanishPhonetics.Indicator}"
+                                          Text="{Binding DictionaryEntryViewModel.DanishPhonetics.Phonetics}"
+                                          ResultIndicator="{Binding DictionaryEntryViewModel.DanishPhonetics.Indicator}"
                                           IsEnabled="False"
                                           KeyDown="NavigateNextOnKeyDown" />
 
