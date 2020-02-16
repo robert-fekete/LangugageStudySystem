@@ -20,22 +20,30 @@ namespace StudySystem.Controls.Words.Add
         private string selectedType = string.Empty;
         private IReadOnlyCollection<string> typesIntersect = new string[0];
 
-        public AddWordViewModel(IWordsCollection wordCollection, IDanishTypeProvider danishProvider, IEnglishTypeProvider englishProvider, ILogger logger)
+        public AddWordViewModel(
+            IWordsCollection wordCollection,
+            IDanishTypeProvider danishProvider,
+            IEnglishTypeProvider englishProvider,
+            IPhoneticsProvider phoneticsProvider,
+            ILogger logger)
         {
             this.wordCollection = wordCollection;
             DanishWord = new WordViewModel(danishProvider, logger);
             EnglishWord = new WordViewModel(englishProvider, logger);
+            DanishPhonetics = new PhoneticsViewModel(phoneticsProvider, logger);
             this.logger = logger;
 
             SaveCommand = new CustomCommand(SaveWordsAsync, CanSaveWords, logger);
 
             DanishWord.PropertyChanged += RefreshTypeIntersect;
+            DanishWord.PropertyChanged += LoadDanishPhonetics;
             EnglishWord.PropertyChanged += RefreshTypeIntersect;
         }
 
         public ICommand SaveCommand { get; }
         public WordViewModel DanishWord { get; }
         public WordViewModel EnglishWord { get; }
+        public PhoneticsViewModel DanishPhonetics { get; }
 
         public string SelectedType
         {
@@ -66,19 +74,29 @@ namespace StudySystem.Controls.Words.Add
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SaveCommand)));
             }
         }
-                
+
+        private async void LoadDanishPhonetics(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(WordViewModel.Expression))
+            {
+                await DanishPhonetics.LoadPhoneticsAsync(DanishWord.Expression);
+            }
+        }
+
         private bool CanSaveWords(object obj)
         {
-            //logger.LogDebugAsync($"IsReadyToSubmit: IsValid: {builder.IsValid}, Danish not loading: {!danishLoader.IsLoading}, English not loading: { !englishLoader.IsLoading}");
-            return DanishWord.IsValid && EnglishWord.IsValid && SelectedType != string.Empty;
+            return DanishWord.IsValid 
+                && EnglishWord.IsValid 
+                && SelectedType != string.Empty
+                && DanishPhonetics.IsValid;
         }
 
         private async Task SaveWordsAsync(object? _ = null)
         {
             try
             {
-                await wordCollection.AddWordAsync(DanishWord.Expression, EnglishWord.Expression, SelectedType);
-                await logger.LogInfoAsync($"New translation is added [{DanishWord.Expression} - {EnglishWord.Expression} ({SelectedType})]");
+                await wordCollection.AddWordAsync(DanishWord.Expression, DanishPhonetics.Phonetics, EnglishWord.Expression, SelectedType);
+                await logger.LogInfoAsync($"New translation is added '{DanishWord.Expression}' [{DanishPhonetics.Phonetics}]: '{EnglishWord.Expression}' ({SelectedType})");
 
                 DanishWord.Reset();
                 EnglishWord.Reset();

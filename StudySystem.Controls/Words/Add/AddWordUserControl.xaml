@@ -35,7 +35,7 @@
             <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
@@ -43,7 +43,7 @@
             <ColumnDefinition Width="400"/>
             <ColumnDefinition Width="30"/>
         </Grid.ColumnDefinitions>
-        
+
         <Label Content="Danish" 
                Style="{StaticResource DefaultLabelStyle}"
                Grid.Row="0" 
@@ -83,7 +83,20 @@
                                MainSelectorItems="{Binding TypesIntersect}"
                                BackupSelectorItems="{Binding DanishWord.Types}"
                                KeyDown="NavigateNextOnKeyDown"/>
-        
+
+        <Label Content="Danish phonetics" 
+               Style="{StaticResource DefaultLabelStyle}"
+               Grid.Row="3" 
+               Grid.Column="0"/>
+
+        <controls:ResultIndicatingTextBox Grid.Row="3"
+                                          Grid.Column="1"
+                                          Grid.ColumnSpan="2"
+                                          Text="{Binding DanishPhonetics.Phonetics}"
+                                          ResultIndicator="{Binding DanishPhonetics.Indicator}"
+                                          IsEnabled="False"
+                                          KeyDown="NavigateNextOnKeyDown" />
+
         <Button Grid.Row="4"
                 Grid.Column="1"
                 Style="{StaticResource DefaultButtonStyle}"
