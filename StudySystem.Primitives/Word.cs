@@ -2,15 +2,15 @@
 {
     public sealed class Word
     {
-        public Word(string danish, string english, string phonetic)
+        public Word(string danish, string english, string phonetics)
         {
             Danish = danish;
             English = english;
-            Phonetic = phonetic;
+            Phonetics = phonetics;
         }
 
         public string Danish { get; }
         public string English { get; }
-        public string Phonetic { get; }
+        public string Phonetics { get; }
     }
 }
