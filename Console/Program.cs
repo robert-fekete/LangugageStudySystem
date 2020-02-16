@@ -10,7 +10,6 @@ using System.Web;
 using Google.Apis.Auth.OAuth2;
 using Google.Cloud.Translation.V2;
 using Newtonsoft.Json;
-using StudySystem;
 
 namespace ConsoleApp
 {
@@ -18,42 +17,40 @@ namespace ConsoleApp
     {
         static void Main(string[] args)
         {
-            Lookup("qwdafea");
-            Lookup("læse");
-            Lookup("skriver");
+            var c = Convert.ToChar(160);
         }
 
-        async static void Lookup(string text)
-        {
-            var host = "https://api.cognitive.microsofttranslator.com";
-            var path = "/dictionary/lookup?api-version=3.0";
-            // Translate from English to French.
-            var params_ = "&from=da&to=en";
+        //async static void Lookup(string text)
+        //{
+        //    var host = "https://api.cognitive.microsofttranslator.com";
+        //    var path = "/dictionary/lookup?api-version=3.0";
+        //    // Translate from English to French.
+        //    var params_ = "&from=da&to=en";
 
-            var uri = host + path + params_;
+        //    var uri = host + path + params_;
 
-            // NOTE: Replace this example key with a valid subscription key.
-            var key = "c0d8f1a0a1bd4323b86142778541d325";
+        //    // NOTE: Replace this example key with a valid subscription key.
+        //    var key = "c0d8f1a0a1bd4323b86142778541d325";
             
-            System.Object[] body = new System.Object[] { new { Text = text } };
-            var requestBody = JsonConvert.SerializeObject(body);
+        //    System.Object[] body = new System.Object[] { new { Text = text } };
+        //    var requestBody = JsonConvert.SerializeObject(body);
 
-            using (var client = new HttpClient())
-            using (var request = new HttpRequestMessage())
-            {
-                request.Method = HttpMethod.Post;
-                request.RequestUri = new Uri(uri);
-                request.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
-                request.Headers.Add("Ocp-Apim-Subscription-Key", key);
+        //    using (var client = new HttpClient())
+        //    using (var request = new HttpRequestMessage())
+        //    {
+        //        request.Method = HttpMethod.Post;
+        //        request.RequestUri = new Uri(uri);
+        //        request.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
+        //        request.Headers.Add("Ocp-Apim-Subscription-Key", key);
 
-                var response = client.SendAsync(request).Result;
-                var responseBody = response.Content.ReadAsStringAsync().Result;
-                var result = JsonConvert.SerializeObject(JsonConvert.DeserializeObject(responseBody), Formatting.Indented);
+        //        var response = client.SendAsync(request).Result;
+        //        var responseBody = response.Content.ReadAsStringAsync().Result;
+        //        var result = JsonConvert.SerializeObject(JsonConvert.DeserializeObject(responseBody), Formatting.Indented);
 
-                Console.OutputEncoding = Encoding.UTF8;
-                Console.WriteLine(result);
-            }
-        }
+        //        Console.OutputEncoding = Encoding.UTF8;
+        //        Console.WriteLine(result);
+        //    }
+        //}
 
         //static void CheckWords()
         //{
