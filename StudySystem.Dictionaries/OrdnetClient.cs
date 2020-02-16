@@ -8,7 +8,7 @@ using StudySystem.Controls.Words;
 
 namespace StudySystem.Dictionaries
 {
-    public class OrdnetClient : IDanishTypeProvider
+    public class OrdnetClient : IDanishTypeProvider, IPhoneticsProvider
     {
         private static readonly string URL_TEMPLATE = "https://ordnet.dk/ddo/ordbog?{0}";
         private static readonly string QUERY_TEMPLATE = "query={0}";
@@ -48,14 +48,16 @@ namespace StudySystem.Dictionaries
             return result;
         }
 
+        public Task<string> LoadPhoneticsAsync(string keyWord, CancellationToken token = default)
+        {
+            return Task.FromResult($"[{keyWord}]");
+        }
+
         private async Task<IEnumerable<string>> QueryNodes(string keyWord, string selector, CancellationToken cancellationToken)
         {
             var queryToken = string.Format(QUERY_TEMPLATE, keyWord);
             var url = string.Format(URL_TEMPLATE, queryToken);
             var html = await httpClient.GetPageAsync(url, cancellationToken);
-
-            var selector = "//dl[@id='search-panel']/dd[@class='portletResult']/div[@class='opslagsordBox']/div/div[@class='searchResultBox']/div";
-
 
             var doc = new HtmlDocument();
             doc.LoadHtml(html);
