@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -9,6 +11,7 @@ using Common.UserInterface.Log;
 using Common.UserInterface.Utils;
 using Microsoft.Win32;
 using StudySystem.Controls.Model;
+using StudySystem.Controls.Words.Common;
 
 namespace StudySystem.Controls.Words.Import
 {
@@ -18,22 +21,30 @@ namespace StudySystem.Controls.Words.Import
 
         private static readonly TimeSpan importTimeout = TimeSpan.FromMinutes(2);
         private readonly IWordsCollection wordsCollection;
+        private readonly DictionaryEntryViewModelFactory factory;
         private readonly ILogger logger;
+        private Task importTask = Task.CompletedTask;
+
+        private CancellationTokenSource cancellationTokenSource = new CancellationTokenSource(importTimeout);
         private string? filePath;
         private IWordParser? selectedParser;
 
-        public ImportWordsViewModel(IEnumerable<IWordParser> parsers, IWordsCollection wordsCollection, ILogger logger)
+        public ImportWordsViewModel(IEnumerable<IWordParser> parsers, IWordsCollection wordsCollection, DictionaryEntryViewModelFactory factory, ILogger logger)
         {
             Parsers = parsers;
             this.wordsCollection = wordsCollection;
+            this.factory = factory;
             this.logger = logger;
             OpenFileCommand = new CustomCommand(OpenFile, logger);
             ImportWordsCommand = new CustomCommand(ImportWords, CanImportWords, logger);
+
+            PropertyChanged += LoadWords;
         }
 
         public ICommand OpenFileCommand { get; }
         public ICommand ImportWordsCommand { get; }
         public IEnumerable<IWordParser> Parsers { get; }
+        public ObservableCollection<DictionaryEntryViewModel> ImportedWords { get; } = new ObservableCollection<DictionaryEntryViewModel>();
 
         public string? FilePath 
         { 
@@ -44,7 +55,6 @@ namespace StudySystem.Controls.Words.Import
                 {
                     filePath = value;
                     PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(FilePath)));
-                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ImportWordsCommand)));
                 }
             }
         }
@@ -58,18 +68,11 @@ namespace StudySystem.Controls.Words.Import
                 {
                     selectedParser = value;
                     PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedParser)));
-                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ImportWordsCommand)));
                 }
             }
         }
 
-        private bool CanImportWords(object obj)
-        {
-            return !(SelectedParser is null
-                || FilePath is null);
-        }
-
-        private Task OpenFile(object arg)
+        private async Task OpenFile(object arg)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog();
             openFileDialog.Filter = "Text files (*.txt;*.csv)|*.txt;*.csv|All files (*.*)|*.*";
@@ -78,27 +81,76 @@ namespace StudySystem.Controls.Words.Import
                 FilePath = openFileDialog.FileName;
             }
 
-            return Task.CompletedTask;
+            await RestartLoadingAsync();
+        }
+
+        private async void LoadWords(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(SelectedParser))
+            {
+                try
+                {
+                    await RestartLoadingAsync();
+                }
+                catch(Exception ex)
+                {
+                    await logger.LogErrorAsync("Something went wrong while loading words", ex);
+                }
+            }
+        }
+
+        private async Task RestartLoadingAsync()
+        {
+            if (FilePath is null || SelectedParser is null)
+            {
+                await logger.LogWarningAsync("Trying to load words, while some input fields are still null");
+                return;
+            }
+
+            cancellationTokenSource.Cancel();
+            cancellationTokenSource.Dispose();
+            cancellationTokenSource = new CancellationTokenSource(importTimeout);
+
+            importTask = LoadWordsAsync(cancellationTokenSource.Token);
+            await importTask;
+        }
+
+        private async Task LoadWordsAsync(CancellationToken cancellationToken)
+        {
+            var lines = await File.ReadAllLinesAsync(FilePath, cancellationToken);
+
+            ImportedWords.Clear();
+            var words = SelectedParser!.ParseLines(lines);
+            foreach (var word in words)
+            {
+                var dictionaryEntry = factory.Create();
+                ImportedWords.Add(dictionaryEntry);
+                dictionaryEntry.DanishWord.Expression = word.Danish;
+                dictionaryEntry.EnglishWord.Expression = word.English;
+            }
+
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ImportWordsCommand)));
+        }
+
+        private bool CanImportWords(object obj)
+        {
+            return importTask.IsCompleted && ImportedWords.Count > 0 && ImportedWords.All(de => de.IsReady);
         }
 
         private async Task ImportWords(object arg)
         {
-            if (FilePath is null || SelectedParser is null)
-            {
-                throw new InvalidOperationException("Button shouldn't be enabled, if any input field is still null");
-            }
-
             using (var cts = new CancellationTokenSource(importTimeout))
             {
-                var lines = await File.ReadAllLinesAsync(FilePath, cts.Token);
-
-                var words = SelectedParser.ParseLines(lines);
-                await logger.LogInfoAsync($"Imported {words.Count} words.");
-                foreach (var word in words)
+                await logger.LogInfoAsync($"Imported {ImportedWords.Count} words.");
+                foreach (var dictionaryEntry in ImportedWords)
                 {
-                    await wordsCollection.AddWordAsync(word.Danish, "", word.English, "", cts.Token);
+                    var word = dictionaryEntry.CreateWord();
+                    await wordsCollection.AddWordAsync(word, cts.Token);
                 }
             }
+
+            FilePath = string.Empty;
+            ImportedWords.Clear();
         }
     }
 }

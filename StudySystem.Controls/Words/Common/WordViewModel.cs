@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Common.UserInterface.Log;
 using StudySystem.Controls.Words.Controls;
 
-namespace StudySystem.Controls.Words.Add
+namespace StudySystem.Controls.Words.Common
 {
     internal class WordViewModel : INotifyPropertyChanged
     {

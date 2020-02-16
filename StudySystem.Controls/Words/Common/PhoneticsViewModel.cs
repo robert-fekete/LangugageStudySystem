@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Common.UserInterface.Log;
 using StudySystem.Controls.Words.Controls;
 
-namespace StudySystem.Controls.Words.Add
+namespace StudySystem.Controls.Words.Common
 {
     internal class PhoneticsViewModel : INotifyPropertyChanged
     {
@@ -45,17 +45,18 @@ namespace StudySystem.Controls.Words.Add
             {
                 resultIndicator = value;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Indicator)));
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsValid)));
             }
         }
 
         public bool IsValid => Indicator == ResultIndicator.Success
-            && typeLoading.IsCompleted;
+                                    && typeLoading.IsCompleted;
 
         public void Reset()
         {
             Phonetics = string.Empty;
             Indicator = ResultIndicator.None;
-            typeLoading = Task.FromResult<string>(string.Empty);
+            typeLoading = Task.FromResult(string.Empty);
         }
 
         public async Task LoadPhoneticsAsync(string word)

@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using StudySystem.Controls.Words;
 using StudySystem.Controls.Words.Add;
+using StudySystem.Controls.Words.Common;
 using StudySystem.Controls.Words.Import;
 using StudySystem.Controls.Words.List;
 
@@ -20,6 +21,8 @@ namespace StudySystem.Controls
             services.AddSingleton<WordsMenuViewModel>();
 
             services.AddSingleton<AddWordViewModel>();
+            services.AddSingleton<DictionaryEntryViewModel>();
+            services.AddSingleton<DictionaryEntryViewModelFactory>();
             services.AddSingleton<ImportWordsViewModel>();
             services.AddSingleton<WordListViewModel>();
         }

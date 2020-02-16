@@ -7,7 +7,7 @@
         xmlns:words="clr-namespace:StudySystem.Controls.Words"
         xmlns:menus="clr-namespace:Common.UserInterface.Menus;assembly=Common.UserInterface"
         mc:Ignorable="d"
-        Title="MainWindow" Height="900" Width="1000">
+        Title="MainWindow" Height="900" Width="1050">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
