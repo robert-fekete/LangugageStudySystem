@@ -95,12 +95,12 @@ namespace StudySystem.Controls.Words.Add
                 }
                 else
                 {
-                    await HandleValidWord(cancellationTokenSource.Token);
+                    await HandleValidWordAsync(cancellationTokenSource.Token);
                 }
             }
         }
 
-        private async Task HandleValidWord(CancellationToken cancellationToken)
+        private async Task HandleValidWordAsync(CancellationToken cancellationToken)
         {
             try
             {
