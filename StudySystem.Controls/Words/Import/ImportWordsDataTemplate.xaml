@@ -2,16 +2,19 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:StudySystem.Controls.Words.Import"
                     xmlns:converters="clr-namespace:StudySystem.Controls.Converters"
-                    xmlns:controls="clr-namespace:StudySystem.Controls.Words.Controls">
+                    xmlns:controls="clr-namespace:StudySystem.Controls.Words.Controls"
+                    xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface">
 
     <ResourceDictionary.MergedDictionaries>
+        <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TextBoxStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ComboBoxStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/SymbolStyles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
-    
+
+    <SolidColorBrush x:Key="CellBackgroundColor" Color="{StaticResource BaseColor2}"/>
     <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
 
     <DataTemplate x:Key="ImportWordsDataTemplate">
@@ -94,7 +97,7 @@
                                 <ColumnDefinition Width="130"/>
                                 <ColumnDefinition Width="130"/>
                                 <ColumnDefinition Width="130"/>
-                                <ColumnDefinition Width="30"/>
+                                <ColumnDefinition Width="34"/>
                             </Grid.ColumnDefinitions>
                             <TextBox Text="{Binding DanishWord.Expression, Mode=OneWay}" 
                                      Grid.Column="0"
@@ -113,10 +116,15 @@
                                       SelectedItem="{Binding SelectedType}"
                                       ItemsSource="{Binding TypesIntersect}"
                                       Style="{StaticResource DefaultComboBoxStyle}"
-                                      Margin="2, 2, 10, 2"/>
+                                      Margin="2"/>
+                            <Rectangle Grid.Column="4"
+                                       Height="30"
+                                       Width="30"
+                                       Margin="2"
+                                       Fill="{StaticResource CellBackgroundColor}"/>
                             <Path Grid.Column="4"
-                                  Height="30"
-                                  Width="30"
+                                  Height="25"
+                                  Width="25"
                                   Margin="0"
                                   Style="{StaticResource SuccessSymbol}"
                                   Visibility="{Binding IsReady, Converter={StaticResource VisibilityConverter}}"/>
