@@ -22,10 +22,8 @@ namespace StudySystem
 
         private IConfigurationRoot? configuration;
 
-        // TODO Save button doesn't work on click, only on 'Enter'
+        // TODO Fix focus issues with AddWordUserControl
         // TODO Refactor NewWord control to use data templates
-        // TODO Refactor NewWord control to not rely on ViewModel so weirdly
-        // TODO Adding word UI is sluggish. Is something happening on the UI thread?
         protected override void OnStartup(StartupEventArgs e)
         {
             //var builder = new ConfigurationBuilder()
