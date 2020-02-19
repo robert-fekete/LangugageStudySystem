@@ -97,7 +97,7 @@ namespace StudySystem.Controls.Words.Common
                 if (!cancellationToken.IsCancellationRequested)
                 {
                     Indicator = ResultIndicator.Error;
-                    await logger.LogWarningAsync("Error while loading word type", ex);
+                    await logger.LogWarningAsync("Error while loading phonetics", ex);
                 }
             }
         }
