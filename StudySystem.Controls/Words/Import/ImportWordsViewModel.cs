@@ -19,7 +19,7 @@ namespace StudySystem.Controls.Words.Import
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        private static readonly TimeSpan importTimeout = TimeSpan.FromMinutes(2);
+        private static readonly TimeSpan importTimeout = TimeSpan.FromMinutes(10);
         private readonly IWordsCollection wordsCollection;
         private readonly DictionaryEntryViewModelFactory factory;
         private readonly ILogger logger;
