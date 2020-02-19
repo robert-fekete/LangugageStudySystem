@@ -16,6 +16,7 @@
 
     <SolidColorBrush x:Key="CellBackgroundColor" Color="{StaticResource BaseColor2}"/>
     <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
+    <converters:ComboBoxEditableConverter x:Key="HasMultipleElementsConverter"/>
 
     <DataTemplate x:Key="ImportWordsDataTemplate">
 
@@ -116,7 +117,8 @@
                                       SelectedItem="{Binding SelectedType}"
                                       ItemsSource="{Binding TypesIntersect}"
                                       Style="{StaticResource DefaultComboBoxStyle}"
-                                      Margin="2"/>
+                                      Margin="2"
+                                      IsEnabled="{Binding TypeIntersect, Converter={StaticResource HasMultipleElementsConverter}}"/>
                             <Rectangle Grid.Column="4"
                                        Height="30"
                                        Width="30"

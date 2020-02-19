@@ -18,11 +18,7 @@
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Collapsed"/>
-            <converters:BoolToVisibilityConverter x:Key="InvertedVisibilityConverter" TrueVisibility="Hidden" FalseVisibility="Visible"/>
-            <converters:IntToBoolConverter x:Key="MultipleResult" Threshold="2" GreaterThan="True"/>
-            <converters:IntToVisibility x:Key="AnyResult" VisibleValue="1" GreaterThan="True"/>
-            <converters:IntToVisibility x:Key="NoResult" VisibleValue="0"/>
+            <converters:ComboBoxEditableConverter x:Key="HasMultipleElementsConverter"/>
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid KeyboardNavigation.TabNavigation="Cycle"
@@ -82,7 +78,8 @@
                   SelectedItem="{Binding DictionaryEntryViewModel.SelectedType}"
                   ItemsSource="{Binding DictionaryEntryViewModel.TypesIntersect}"
                   Style="{StaticResource DefaultComboBoxStyle}"
-                  KeyDown="NavigateNextOnKeyDown"/>
+                  KeyDown="NavigateNextOnKeyDown"
+                  IsEnabled="{Binding DictionaryEntryViewModel.TypesIntersect, Converter={StaticResource HasMultipleElementsConverter}}"/>
 
         <Label Content="Phonetics" 
                Style="{StaticResource DefaultLabelStyle}"
