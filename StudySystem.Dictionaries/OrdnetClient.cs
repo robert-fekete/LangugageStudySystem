@@ -50,7 +50,10 @@ namespace StudySystem.Dictionaries
                     if (!excludedTypes.Contains(type))
                     {
                         var wordType = WordType.FromOrdnet(type);
-                        result.Add(wordType.DisplayName);
+                        if (!result.Contains(wordType.DisplayName))
+                        {
+                            result.Add(wordType.DisplayName);
+                        }
                     }
                 }
             }
@@ -58,23 +61,26 @@ namespace StudySystem.Dictionaries
             return result;
         }
 
-        // TODO fix it for 'to' and 'hundred'
+        // TODO handle different forms of adjective [e. ggood, better, best]
         public async Task<string> LoadPhoneticsAsync(string keyWord, CancellationToken cancellationToken = default)
         {
             try
             {
                 var html = await DownloadHtmlDocumentAsync(keyWord, cancellationToken);
 
-                var mainWord = html.DocumentNode.SelectNodes(WORD_HEADER_SELECTOR).SingleOrDefault()?.InnerText;
-                if (IsWordMatching(keyWord, mainWord))
+                var mainWords = html.DocumentNode.SelectNodes(WORD_HEADER_SELECTOR).Select(n => n.InnerText).ToArray();
+                for (int i = 0; i < mainWords.Length; i++)
                 {
-                    return GetMainPhonetics(html);
+                    if (IsWordMatching(keyWord, mainWords[i]))
+                    {
+                        return GetMainPhonetics(i, html);
+                    }
                 }
 
                 var variants = html.DocumentNode.SelectNodes(VARIANT_WORD_SELECTOR).SingleOrDefault()?.InnerText;
                 if (variants?.Contains(keyWord) ?? false)
                 {
-                    return GetVariantPhonetics(html);
+                    return GetVariantPhonetics(keyWord, html);
                 }
             }
             catch (Exception ex)
@@ -85,28 +91,54 @@ namespace StudySystem.Dictionaries
             throw new InvalidOperationException($"Couldn't get phonetics for {keyWord}");
         }
 
-        private string GetMainPhonetics(HtmlDocument html)
+        private string GetMainPhonetics(int ordinal, HtmlDocument html)
         {
-            var phonetics = html.DocumentNode.SelectNodes(PHONETIC_SELECTOR).First();
+            var phonetics = html.DocumentNode.SelectNodes(PHONETIC_SELECTOR);
+            var index = 0;
+            var found = 0;
+            // Trying to look for the same position of pronounciation [hundred]
+            for (; index < phonetics.Count; index++)
+            {
+                var currentElement = phonetics.ElementAt(index);
+                if (currentElement.InnerText.StartsWith('['))
+                {
+                    if (found == ordinal)
+                    {
+                        var phoneticsNode = phonetics.ElementAt(index);
+                        var phoneticsResult = phoneticsNode.ChildNodes.ElementAt(1).InnerText;
 
-            return phonetics.ChildNodes.ElementAt(1).InnerText;
+                        return phoneticsResult;
+                    }
+                    else
+                    {
+                        found++;
+                    }
+                }
+            }
+
+            // There are more variants of the word than the amount of pronounciations.
+            // Choose the first one. [ide]
+            var node = phonetics.First();
+            return node.ChildNodes.ElementAt(1).InnerText;
         }
 
-        private string GetVariantPhonetics(HtmlDocument html)
+        private string GetVariantPhonetics(string keyWord, HtmlDocument html)
         {
             var phonetics = html.DocumentNode.SelectNodes(PHONETIC_SELECTOR);
             var index = 0;
             for (;index < phonetics.Count; index++)
             {
-                if (phonetics.ElementAt(index).InnerText == PLURAL_TOKEN)
+                // Trying to look for either the word [noget] or the token 'pluralis' [børn]
+                var currentElement = phonetics.ElementAt(index);
+                if (currentElement.InnerText == PLURAL_TOKEN || currentElement.InnerText.StartsWith(keyWord))
                 {
                     break;
                 }
             }
 
-            var pluralPhoneticsNode = phonetics.ElementAt(index + 1);
-            var pluralPhonetics = pluralPhoneticsNode.ChildNodes.ElementAt(1).InnerText;
-            return pluralPhonetics;
+            var variantPhoneticsNode = phonetics.ElementAt(index + 1);
+            var variantPhonetics = variantPhoneticsNode.ChildNodes.ElementAt(1).InnerText;
+            return variantPhonetics;
         }
 
         private async Task<HtmlDocument> DownloadHtmlDocumentAsync(string keyWord, CancellationToken cancellationToken)
