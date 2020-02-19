@@ -16,9 +16,9 @@ namespace StudySystem.Controls.Words.Controls
             ContentRoot.DataContext = this;
         }
 
-        public bool SuccessShown => ResultIndicator == ResultIndicator.Success && Text?.Length > 0;
-        public bool WarningShown => ResultIndicator == ResultIndicator.Warning && Text?.Length > 0;
-        public bool ErrorShown => ResultIndicator == ResultIndicator.Error && Text?.Length > 0;
+        public bool SuccessShown => ResultIndicator == ResultIndicator.Success && InputField?.Text?.Length > 0;
+        public bool WarningShown => ResultIndicator == ResultIndicator.Warning && InputField?.Text?.Length > 0;
+        public bool ErrorShown => ResultIndicator == ResultIndicator.Error && InputField?.Text?.Length > 0;
 
         public string Text
         {

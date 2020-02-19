@@ -29,7 +29,7 @@
                  Grid.Column="0"
                  Style="{StaticResource DefaultTextBoxStyle}"
                  KeyboardNavigation.TabIndex="{TemplateBinding KeyboardNavigation.TabIndex}"
-                 Text="{Binding Text, Delay=200, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Text, Delay=300, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         
         <Path Grid.Column="1"
               Style="{StaticResource SuccessSymbol}"
