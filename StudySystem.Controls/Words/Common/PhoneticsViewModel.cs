@@ -101,7 +101,7 @@ namespace StudySystem.Controls.Words.Common
                     Indicator = ResultIndicator.Error;
                     if (!isSilent)
                     {
-                        await logger.LogWarningAsync("Error while loading phonetics", ex);
+                        await logger.LogErrorAsync($"Error while loading phonetics: {word}", ex);
                     }
                 }
             }

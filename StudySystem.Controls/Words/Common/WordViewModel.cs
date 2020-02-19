@@ -118,7 +118,7 @@ namespace StudySystem.Controls.Words.Common
                     Indicator = ResultIndicator.Error;
                     if (!isSilent)
                     {
-                        await logger.LogWarningAsync("Error while loading word type", ex);
+                        await logger.LogWarningAsync($"Error while loading word type: {Expression}", ex);
                     }
                 }
             }
