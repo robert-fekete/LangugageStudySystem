@@ -2,15 +2,19 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using Common.UserInterface.Log;
 
 namespace StudySystem.Dictionaries
 {
     internal class RetryHandler : DelegatingHandler
     {
+        private readonly ILogger logger;
         private readonly int retry;
-        public RetryHandler(HttpMessageHandler innerHandler, int retry)
+
+        public RetryHandler(HttpMessageHandler innerHandler, ILogger logger, int retry = 10)
             : base(innerHandler)
         {
+            this.logger = logger;
             this.retry = retry;
         }
 
@@ -19,7 +23,6 @@ namespace StudySystem.Dictionaries
             Exception lastException = new HttpRequestException("Repeated unsuccesful responses.");
             for (int i = 0; i < retry; i++)
             {
-                // Possible wait between retries? 
                 try
                 {
                     var response = await base.SendAsync(request, cancellationToken);
@@ -34,12 +37,12 @@ namespace StudySystem.Dictionaries
                 }
                 catch (HttpRequestException ex)
                 {
-                    Console.WriteLine($"{ex.GetType().Name}: {ex.Message}");
+                    await logger.LogDebugAsync($"Retrying message {i + 1}. time. Error: {ex.GetType().Name}: {ex.Message}");
                     lastException = ex;
                 }
                 catch (TaskCanceledException ex)
                 {
-                    Console.WriteLine($"{ex.GetType().Name}: {ex.Message}");
+                    await logger.LogDebugAsync($"Retrying message {i + 1}. time. Error: {ex.GetType().Name}: {ex.Message}");
                     lastException = ex;
                 }
             }

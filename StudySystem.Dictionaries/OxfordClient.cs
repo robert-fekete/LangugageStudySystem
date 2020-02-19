@@ -8,16 +8,16 @@ using StudySystem.Controls.Words;
 
 namespace StudySystem.Dictionaries
 {
-    public class OxfordClient : IEnglishTypeProvider
+    internal class OxfordClient : IEnglishTypeProvider
     {
         private static readonly string URL_TEMPLATE = "https://en.oxforddictionaries.com/definition/{0}";
-        private readonly CachingHttpClient httpClient;
+        private readonly IHttpClient httpClient;
 
         private static readonly string[] excludedTypes = new[] { "abbreviation", "phrase", "predeterminer" };
 
-        public OxfordClient()
+        public OxfordClient(IHttpClient httpClient)
         {
-            httpClient = new CachingHttpClient();
+            this.httpClient = httpClient;
         }
 
         public async Task<IReadOnlyCollection<string>> LoadWordTypesAsync(string keyWord, CancellationToken cancellationToken = default)

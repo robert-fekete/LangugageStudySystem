@@ -1,39 +1,34 @@
-﻿using System.Collections.Generic;
-using System.Net.Http;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Web;
 
 namespace StudySystem.Dictionaries
 {
-    internal class CachingHttpClient
+    internal class CachingHttpClient : IDisposable, IHttpClient
     {
-        private readonly int retry;
         private readonly IDictionary<string, string> cache = new Dictionary<string, string>();
+        private readonly IHttpClient httpClient;
 
-        public CachingHttpClient(int retry = 10)
+        public CachingHttpClient(IHttpClient httpClient)
         {
-            this.retry = retry;
+            this.httpClient = httpClient;
         }
 
-        internal async Task<string> GetPageAsync(string url, CancellationToken token)
+        public async Task<string> GetPageAsync(string url, CancellationToken token)
         {
             if (cache.ContainsKey(url))
             {
                 return cache[url];
             }
+            cache[url] = await httpClient.GetPageAsync(url, token);
 
-            using (var client = new HttpClient(new RetryHandler(new HttpClientHandler(), retry)))
-            {
-                var response = await client.GetAsync(url, token);
+            return cache[url];
+        }
 
-                var content = await response.Content.ReadAsStringAsync();
-
-                var decodedContent = HttpUtility.HtmlDecode(content);
-                cache[url] = decodedContent;
-
-                return cache[url];
-            }
+        public void Dispose()
+        {
+            cache.Clear();
         }
     }
 }

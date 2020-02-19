@@ -3,14 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows.Input;
 using HtmlAgilityPack;
 using StudySystem.Controls.Words;
-using StudySystem.Primitives;
 
 namespace StudySystem.Dictionaries
 {
-    public class OrdnetClient : IDanishTypeProvider, IPhoneticsProvider
+    internal class OrdnetClient : IDanishTypeProvider, IPhoneticsProvider
     {
         private static readonly string URL_TEMPLATE = "https://ordnet.dk/ddo/ordbog?query={0}";
         private static readonly string WORD_TYPE_SELECTOR = "//dl[@id='search-panel']/dd[@class='portletResult']/div[@class='opslagsordBox']/div/div[@class='searchResultBox']/div";
@@ -19,13 +17,13 @@ namespace StudySystem.Dictionaries
         private string VARIANT_WORD_SELECTOR = "//div[@id='id-boj']/span[@class='tekstmedium allow-glossing']";
         public string PLURAL_TOKEN = "pluralis";
 
-        private readonly CachingHttpClient httpClient;
+        private readonly IHttpClient httpClient;
 
         private static readonly string[] excludedTypes = new[] { "symbol", "suffiks", "fork." };
 
-        public OrdnetClient()
+        public OrdnetClient(IHttpClient httpClient)
         {
-            httpClient = new CachingHttpClient();
+            this.httpClient = httpClient;
         }
 
         // TODO this returns 4 results for "børn"

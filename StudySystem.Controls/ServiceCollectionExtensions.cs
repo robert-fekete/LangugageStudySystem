@@ -9,7 +9,7 @@ namespace StudySystem.Controls
 {
     public static class ServiceCollectionExtensions
     {
-        public static void RegisterServices(this IServiceCollection services)
+        public static void RegisterControls(this IServiceCollection services)
         {
             services.AddSingleton(sp =>
             {

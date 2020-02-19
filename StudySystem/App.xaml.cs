@@ -52,12 +52,8 @@ namespace StudySystem
 
             services.AddSingleton<IWordParser, AnkiWordParser>();
 
-            services.AddSingleton<OrdnetClient>();
-            services.AddSingleton<IDanishTypeProvider>(sp => sp.GetRequiredService<OrdnetClient>());
-            services.AddSingleton<IPhoneticsProvider>(sp => sp.GetRequiredService<OrdnetClient>());
-            services.AddSingleton<IEnglishTypeProvider, OxfordClient>();
-
-            services.RegisterServices();
+            services.RegisterDictionary();
+            services.RegisterControls();
         }
     }
 }
