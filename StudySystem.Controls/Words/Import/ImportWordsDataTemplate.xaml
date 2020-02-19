@@ -1,9 +1,9 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="clr-namespace:StudySystem.Controls.Words.Import"
-                    xmlns:converters="clr-namespace:StudySystem.Controls.Converters"
-                    xmlns:controls="clr-namespace:StudySystem.Controls.Words.Controls"
-                    xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface">
+                    xmlns:commonConverters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface"
+                    xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
+                    xmlns:localConverters="clr-namespace:StudySystem.Controls.Converters">
 
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
@@ -15,8 +15,8 @@
     </ResourceDictionary.MergedDictionaries>
 
     <SolidColorBrush x:Key="CellBackgroundColor" Color="{StaticResource BaseColor2}"/>
-    <converters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
-    <converters:ComboBoxEditableConverter x:Key="HasMultipleElementsConverter"/>
+    <commonConverters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
+    <localConverters:ComboBoxEditableConverter x:Key="HasMultipleElementsConverter"/>
 
     <DataTemplate x:Key="ImportWordsDataTemplate">
 
