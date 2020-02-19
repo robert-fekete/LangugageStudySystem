@@ -1,6 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using Common.UserInterface.Log;
 using StudySystem.Primitives;
 
@@ -9,7 +12,10 @@ namespace StudySystem.Controls.Words.Common
     internal class DictionaryEntryViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
-        
+
+        private CancellationTokenSource danishCancellationTokenSource = new CancellationTokenSource();
+        private CancellationTokenSource englishCancellationTokenSource = new CancellationTokenSource();
+
         private string selectedType = string.Empty;
         private IReadOnlyCollection<string> typesIntersect = new string[0];
 
@@ -22,15 +28,17 @@ namespace StudySystem.Controls.Words.Common
             EnglishWord = new WordViewModel(englishProvider, logger);
             DanishPhonetics = new PhoneticsViewModel(phoneticsProvider, logger);
 
+            DanishWord.PropertyChanged += DanishExpressionChanged;
+            EnglishWord.PropertyChanged += EnglishExpressionChanged;
             DanishWord.PropertyChanged += RefreshTypeIntersect;
-            DanishWord.PropertyChanged += LoadDanishPhonetics;
             EnglishWord.PropertyChanged += RefreshTypeIntersect;
 
-            DanishWord.PropertyChanged += UpdateIsReady;
-            EnglishWord.PropertyChanged += UpdateIsReady;
-            DanishPhonetics.PropertyChanged += UpdateIsReady;
+            //DanishWord.PropertyChanged += UpdateIsReady;
+            //EnglishWord.PropertyChanged += UpdateIsReady;
+            //DanishPhonetics.PropertyChanged += UpdateIsReady;
         }
 
+        public bool IsInteractive { get; set; } = false;
         public WordViewModel DanishWord { get; }
         public WordViewModel EnglishWord { get; }
         public PhoneticsViewModel DanishPhonetics { get; }
@@ -64,6 +72,14 @@ namespace StudySystem.Controls.Words.Common
             }
         }
 
+        public async Task LoadInfoAsync(CancellationToken cancellationToken)
+        {
+            await DanishWord.LoadTypeAsync(!IsInteractive, cancellationToken);
+            await DanishPhonetics.LoadPhoneticsAsync(DanishWord.Expression, !IsInteractive, cancellationToken);
+            await EnglishWord.LoadTypeAsync(!IsInteractive, cancellationToken);
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsReady)));
+        }
+
         public Word CreateWord()
         {
             return new Word(DanishWord.Expression, EnglishWord.Expression, DanishPhonetics.Phonetics, selectedType);
@@ -92,20 +108,46 @@ namespace StudySystem.Controls.Words.Common
             }
         }
 
-        private async void LoadDanishPhonetics(object sender, PropertyChangedEventArgs e)
+        private async void DanishExpressionChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(WordViewModel.Expression))
+            if (e.PropertyName == nameof(WordViewModel.Expression) && IsInteractive)
             {
-                await DanishPhonetics.LoadPhoneticsAsync(DanishWord.Expression);
+                danishCancellationTokenSource.Cancel();
+                danishCancellationTokenSource.Dispose();
+                danishCancellationTokenSource = new CancellationTokenSource();
+                await Task.Run(async () => await LoadDanishInfo(danishCancellationTokenSource.Token));
             }
         }
 
-        private void UpdateIsReady(object sender, PropertyChangedEventArgs e)
+        private async Task LoadDanishInfo(CancellationToken cancellationToken)
         {
-            if (e.PropertyName == nameof(WordViewModel.IsValid))
+            await DanishWord.LoadTypeAsync(!IsInteractive, cancellationToken);
+            await DanishPhonetics.LoadPhoneticsAsync(DanishWord.Expression, !IsInteractive, cancellationToken);
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsReady)));
+        }
+
+        private async void EnglishExpressionChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(WordViewModel.Expression) && IsInteractive)
             {
-                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsReady)));
+                englishCancellationTokenSource.Cancel();
+                englishCancellationTokenSource.Dispose();
+                englishCancellationTokenSource = new CancellationTokenSource();
+                await Task.Run(async () => await LoadEnglishInfo(englishCancellationTokenSource.Token));
             }
         }
+
+        private async Task LoadEnglishInfo(CancellationToken cancellationToken)
+        {
+            await EnglishWord.LoadTypeAsync(!IsInteractive, cancellationToken);
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsReady)));
+        }
+
+        //private void UpdateIsReady(object sender, PropertyChangedEventArgs e)
+        //{
+        //    if (e.PropertyName == nameof(WordViewModel.IsValid))
+        //    {
+        //    }
+        //}
     }
 }

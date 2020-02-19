@@ -121,14 +121,17 @@ namespace StudySystem.Controls.Words.Import
 
             ImportedWords.Clear();
             var words = SelectedParser!.ParseLines(lines);
+            var tasks = new List<Task>();
             foreach (var word in words)
             {
                 var dictionaryEntry = factory.Create();
                 ImportedWords.Add(dictionaryEntry);
                 dictionaryEntry.DanishWord.Expression = word.Danish;
                 dictionaryEntry.EnglishWord.Expression = word.English;
+                tasks.Add(Task.Run(async () => await dictionaryEntry.LoadInfoAsync(cancellationToken)));
             }
 
+            await Task.WhenAll(tasks);
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ImportWordsCommand)));
         }
 

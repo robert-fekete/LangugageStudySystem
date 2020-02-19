@@ -15,7 +15,6 @@ namespace StudySystem.Controls.Words.Common
         private static readonly string phraseText = "Phrase";
         private readonly ILogger logger;
         private readonly ITypeProvider typeProvider;
-        private CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
 
         private string expression = string.Empty;
         private IReadOnlyCollection<string> types = new string[0];
@@ -26,7 +25,6 @@ namespace StudySystem.Controls.Words.Common
         {
             this.typeProvider = typeProvider;
             this.logger = logger;
-            PropertyChanged += ExpressionPropertyChanged;
         }
 
         public string Expression
@@ -80,34 +78,34 @@ namespace StudySystem.Controls.Words.Common
             typeLoading = Task.FromResult<IReadOnlyCollection<string>>(new string[0]);
         }
 
-        private async void ExpressionPropertyChanged(object sender, PropertyChangedEventArgs e)
+        public async Task LoadTypeAsync(bool isSilent, CancellationToken cancellationToken)
         {
-            if (e.PropertyName == nameof(Expression))
+            if (Expression == string.Empty)
             {
-                StopPreviousRequest();
-                if (Expression == string.Empty)
-                {
-                    HandleEmptyWord();
-                }
-                else if (Expression.Contains(' '))
-                {
-                    HandlePhrase();
-                }
-                else
-                {
-                    await HandleValidWordAsync(cancellationTokenSource.Token);
-                }
+                HandleEmptyWord();
+            }
+            else if (Expression.Contains(' '))
+            {
+                HandlePhrase();
+            }
+            else
+            {
+                await HandleValidWordAsync(isSilent, cancellationToken);
             }
         }
 
-        private async Task HandleValidWordAsync(CancellationToken cancellationToken)
+        private async Task HandleValidWordAsync(bool isSilent, CancellationToken cancellationToken)
         {
             try
             {
-                typeLoading = Task.Run(async () => await typeProvider.LoadWordTypesAsync(Expression, cancellationToken));
+                typeLoading = typeProvider.LoadWordTypesAsync(Expression, cancellationToken);
                 Types = await typeLoading;
                 Indicator = ResultIndicator.Success;
-                await logger.LogDebugAsync($"{Types.Count} types are loaded");
+                if (!isSilent)
+                {
+                    // Has to be silent when importing, because multiple threads are trying to write the file
+                    await logger.LogDebugAsync($"{Types.Count} types are loaded");
+                }
             }
             catch (OperationCanceledException)
             {
@@ -118,7 +116,10 @@ namespace StudySystem.Controls.Words.Common
                 if (!cancellationToken.IsCancellationRequested)
                 {
                     Indicator = ResultIndicator.Error;
-                    await logger.LogWarningAsync("Error while loading word type", ex);
+                    if (!isSilent)
+                    {
+                        await logger.LogWarningAsync("Error while loading word type", ex);
+                    }
                 }
             }
         }
@@ -133,13 +134,6 @@ namespace StudySystem.Controls.Words.Common
         {
             Indicator = ResultIndicator.Success;
             Types = new[] { phraseText };
-        }
-
-        private void StopPreviousRequest()
-        {
-            cancellationTokenSource.Cancel();
-            cancellationTokenSource.Dispose();
-            cancellationTokenSource = new CancellationTokenSource();
         }
     }
 }

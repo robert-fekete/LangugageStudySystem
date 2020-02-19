@@ -21,6 +21,7 @@ namespace StudySystem.Controls.Words.Add
         {
             this.wordCollection = wordCollection;
             DictionaryEntryViewModel = dictionaryEntryViewModel;
+            DictionaryEntryViewModel.IsInteractive = true;
             this.logger = logger;
 
             SaveCommand = new CustomCommand(SaveWordsAsync, CanSaveWords, logger);

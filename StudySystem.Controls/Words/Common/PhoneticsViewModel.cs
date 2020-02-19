@@ -13,7 +13,6 @@ namespace StudySystem.Controls.Words.Common
 
         private readonly ILogger logger;
         private readonly IPhoneticsProvider phoneticsProvider;
-        private CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
 
         private string phonetics = string.Empty;
         private ResultIndicator resultIndicator = ResultIndicator.None;
@@ -59,16 +58,15 @@ namespace StudySystem.Controls.Words.Common
             typeLoading = Task.FromResult(string.Empty);
         }
 
-        public async Task LoadPhoneticsAsync(string word)
+        public async Task LoadPhoneticsAsync(string word, bool isSilent, CancellationToken cancellationToken)
         {
-            StopPreviousRequest();
             if (word == string.Empty)
             {
                 HandleEmptyWord();
             }
             else
             {
-                await HandleValidWordAsync(word, cancellationTokenSource.Token);
+                await HandleValidWordAsync(word, isSilent, cancellationToken);
             }
         }
 
@@ -78,7 +76,7 @@ namespace StudySystem.Controls.Words.Common
             Phonetics = string.Empty;
         }
 
-        private async Task HandleValidWordAsync(string word, CancellationToken cancellationToken)
+        private async Task HandleValidWordAsync(string word, bool isSilent, CancellationToken cancellationToken)
         {
             try
             {
@@ -86,7 +84,11 @@ namespace StudySystem.Controls.Words.Common
                 typeLoading = Task.Run(async () => await phoneticsProvider.LoadPhoneticsAsync(word, cancellationToken));
                 Phonetics = await typeLoading;
                 Indicator = ResultIndicator.Success;
-                await logger.LogDebugAsync($"Phonetics '{Phonetics}' for '{word}' is loaded");
+                if (!isSilent)
+                {
+                    // Has to be silent when importing, because multiple threads are trying to write the file
+                    await logger.LogDebugAsync($"Phonetics '{Phonetics}' for '{word}' is loaded");
+                }
             }
             catch (OperationCanceledException)
             {
@@ -97,16 +99,12 @@ namespace StudySystem.Controls.Words.Common
                 if (!cancellationToken.IsCancellationRequested)
                 {
                     Indicator = ResultIndicator.Error;
-                    await logger.LogWarningAsync("Error while loading phonetics", ex);
+                    if (!isSilent)
+                    {
+                        await logger.LogWarningAsync("Error while loading phonetics", ex);
+                    }
                 }
             }
-        }
-
-        private void StopPreviousRequest()
-        {
-            cancellationTokenSource.Cancel();
-            cancellationTokenSource.Dispose();
-            cancellationTokenSource = new CancellationTokenSource();
         }
     }
 }
