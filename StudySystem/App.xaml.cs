@@ -23,9 +23,9 @@ namespace StudySystem
         private IConfigurationRoot? configuration;
 
         // TODO Fix focus issues with AddWordUserControl
-        // TODO Fix memory leak with large imports
         // TODO Refactor the import stuff into an Importer.cs from the ImportViewModel
         // TODO Refactor NewWord control to use data templates
+        // TODO Fix memory leak with large imports
         protected override void OnStartup(StartupEventArgs e)
         {
             //var builder = new ConfigurationBuilder()

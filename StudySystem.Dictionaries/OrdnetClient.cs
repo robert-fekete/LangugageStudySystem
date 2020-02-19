@@ -26,7 +26,6 @@ namespace StudySystem.Dictionaries
             this.httpClient = httpClient;
         }
 
-        // TODO this returns 4 results for "børn"
         public async Task<IReadOnlyCollection<string>> LoadWordTypesAsync(string keyWord, CancellationToken cancellationToken = default)
         {
             var html = await DownloadHtmlDocumentAsync(keyWord, cancellationToken);
@@ -61,7 +60,7 @@ namespace StudySystem.Dictionaries
             return result;
         }
 
-        // TODO handle different forms of adjective [e. ggood, better, best]
+        // TODO handle different forms of adjective [e. good, better, best]
         public async Task<string> LoadPhoneticsAsync(string keyWord, CancellationToken cancellationToken = default)
         {
             try
