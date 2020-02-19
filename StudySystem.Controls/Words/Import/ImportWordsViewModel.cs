@@ -15,6 +15,8 @@ using StudySystem.Controls.Words.Common;
 
 namespace StudySystem.Controls.Words.Import
 {
+    // TODO Allow import if something failed but only import what's ok
+    // TODO Filter out the worlds that are already in the system when importing
     internal class ImportWordsViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
