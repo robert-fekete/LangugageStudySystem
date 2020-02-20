@@ -8,6 +8,7 @@ using StudySystem.Controls.Words.Common;
 
 namespace StudySystem.Controls.Words.Add
 {
+    // TODO Don't allow adding duplicate
     // TODO Save button is weirdly not activated, until "up arrow" or some non-input
     internal class AddWordViewModel
     {

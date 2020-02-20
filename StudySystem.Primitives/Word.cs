@@ -2,6 +2,7 @@
 {
     public sealed class Word
     {
+        // TODO null for non-existing phonetics instead of empty string?
         public Word(string danish, string english, string phonetics, string type)
         {
             Danish = danish;

@@ -26,6 +26,8 @@ namespace StudySystem
         // TODO Refactor the import stuff into an Importer.cs from the ImportViewModel
         // TODO Refactor NewWord control to use data templates
         // TODO Fix memory leak with large imports
+        // TODO Exercises: practice plural form
+        // TODO Exercises: practice i and på
         protected override void OnStartup(StartupEventArgs e)
         {
             //var builder = new ConfigurationBuilder()
