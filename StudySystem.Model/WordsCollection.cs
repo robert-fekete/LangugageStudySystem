@@ -26,6 +26,9 @@ namespace StudySystem.Model
         public ObservableCollection<Word> Words { get; } = new ObservableCollection<Word>()
         {
             new Word ("jeg", "I", "JAJ", "noun"),
+            new Word ("tale", "talk", "TALE", "verb"),
+            new Word ("hvid", "white", "HVID", "color"),
+            new Word ("du", "you", "DU", "noun"),
         };
     }
 }

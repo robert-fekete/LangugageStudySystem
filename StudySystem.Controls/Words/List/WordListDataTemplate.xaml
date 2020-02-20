@@ -5,16 +5,26 @@
 
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
+
+        <ResourceDictionary Source="..\Common\ReadOnlyTableDataTemplate.xaml"/>
     </ResourceDictionary.MergedDictionaries>
     
     <DataTemplate x:Key="WordListDataTemplate">
-        <ListView ItemsSource="{Binding Words}">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Danish" Width="50" DisplayMemberBinding="{Binding Danish}" />
-                    <GridViewColumn Header="English" Width="50" DisplayMemberBinding="{Binding English}" />
-                </GridView>
-            </ListView.View>
-        </ListView>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Label Content="Words:"
+                   Grid.Row="0"
+                   Style="{StaticResource DefaultLabelStyle}"/>
+            <ListView ItemsSource="{Binding Words}"
+                      Grid.Row="1"
+                      ItemTemplate="{StaticResource ReadOnlyRowTemplate}"
+                      Style="{StaticResource DefaultTableStyle}"
+                      ItemContainerStyle="{StaticResource DefaultReadOnlyRowStyle}">
+            </ListView>
+        </Grid>
     </DataTemplate>
 </ResourceDictionary>
