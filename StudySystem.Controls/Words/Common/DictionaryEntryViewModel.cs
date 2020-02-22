@@ -9,6 +9,7 @@ using StudySystem.Primitives;
 
 namespace StudySystem.Controls.Words.Common
 {
+    // TODO: BUG!! Combobox doesn't pick first item sometimes. Repro: Type "mand" and "little". Removing 'd' from mand(=man) and adding it again will trigger the bug
     internal class DictionaryEntryViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
