@@ -18,6 +18,11 @@
     <SolidColorBrush x:Key="CellBackgroundColor" Color="{StaticResource BaseColor2}"/>
     <commonConverters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
     <localConverters:ComboBoxEditableConverter x:Key="HasMultipleElementsConverter"/>
+    <commonConverters:IntegerVisibilityConverter x:Key="HideEmptyCollectionConverter"
+                                                 TrueVisibility="Visible"
+                                                 FalseVisibility="Collapsed"
+                                                 Threshold="0"
+                                                 IsLarger="True"/>
 
     <DataTemplate x:Key="ImportWordsDataTemplate">
 
@@ -69,16 +74,18 @@
                     Command="{Binding ImportWordsCommand}"/>
 
 
-            <Label Content="Preview words" 
+            <Label Content="Preview words:" 
                    Style="{StaticResource DefaultLabelStyle}"
                    Grid.Row="3" 
-                   Grid.Column="0"/>
+                   Grid.Column="0"
+                   Visibility="{Binding ImportedWords.Count, Converter={StaticResource HideEmptyCollectionConverter}}"/>
             <ListView ItemsSource="{Binding ImportedWords}"
                       Grid.Row="4"
                       Grid.Column="0"
                       Grid.ColumnSpan="3"
                       Style="{StaticResource DefaultTableStyle}"
-                      ItemContainerStyle="{StaticResource DefaultTableRowStyle}">
+                      ItemContainerStyle="{StaticResource DefaultTableRowStyle}"
+                      Visibility="{Binding ImportedWords.Count, Converter={StaticResource HideEmptyCollectionConverter}}">
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <Grid>
