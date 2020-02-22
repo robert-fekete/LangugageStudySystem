@@ -12,6 +12,7 @@
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ComboBoxStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/SymbolStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TableStyles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
     <SolidColorBrush x:Key="CellBackgroundColor" Color="{StaticResource BaseColor2}"/>
@@ -75,21 +76,9 @@
             <ListView ItemsSource="{Binding ImportedWords}"
                       Grid.Row="4"
                       Grid.Column="0"
-                      Grid.ColumnSpan="3">
-                <ListView.Style>
-                    <Style TargetType="{x:Type ListView}">
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="BorderThickness" Value="0"/>
-                        <Setter Property="Margin" Value="10"/>
-                    </Style>
-                </ListView.Style>
-                <ListView.ItemContainerStyle>
-                    <Style TargetType="{x:Type ListViewItem}">
-                        <Setter Property="Margin" Value="0"/>
-                        <Setter Property="Padding" Value="0"/>
-                        <Setter Property="BorderThickness" Value="0"/>
-                    </Style>
-                </ListView.ItemContainerStyle>
+                      Grid.ColumnSpan="3"
+                      Style="{StaticResource DefaultTableStyle}"
+                      ItemContainerStyle="{StaticResource DefaultTableRowStyle}">
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <Grid>
@@ -125,8 +114,8 @@
                                        Margin="2"
                                        Fill="{StaticResource CellBackgroundColor}"/>
                             <Path Grid.Column="4"
-                                  Height="25"
-                                  Width="25"
+                                  Height="20"
+                                  Width="20"
                                   Margin="0"
                                   Style="{StaticResource SuccessSymbol}"
                                   Visibility="{Binding IsReady, Converter={StaticResource VisibilityConverter}}"/>
