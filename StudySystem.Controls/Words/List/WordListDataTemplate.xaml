@@ -6,6 +6,7 @@
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TableStyles.xaml"/>
 
         <ResourceDictionary Source="..\Common\ReadOnlyTableDataTemplate.xaml"/>
     </ResourceDictionary.MergedDictionaries>
@@ -23,7 +24,7 @@
                       Grid.Row="1"
                       ItemTemplate="{StaticResource ReadOnlyRowTemplate}"
                       Style="{StaticResource DefaultTableStyle}"
-                      ItemContainerStyle="{StaticResource DefaultReadOnlyRowStyle}">
+                      ItemContainerStyle="{StaticResource DefaultTableRowStyle}">
             </ListView>
         </Grid>
     </DataTemplate>

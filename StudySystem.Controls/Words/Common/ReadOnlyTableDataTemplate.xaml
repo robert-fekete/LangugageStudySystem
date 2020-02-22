@@ -47,16 +47,17 @@
                      Foreground="{TemplateBinding ListView.Foreground}"
                      Margin="2"
                      IsReadOnly="True"/>
-            <Rectangle Grid.Column="4"
-                       Height="30"
-                       Width="30"
-                       Margin="2"
-                       Fill="{StaticResource CellBackgroundBrush}"/>
-            <Path Grid.Column="4"
-                  Height="25"
-                  Width="25"
-                  Margin="0"
-                  Style="{StaticResource SuccessSymbol}"/>
-        </Grid>
+
+            <Button Grid.Column="4"
+                    Height="30"
+                    Width="30"
+                    Style="{StaticResource DefaultButtonStyle}"
+                    Margin="2">
+                <Path x:Name="Icon"
+                      Margin="6"
+                      Style="{StaticResource EditSymbol}"
+                      Stroke="{Binding Foreground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}}"/>
+            </Button>
+            </Grid>
     </DataTemplate>
 </ResourceDictionary>
