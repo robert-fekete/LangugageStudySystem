@@ -44,7 +44,7 @@ namespace StudySystem.Controls.Words.Import
         }
 
         public ICommand OpenFileCommand { get; }
-        public ICommand ImportWordsCommand { get; }
+        public CustomCommand ImportWordsCommand { get; }
         public IEnumerable<IWordParser> Parsers { get; }
         public ObservableCollection<DictionaryEntryViewModel> ImportedWords { get; } = new ObservableCollection<DictionaryEntryViewModel>();
 
@@ -115,6 +115,7 @@ namespace StudySystem.Controls.Words.Import
 
             importTask = LoadWordsAsync(cancellationTokenSource.Token);
             await importTask;
+            ImportWordsCommand.TriggerCanExecuteChanged();
         }
 
         private async Task LoadWordsAsync(CancellationToken cancellationToken)
@@ -134,7 +135,6 @@ namespace StudySystem.Controls.Words.Import
             }
 
             await Task.WhenAll(tasks);
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(ImportWordsCommand)));
         }
 
         private bool CanImportWords(object obj)
