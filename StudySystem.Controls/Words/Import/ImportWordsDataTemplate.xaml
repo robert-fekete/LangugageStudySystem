@@ -1,23 +1,18 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:local="clr-namespace:StudySystem.Controls.Words.Import"
-                    xmlns:commonConverters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface"
                     xmlns:themes="clr-namespace:Common.UserInterface.Themes;assembly=Common.UserInterface"
-                    xmlns:localConverters="clr-namespace:StudySystem.Controls.Converters">
+                    xmlns:commonConverters="clr-namespace:Common.UserInterface.Converters;assembly=Common.UserInterface">
 
     <ResourceDictionary.MergedDictionaries>
         <themes:ThemeResourceDictionary/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TextBoxStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
-        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ComboBoxStyles.xaml"/>
-        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/SymbolStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TableStyles.xaml"/>
-    </ResourceDictionary.MergedDictionaries>
 
-    <SolidColorBrush x:Key="CellBackgroundColor" Color="{StaticResource BaseColor2}"/>
-    <commonConverters:BoolToVisibilityConverter x:Key="VisibilityConverter" TrueVisibility="Visible" FalseVisibility="Hidden"/>
-    <localConverters:ComboBoxEditableConverter x:Key="HasMultipleElementsConverter"/>
+        <ResourceDictionary Source="..\Common\TableRowDataTemplate.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    
     <commonConverters:IntegerVisibilityConverter x:Key="HideEmptyCollectionConverter"
                                                  TrueVisibility="Visible"
                                                  FalseVisibility="Collapsed"
@@ -73,7 +68,6 @@
                     Style="{StaticResource DefaultButtonStyle}"
                     Command="{Binding ImportWordsCommand}"/>
 
-
             <Label Content="Preview words:" 
                    Style="{StaticResource DefaultLabelStyle}"
                    Grid.Row="3" 
@@ -84,52 +78,9 @@
                       Grid.Column="0"
                       Grid.ColumnSpan="3"
                       Style="{StaticResource DefaultTableStyle}"
+                      ItemTemplate="{StaticResource RowTemplate}"
                       ItemContainerStyle="{StaticResource DefaultTableRowStyle}"
-                      Visibility="{Binding ImportedWords.Count, Converter={StaticResource HideEmptyCollectionConverter}}">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="130"/>
-                                <ColumnDefinition Width="130"/>
-                                <ColumnDefinition Width="130"/>
-                                <ColumnDefinition Width="130"/>
-                                <ColumnDefinition Width="34"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBox Text="{Binding DanishWord.Expression, Mode=OneWay}" 
-                                     Grid.Column="0"
-                                     Margin="2"
-                                     Style="{StaticResource DefaultTextBoxStyle}"/>
-                            <TextBox Text="{Binding EnglishWord.Expression, Mode=OneWay}" 
-                                     Grid.Column="1"
-                                     Margin="2"
-                                     Style="{StaticResource DefaultTextBoxStyle}"/>
-                            <TextBox Text="{Binding DanishPhonetics.Phonetics, Mode=OneWay}" 
-                                     Grid.Column="2"
-                                     IsReadOnly="True"
-                                     Margin="2"
-                                     Style="{StaticResource DefaultTextBoxStyle}"/>
-                            <ComboBox Grid.Column="3"
-                                      SelectedItem="{Binding SelectedType}"
-                                      ItemsSource="{Binding TypesIntersect}"
-                                      Style="{StaticResource DefaultComboBoxStyle}"
-                                      Margin="2"
-                                      IsEnabled="{Binding TypeIntersect, Converter={StaticResource HasMultipleElementsConverter}}"/>
-                            <Rectangle Grid.Column="4"
-                                       Height="30"
-                                       Width="30"
-                                       Margin="2"
-                                       Fill="{StaticResource CellBackgroundColor}"/>
-                            <Path Grid.Column="4"
-                                  Height="20"
-                                  Width="20"
-                                  Margin="0"
-                                  Style="{StaticResource SuccessSymbol}"
-                                  Visibility="{Binding IsReady, Converter={StaticResource VisibilityConverter}}"/>
-                        </Grid>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>                      
+                      Visibility="{Binding ImportedWords.Count, Converter={StaticResource HideEmptyCollectionConverter}}"/>
         </Grid>
     </DataTemplate>
     
