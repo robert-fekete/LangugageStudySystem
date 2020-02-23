@@ -1,6 +1,7 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using StudySystem.Controls.Model;
-using StudySystem.Primitives;
 
 namespace StudySystem.Controls.Words.List
 {
@@ -13,6 +14,7 @@ namespace StudySystem.Controls.Words.List
             this.wordsCollection = wordsCollection;
         }
 
-        public ObservableCollection<Word> Words => wordsCollection.Words;
+        public IEnumerable<WordListItemViewModel> Words => wordsCollection.Words.Select(w => new WordListItemViewModel(w, SelectEditMenu));
+        public Action? SelectEditMenu { get; set; }
     }
 }
