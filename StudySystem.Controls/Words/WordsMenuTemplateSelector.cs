@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using StudySystem.Controls.Words.Add;
+using StudySystem.Controls.Words.Edit;
 using StudySystem.Controls.Words.Import;
 using StudySystem.Controls.Words.List;
 
@@ -11,7 +12,7 @@ namespace StudySystem.Controls.Words
         public DataTemplate? AddWordTemplate { get; set; }
         public DataTemplate? ImportTemplate { get; set; }
         public DataTemplate? WordListTemplate { get; set; }
-        //public DataTemplate AudioPractiseTemplate { get; set; }
+        public DataTemplate? EditWordTemplate { get; set; }
 
         public override DataTemplate? SelectTemplate(object item, DependencyObject container)
         {
@@ -26,6 +27,10 @@ namespace StudySystem.Controls.Words
             else if (item is WordListViewModel)
             {
                 return WordListTemplate;
+            }
+            else if (item is EditWordViewModel)
+            {
+                return EditWordTemplate;
             }
 
             return null;
