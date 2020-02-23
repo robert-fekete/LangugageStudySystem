@@ -8,7 +8,7 @@
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
         <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TableStyles.xaml"/>
 
-        <ResourceDictionary Source="..\Common\ReadOnlyTableRowDataTemplate.xaml"/>
+        <ResourceDictionary Source=".\ReadOnlyTableRowDataTemplate.xaml"/>
     </ResourceDictionary.MergedDictionaries>
     
     <DataTemplate x:Key="WordListDataTemplate">
