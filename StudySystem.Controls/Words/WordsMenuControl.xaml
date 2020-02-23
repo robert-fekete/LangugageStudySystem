@@ -29,6 +29,7 @@
     </UserControl.Resources>
     <Grid>
         <ListView ItemsSource="{Binding MenuItems}"
+                  SelectedItem="{Binding SelectedMenu}"
                   Style="{StaticResource DefaultSubMenuStyle}"
                   HorizontalAlignment="Stretch"
                   menus:MenuDependencyProperties.ContentTemplateSelector="{StaticResource MenuTemplateSelector}"/>
