@@ -1,0 +1,72 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/LabelStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/TextBoxStyles.xaml"/>
+        <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/ControlStyles/ButtonStyles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="EditWordDataTemplate">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="400"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Content="Danish" 
+                   Style="{StaticResource DefaultLabelStyle}"
+                   Grid.Row="0" 
+                   Grid.Column="0"/>
+            <TextBox Grid.Row="0"
+                     Grid.Column="1"
+                     Text="{Binding Danish}"
+                     Style="{StaticResource DefaultTextBoxStyle}"/>
+
+            <Label Content="English" 
+                   Style="{StaticResource DefaultLabelStyle}"
+                   Grid.Row="1" 
+                   Grid.Column="0"/>
+
+            <TextBox Grid.Row="1"
+                     Grid.Column="1"
+                     Text="{Binding English}"
+                     Style="{StaticResource DefaultTextBoxStyle}"/>
+
+            <Label Content="Type" 
+                   Style="{StaticResource DefaultLabelStyle}"
+                   Grid.Row="2" 
+                   Grid.Column="0"/>
+            <TextBox Grid.Row="2"
+                     Grid.Column="1"
+                     Style="{StaticResource DefaultTextBoxStyle}"
+                     Text="{Binding Type}"/>
+
+            <Label Content="Phonetics" 
+                   Style="{StaticResource DefaultLabelStyle}"
+                   Grid.Row="3" 
+                   Grid.Column="0"/>
+
+            <TextBox Grid.Row="3"
+                     Grid.Column="1"
+                     Text="{Binding Phonetics}"
+                     Style="{StaticResource DefaultTextBoxStyle}"/>
+
+            <Button Content="Save"
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Width="90"
+                    Style="{StaticResource DefaultButtonStyle}"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Command="{Binding SaveCommand}"/>
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

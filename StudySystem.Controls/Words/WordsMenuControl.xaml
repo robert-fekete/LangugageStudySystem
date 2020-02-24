@@ -13,8 +13,9 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/Common.UserInterface;component/Menus/MenuStyles.xaml"/>
-                <ResourceDictionary Source="List\WordListDataTemplate.xaml"/>
                 <ResourceDictionary Source="Import\ImportWordsDataTemplate.xaml"/>
+                <ResourceDictionary Source="List\WordListDataTemplate.xaml"/>
+                <ResourceDictionary Source="Edit\EditWordDataTemplate.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <DataTemplate x:Key="AddWordTemplate">
@@ -24,7 +25,8 @@
             <local:WordsMenuTemplateSelector x:Key="MenuTemplateSelector"
                                            AddWordTemplate="{StaticResource AddWordTemplate}"
                                            ImportTemplate="{StaticResource ImportWordsDataTemplate}"
-                                           WordListTemplate="{StaticResource WordListDataTemplate}"/>
+                                           WordListTemplate="{StaticResource WordListDataTemplate}"
+                                           EditWordTemplate="{StaticResource EditWordDataTemplate}"/>
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid>
