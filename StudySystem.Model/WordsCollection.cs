@@ -15,6 +15,11 @@ namespace StudySystem.Model
             return Task.CompletedTask;
         }
 
+        public Task UpdateWordAsync(int id, string danishWord, string phonetics, string englishWord, string type, CancellationToken cancellationToken = default)
+        {
+            throw new System.NotImplementedException();
+        }
+
         // TODO Move the Observable part to the View?
         public ObservableCollection<Word> Words { get; } = new ObservableCollection<Word>()
         {
