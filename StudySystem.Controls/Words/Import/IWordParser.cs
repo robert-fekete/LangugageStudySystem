@@ -7,6 +7,6 @@ namespace StudySystem.Controls.Words.Import
     {
         string DisplayName { get; }
 
-        IReadOnlyCollection<Word> ParseLines(IEnumerable<string> lines);
+        IReadOnlyCollection<(string Danish, string English)> ParseLines(IEnumerable<string> lines);
     }
 }

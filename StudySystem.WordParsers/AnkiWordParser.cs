@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using StudySystem.Controls.Words.Import;
-using StudySystem.Primitives;
 
 namespace StudySystem.WordParsers
 {
@@ -8,13 +7,13 @@ namespace StudySystem.WordParsers
     {
         public string DisplayName => "Anki import";
 
-        public IReadOnlyCollection<Word> ParseLines(IEnumerable<string> lines)
+        public IReadOnlyCollection<(string Danish, string English)> ParseLines(IEnumerable<string> lines)
         {
-            var results = new List<Word>();
+            var results = new List<(string, string)>();
             foreach(var line in lines)
             {
                 var parts = line.Split('\t');
-                results.Add(new Word(parts[0], parts[1], "", ""));
+                results.Add((parts[0], parts[1]));
             }
 
             return results;
