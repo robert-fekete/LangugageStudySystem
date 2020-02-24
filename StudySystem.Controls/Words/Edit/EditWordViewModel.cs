@@ -41,20 +41,20 @@ namespace StudySystem.Controls.Words.Edit
 
         private async Task SaveWord(object _)
         {
-            if (Danish is null || English is null || Phonetics is null || Type is null)
+            if (Danish is null || English is null || Phonetics is null || Type is null || word is null)
             {
                 return;
             }
 
-            await logger.LogInfoAsync($"Editing word: {word?.Danish}");
-            await logger.LogDebugAsync($"Old value: {word?.Danish}, New value: {Danish}");
-            await logger.LogDebugAsync($"Old value: {word?.English}, New value: {English}");
-            await logger.LogDebugAsync($"Old value: {word?.Type}, New value: {Type}");
-            await logger.LogDebugAsync($"Old value: {word?.Phonetics}, New value: {Phonetics}");
+            await logger.LogInfoAsync($"Editing word: {word.Danish}");
+            await logger.LogDebugAsync($"Old value: {word.Danish}, New value: {Danish}");
+            await logger.LogDebugAsync($"Old value: {word.English}, New value: {English}");
+            await logger.LogDebugAsync($"Old value: {word.Type}, New value: {Type}");
+            await logger.LogDebugAsync($"Old value: {word.Phonetics}, New value: {Phonetics}");
 
             using (var cancellationTokenSource = new CancellationTokenSource(UpdateTimeout))
             {
-                await wordCollection.UpdateWordAsync(0, Danish, English, Phonetics, Type, cancellationTokenSource.Token);
+                await wordCollection.UpdateWordAsync(word.Id, Danish, English, Phonetics, Type, cancellationTokenSource.Token);
             }
 
             SelectListMenu?.Invoke();
