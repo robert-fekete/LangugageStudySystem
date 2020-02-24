@@ -8,15 +8,18 @@ namespace StudySystem.Controls.Words.List
 {
     internal class WordListItemViewModel
     {
-        private readonly Action? selectEditMenu;
+        private readonly Action<Word>? selectEditMenu;
 
-        public WordListItemViewModel(Word word, Action? selectEditMenu)
+        public WordListItemViewModel(Word word, Action<Word>? selectEditMenu)
         {
             Word = word;
             this.selectEditMenu = selectEditMenu;
-            EditCommand = new CustomCommand(_ =>
+            EditCommand = new CustomCommand(o =>
             {
-                selectEditMenu?.Invoke();
+                if (o is Word w)
+                {
+                    selectEditMenu?.Invoke(w);
+                }
                 return Task.CompletedTask;
             }, null);
         }

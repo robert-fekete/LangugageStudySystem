@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using Common.UserInterface.Menus;
@@ -6,6 +7,7 @@ using StudySystem.Controls.Words.Add;
 using StudySystem.Controls.Words.Edit;
 using StudySystem.Controls.Words.Import;
 using StudySystem.Controls.Words.List;
+using StudySystem.Primitives;
 
 namespace StudySystem.Controls.Words
 {
@@ -17,13 +19,14 @@ namespace StudySystem.Controls.Words
         private static readonly string EditMenuLabel = "Edit";
 
         public event PropertyChangedEventHandler? PropertyChanged;
+        private readonly EditWordViewModel editWordViewModel;
 
         public WordsMenuViewModel(AddWordViewModel addWordViewModel,
                                   ImportWordsViewModel importWordsViewModel,
                                   WordListViewModel wordListViewModel,
                                   EditWordViewModel editWordViewModel)
         {
-            wordListViewModel.SelectEditMenu = () => SelectMenu(EditMenuLabel);
+            wordListViewModel.SelectEditMenu = EditWord;
             MenuItems = new List<MenuItem>()
             {
                 new MenuItem(AddMenuLabel, addWordViewModel),
@@ -31,9 +34,13 @@ namespace StudySystem.Controls.Words
                 new MenuItem(ListMenuLabel, wordListViewModel),
                 new MenuItem(EditMenuLabel, editWordViewModel),
             };
-            
+
+            this.editWordViewModel = editWordViewModel;
             SelectedMenu = FindMenu(ListMenuLabel);
         }
+
+        public List<MenuItem> MenuItems { get; }
+        public MenuItem SelectedMenu { get; set; }
 
         public void SelectMenu(string menuLabel)
         {
@@ -49,7 +56,10 @@ namespace StudySystem.Controls.Words
             return MenuItems.First(mi => mi.DisplayName == menuLabel);
         }
 
-        public List<MenuItem> MenuItems { get; }
-        public MenuItem SelectedMenu { get; set; }
+        private void EditWord(Word word)
+        {
+            editWordViewModel.SetWord(word);
+            SelectMenu(EditMenuLabel);
+        }
     }
 }
