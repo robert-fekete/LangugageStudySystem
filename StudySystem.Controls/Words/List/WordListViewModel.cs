@@ -15,7 +15,8 @@ namespace StudySystem.Controls.Words.List
             this.wordsCollection = wordsCollection;
         }
 
-        public IEnumerable<WordListItemViewModel> Words => wordsCollection.Words.Select(w => new WordListItemViewModel(w, SelectEditMenu));
+        public IEnumerable<WordListItemViewModel> Words => wordsCollection.Words.OrderBy(w => w.Id)
+                                                                                .Select(w => new WordListItemViewModel(w, SelectEditMenu));
         public Action<Word>? SelectEditMenu { get; set; }
     }
 }
