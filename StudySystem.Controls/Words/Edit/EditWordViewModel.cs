@@ -24,6 +24,7 @@ namespace StudySystem.Controls.Words.Edit
             this.logger = logger;
         }
 
+        public Action? SelectListMenu { get; set; }
         public ICommand SaveCommand { get; set; }
         public string? Danish { get; set; }
         public string? English { get; set; }
@@ -56,6 +57,7 @@ namespace StudySystem.Controls.Words.Edit
                 await wordCollection.UpdateWordAsync(0, Danish, English, Phonetics, Type, cancellationTokenSource.Token);
             }
 
+            SelectListMenu?.Invoke();
             return;
         }
     }

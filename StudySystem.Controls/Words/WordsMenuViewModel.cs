@@ -27,6 +27,8 @@ namespace StudySystem.Controls.Words
                                   EditWordViewModel editWordViewModel)
         {
             wordListViewModel.SelectEditMenu = EditWord;
+            editWordViewModel.SelectListMenu = () => SelectMenu(ListMenuLabel);
+
             MenuItems = new List<MenuItem>()
             {
                 new MenuItem(AddMenuLabel, addWordViewModel),
