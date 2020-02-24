@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using Common.UserInterface.Log;
@@ -12,6 +13,8 @@ namespace StudySystem.Controls.Words.Add
     // TODO Save button is weirdly not activated, until "up arrow" or some non-input
     internal class AddWordViewModel
     {
+        private readonly TimeSpan AddWordTimeout = TimeSpan.FromMinutes(2);
+
         private readonly IWordsCollection wordCollection;
         private readonly ILogger logger;
 
@@ -40,10 +43,16 @@ namespace StudySystem.Controls.Words.Add
         {
             try
             {
-                var word = DictionaryEntryViewModel.CreateWord();
-                await wordCollection.AddWordAsync(word);
-                await logger.LogInfoAsync($"New translation is added '{word.Danish}' [{word.Phonetics}]: '{word.English}' ({word.Type})");
+                await logger.LogInfoAsync(string.Format("New translation is added '{0}' [{1}]: '{2}' ({3})",
+                                                        DictionaryEntryViewModel.DanishWord.Expression,
+                                                        DictionaryEntryViewModel.DanishPhonetics.Phonetics,
+                                                        DictionaryEntryViewModel.EnglishWord.Expression,
+                                                        DictionaryEntryViewModel.SelectedType));
 
+                using (var cancellationTokenSource = new CancellationTokenSource(AddWordTimeout))
+                {
+                    await DictionaryEntryViewModel.SaveWordAsync(wordCollection, cancellationTokenSource.Token);
+                }
                 DictionaryEntryViewModel.Reset();
             }
             catch(Exception ex)

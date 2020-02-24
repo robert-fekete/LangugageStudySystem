@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Common.UserInterface.Log;
+using StudySystem.Controls.Model;
 using StudySystem.Primitives;
 
 namespace StudySystem.Controls.Words.Common
@@ -14,6 +15,7 @@ namespace StudySystem.Controls.Words.Common
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        private readonly ILogger logger;
         private CancellationTokenSource danishCancellationTokenSource = new CancellationTokenSource();
         private CancellationTokenSource englishCancellationTokenSource = new CancellationTokenSource();
 
@@ -33,6 +35,7 @@ namespace StudySystem.Controls.Words.Common
             EnglishWord.PropertyChanged += EnglishExpressionChanged;
             DanishWord.PropertyChanged += RefreshTypeIntersect;
             EnglishWord.PropertyChanged += RefreshTypeIntersect;
+            this.logger = logger;
 
             //DanishWord.PropertyChanged += UpdateIsReady;
             //EnglishWord.PropertyChanged += UpdateIsReady;
@@ -81,9 +84,9 @@ namespace StudySystem.Controls.Words.Common
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsReady)));
         }
 
-        public Word CreateWord()
+        public async Task SaveWordAsync(IWordsCollection wordCollection, CancellationToken cancellationToken)
         {
-            return new Word(DanishWord.Expression, EnglishWord.Expression, DanishPhonetics.Phonetics, selectedType);
+            await wordCollection.AddWordAsync(DanishWord.Expression, DanishPhonetics.Phonetics, EnglishWord.Expression, selectedType, cancellationToken);
         }
 
         public void Reset()

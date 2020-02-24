@@ -144,13 +144,12 @@ namespace StudySystem.Controls.Words.Import
 
         private async Task ImportWords(object arg)
         {
-            using (var cts = new CancellationTokenSource(importTimeout))
+            using (var cancellationTokenSource = new CancellationTokenSource(importTimeout))
             {
                 await logger.LogInfoAsync($"Imported {ImportedWords.Count} words.");
                 foreach (var dictionaryEntry in ImportedWords)
                 {
-                    var word = dictionaryEntry.CreateWord();
-                    await wordsCollection.AddWordAsync(word, cts.Token);
+                    await dictionaryEntry.SaveWordAsync(wordsCollection, cancellationTokenSource.Token);
                 }
             }
 

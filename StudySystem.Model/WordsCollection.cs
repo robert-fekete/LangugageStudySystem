@@ -10,14 +10,7 @@ namespace StudySystem.Model
     {
         public Task AddWordAsync(string danishWord, string phonetics, string englishWord, string type, CancellationToken cancellationToken = default)
         {
-            Words.Add(new Word(danishWord, englishWord, "", ""));
-
-            return Task.CompletedTask;
-        }
-
-        public Task AddWordAsync(Word word, CancellationToken cancellationToken = default)
-        {
-            Words.Add(word);
+            Words.Add(new Word(danishWord, englishWord, phonetics, type));
 
             return Task.CompletedTask;
         }

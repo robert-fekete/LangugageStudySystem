@@ -9,6 +9,5 @@ namespace StudySystem.Controls.Model
         System.Collections.ObjectModel.ObservableCollection<Word> Words { get; }
 
         Task AddWordAsync(string danishWord, string phonetics, string englishWord, string type, CancellationToken cancellationToken = default);
-        Task AddWordAsync(Word word, CancellationToken cancellationToken = default);
     }
 }
